@@ -1,18 +1,83 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUp, Check, ExternalLink, FileCode2, FileText, RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
 import rawGlossary from "./data/glossary.json";
-import { GlossaryData, GlossaryTerm, ViewMode } from "./types";
+import rawBootstrap from "./data/bootstrap-glossary.json";
+import { BootstrapData, BootstrapTerm, CollectionKey, GlossaryData, GlossaryTerm, HubItem, ViewMode } from "./types";
+import { BootstrapCard } from "./components/bootstrap/BootstrapCard";
+import { BootstrapDetailModal } from "./components/bootstrap/BootstrapDetailModal";
 import { TermCard } from "./components/TermCard";
 import { TermDetailModal } from "./components/TermDetailModal";
 
 const glossary = rawGlossary as GlossaryData;
+const bootstrap = rawBootstrap as BootstrapData;
+const UX_COUNT = glossary.meta.total_terms;
+const BOOT_COUNT = bootstrap.meta.total_terms;
+const HUB_COUNT = UX_COUNT + BOOT_COUNT;
+const COLLECTIONS: { key: CollectionKey; label: string; count: number }[] = [
+  { key: "all", label: "전체", count: HUB_COUNT },
+  { key: "uxui", label: "UX·UI 동적 카드", count: UX_COUNT },
+  { key: "bootstrap", label: "부트스트래핑 용어집", count: BOOT_COUNT }
+];
+const ALL_ITEMS: HubItem[] = [
+  ...glossary.terms.map((t): HubItem => ({ collection: "uxui", id: t.id, domain: t.domain, ux: t })),
+  ...bootstrap.terms.map((t): HubItem => ({ collection: "bootstrap", id: t.id, domain: t.domain, boot: t }))
+];
+
+function readCollectionFromHash(): CollectionKey {
+  if (typeof window === "undefined") return "all";
+  const h = window.location.hash.replace(/^#/, "");
+  return h === "uxui" || h === "bootstrap" ? h : "all";
+}
+
+function itemTerm(it: HubItem): string {
+  return it.collection === "uxui" ? it.ux.term : it.boot.term;
+}
+
+function matchesQuery(it: HubItem, q: string): boolean {
+  if (!q) return true;
+  if (it.collection === "uxui") {
+    const t = it.ux;
+    return (
+      t.term.toLowerCase().includes(q) ||
+      t.ko.toLowerCase().includes(q) ||
+      t.id.toLowerCase().includes(q) ||
+      t.subdomain.toLowerCase().includes(q) ||
+      t.summary.toLowerCase().includes(q) ||
+      t.prompt.toLowerCase().includes(q) ||
+      t.tags.some((tag) => tag.toLowerCase().includes(q))
+    );
+  }
+  const t = it.boot;
+  return (
+    t.term.toLowerCase().includes(q) ||
+    t.ko.toLowerCase().includes(q) ||
+    t.id.toLowerCase().includes(q) ||
+    t.subdomain.toLowerCase().includes(q) ||
+    t.domain_ko.toLowerCase().includes(q) ||
+    t.summary.toLowerCase().includes(q) ||
+    t.why.toLowerCase().includes(q) ||
+    t.prompt.toLowerCase().includes(q) ||
+    t.labels.some((l) => l.toLowerCase().includes(q)) ||
+    t.tags.some((tag) => tag.toLowerCase().includes(q))
+  );
+}
+
+function recommendedScore(it: HubItem): number {
+  if (it.collection === "uxui") {
+    const t = it.ux;
+    return (t.visual_archetype.startsWith("bespoke-") ? 4 : 0) + (t.leverage === "high" ? 2 : 0) + (t.has_as_is_to_be ? 1 : 0);
+  }
+  const t = it.boot;
+  return (t.bespoke ? 4 : 0) + (t.original ? 2 : 0);
+}
 const PAGE_SIZE = 24;
-const QUICK_QUERIES = ["unslop", "CLS", "스켈레톤", "모달", "피츠", "접근성", "엄지"];
+const QUICK_QUERIES = ["unslop", "CLS", "스켈레톤", "모달", "피츠", "멱등성", "coyote", "hitstop", "RAG", "ControlNet"];
 const REPO_URL = "https://github.com/corollazer0/ux-ui-glossary";
 
 type SortMode = "recommended" | "domain" | "alpha";
 
 export function App() {
+  const [collection, setCollection] = useState<CollectionKey>(readCollectionFromHash);
   const [query, setQuery] = useState("");
   const [activeDomain, setActiveDomain] = useState<string>("all");
   const [onlyAsIsToBe, setOnlyAsIsToBe] = useState(false);
@@ -20,6 +85,7 @@ export function App() {
   const [sortMode, setSortMode] = useState<SortMode>("recommended");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [selectedTerm, setSelectedTerm] = useState<GlossaryTerm | null>(null);
+  const [selectedBoot, setSelectedBoot] = useState<BootstrapTerm | null>(null);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const [showBackTop, setShowBackTop] = useState(false);
 
@@ -32,6 +98,46 @@ export function App() {
     return m;
   }, []);
 
+  const bootDomainMap = useMemo(() => {
+    const m = new Map<string, string>();
+    for (const d of bootstrap.meta.domains) m.set(d.key, d.ko);
+    return m;
+  }, []);
+
+  const bootTermMap = useMemo(() => {
+    const m = new Map<string, BootstrapTerm>();
+    for (const t of bootstrap.terms) m.set(t.id, t);
+    return m;
+  }, []);
+
+  // Domain pills adapt to the selected collection (17 / 12 / 5)
+  const visibleDomains = useMemo(() => {
+    const ux = glossary.meta.domains.map((d) => ({ key: d.key, ko: d.ko, description: d.description, collection: "uxui" as const }));
+    const bt = bootstrap.meta.domains.map((d) => ({ key: d.key, ko: d.ko, description: d.description, collection: "bootstrap" as const }));
+    if (collection === "uxui") return ux;
+    if (collection === "bootstrap") return bt;
+    return [...ux, ...bt];
+  }, [collection]);
+
+  const selectCollection = (next: CollectionKey) => {
+    setCollection(next);
+    setActiveDomain("all");
+    if (next === "bootstrap") setOnlyAsIsToBe(false);
+    if (typeof window !== "undefined" && window.history?.replaceState) {
+      window.history.replaceState(null, "", next === "all" ? window.location.pathname + window.location.search : "#" + next);
+    }
+  };
+
+  useEffect(() => {
+    const onHash = () => {
+      const next = readCollectionFromHash();
+      setCollection(next);
+      setActiveDomain("all");
+    };
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+
   const termMap = useMemo(() => {
     const m = new Map<string, GlossaryTerm>();
     for (const t of glossary.terms) m.set(t.id, t);
@@ -41,7 +147,7 @@ export function App() {
   // Keyboard shortcut '/' to focus search
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "/" && !selectedTerm) {
+      if (e.key === "/" && !selectedTerm && !selectedBoot) {
         const tag = (e.target as HTMLElement)?.tagName;
         if (tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") {
           e.preventDefault();
@@ -51,7 +157,7 @@ export function App() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [selectedTerm]);
+  }, [selectedTerm, selectedBoot]);
 
   // Back-to-top threshold visibility
   useEffect(() => {
@@ -63,7 +169,7 @@ export function App() {
   // Reset pagination when filters change
   useEffect(() => {
     setVisibleCount(PAGE_SIZE);
-  }, [query, activeDomain, onlyAsIsToBe, sortMode]);
+  }, [query, activeDomain, onlyAsIsToBe, sortMode, collection]);
 
   const showToast = (msg: string) => {
     setToastMsg(msg);
@@ -71,11 +177,10 @@ export function App() {
     toastTimerRef.current = window.setTimeout(() => setToastMsg(null), 2600);
   };
 
-  const handleCopyPrompt = async (term: GlossaryTerm) => {
-    const text = `[${term.term} / ${term.ko}] ${term.prompt}`;
+  const copyText = async (text: string, ko: string) => {
     try {
       await navigator.clipboard.writeText(text);
-      showToast(`'${term.ko}' 프롬프트 복사됨 ✓`);
+      showToast(`'${ko}' 프롬프트 복사됨 ✓`);
     } catch {
       const ta = document.createElement("textarea");
       ta.value = text;
@@ -83,68 +188,71 @@ export function App() {
       ta.select();
       document.execCommand("copy");
       document.body.removeChild(ta);
-      showToast(`'${term.ko}' 프롬프트 복사됨 ✓`);
+      showToast(`'${ko}' 프롬프트 복사됨 ✓`);
     }
   };
 
-  // Filtered terms (for domain counts, compute query + onlyAsIsToBe matches first)
-  const baseMatchedTerms = useMemo(() => {
+  const handleCopyPrompt = (term: GlossaryTerm) =>
+    copyText(`[${term.term} / ${term.ko}] ${term.prompt}`, term.ko);
+  const handleCopyBootPrompt = (term: BootstrapTerm) =>
+    copyText(`[${term.term} / ${term.ko}] ${term.prompt}`, term.ko);
+
+  // Items in the selected collection, after query + AS-IS filter (used for domain pill counts)
+  const baseMatchedItems = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return glossary.terms.filter((t) => {
-      if (onlyAsIsToBe && !t.has_as_is_to_be) return false;
-      if (!q) return true;
-      return (
-        t.term.toLowerCase().includes(q) ||
-        t.ko.toLowerCase().includes(q) ||
-        t.id.toLowerCase().includes(q) ||
-        t.subdomain.toLowerCase().includes(q) ||
-        t.summary.toLowerCase().includes(q) ||
-        t.prompt.toLowerCase().includes(q) ||
-        t.tags.some((tag) => tag.toLowerCase().includes(q))
-      );
+    return ALL_ITEMS.filter((it) => {
+      if (collection !== "all" && it.collection !== collection) return false;
+      if (onlyAsIsToBe && collection !== "bootstrap") {
+        if (it.collection !== "uxui" || !it.ux.has_as_is_to_be) return false;
+      }
+      return matchesQuery(it, q);
     });
-  }, [query, onlyAsIsToBe]);
+  }, [query, onlyAsIsToBe, collection]);
 
   const domainCounts = useMemo(() => {
     const counts = new Map<string, number>();
-    for (const t of baseMatchedTerms) {
-      counts.set(t.domain, (counts.get(t.domain) || 0) + 1);
+    for (const it of baseMatchedItems) {
+      counts.set(it.domain, (counts.get(it.domain) || 0) + 1);
     }
     return counts;
-  }, [baseMatchedTerms]);
+  }, [baseMatchedItems]);
 
-  const filteredTerms = useMemo(() => {
-    const list =
-      activeDomain === "all"
-        ? baseMatchedTerms
-        : baseMatchedTerms.filter((t) => t.domain === activeDomain);
-
+  const filteredItems = useMemo(() => {
+    const list = activeDomain === "all" ? baseMatchedItems : baseMatchedItems.filter((it) => it.domain === activeDomain);
     const copy = [...list];
     if (sortMode === "recommended") {
-      copy.sort((a, b) => {
-        const aBespoke = a.visual_archetype.startsWith("bespoke-") ? 2 : 0;
-        const bBespoke = b.visual_archetype.startsWith("bespoke-") ? 2 : 0;
-        if (bBespoke !== aBespoke) return bBespoke - aBespoke;
-        const aLev = a.leverage === "high" ? 1 : 0;
-        const bLev = b.leverage === "high" ? 1 : 0;
-        if (bLev !== aLev) return bLev - aLev;
-        return Number(b.has_as_is_to_be) - Number(a.has_as_is_to_be);
-      });
+      if (collection === "all" && activeDomain === "all") {
+        // Round-robin across the 17 domains so both collections appear from the first screen
+        const order = [...glossary.meta.domains.map((d) => d.key), ...bootstrap.meta.domains.map((d) => d.key)];
+        const groups = order.map((k) =>
+          copy.filter((it) => it.domain === k).sort((a, b) => recommendedScore(b) - recommendedScore(a))
+        );
+        const out: HubItem[] = [];
+        for (let i = 0; out.length < copy.length; i++) {
+          for (const g of groups) if (i < g.length) out.push(g[i]);
+        }
+        return out;
+      }
+      copy.sort((a, b) => recommendedScore(b) - recommendedScore(a));
     } else if (sortMode === "alpha") {
-      copy.sort((a, b) => a.term.localeCompare(b.term));
+      copy.sort((a, b) => itemTerm(a).localeCompare(itemTerm(b)));
     }
     return copy;
-  }, [baseMatchedTerms, activeDomain, sortMode]);
+  }, [baseMatchedItems, activeDomain, sortMode, collection]);
 
-  const visibleTerms = filteredTerms.slice(0, visibleCount);
-  const remaining = Math.max(0, filteredTerms.length - visibleTerms.length);
-  const hasActiveFilters = Boolean(query.trim() || activeDomain !== "all" || onlyAsIsToBe);
+  const filteredTerms = filteredItems;
+  const visibleItems = filteredItems.slice(0, visibleCount);
+  const remaining = Math.max(0, filteredTerms.length - visibleItems.length);
+  const hasActiveFilters = Boolean(query.trim() || activeDomain !== "all" || onlyAsIsToBe || collection !== "all");
 
   const resetFilters = () => {
     setQuery("");
     setActiveDomain("all");
     setOnlyAsIsToBe(false);
+    selectCollection("all");
   };
+
+  const activeDomainInfo = activeDomain === "all" ? undefined : visibleDomains.find((d) => d.key === activeDomain);
 
   return (
     <div className="min-h-dvh bg-slate-50 text-slate-900">
@@ -162,16 +270,16 @@ export function App() {
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
               <div className="inline-flex items-center gap-2 text-[11.5px] font-semibold uppercase tracking-wider text-indigo-600">
-                <span>UX/UI Prompt Glossary</span>
+                <span>AI Prompt Glossary Hub</span>
                 <span aria-hidden="true" className="text-slate-300">·</span>
                 <span className="font-mono text-slate-500">SSOT v{glossary.meta.schema_version}</span>
               </div>
               <h1 className="mt-1.5 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl [text-wrap:balance]">
-                AI 프롬프트 엔트로피를 줄이는 UX/UI 동적 용어집
+                AI 프롬프트 엔트로피를 줄이는 용어집 허브 · 860
               </h1>
               <p className="mt-2 text-[14.5px] leading-relaxed text-slate-600">
-                모호한 형용사 대신 정확한 UX/UI 전문 용어로 AI에게 한 번에 지시하세요.
-                카드 안에서 <strong className="font-semibold text-slate-800">AS-IS ↔ TO-BE</strong> 변화를 직접 눌러 보고 프롬프트를 바로 복사할 수 있습니다.
+                모호한 형용사 대신 정확한 전문 용어로 AI에게 한 번에 지시하세요.
+                UX·UI 카드는 <strong className="font-semibold text-slate-800">AS-IS ↔ TO-BE</strong> 변화를, 부트스트래핑 카드는 개념도 애니메이션을 직접 눌러 보고 프롬프트를 바로 복사할 수 있습니다.
               </p>
             </div>
 
@@ -180,15 +288,15 @@ export function App() {
               <div className="inline-grid grid-cols-3 divide-x divide-slate-200 rounded-xl border border-slate-200/80 bg-slate-50/70 py-2">
                 <div className="px-3.5">
                   <div className="text-[10.5px] font-medium text-slate-500">전체 용어</div>
-                  <div className="mt-0.5 text-base font-bold tabular-nums text-slate-900">{glossary.meta.total_terms}</div>
+                  <div className="mt-0.5 text-base font-bold tabular-nums text-slate-900">{HUB_COUNT}</div>
                 </div>
                 <div className="px-3.5">
-                  <div className="text-[10.5px] font-medium text-slate-500">AS-IS 비교</div>
-                  <div className="mt-0.5 text-base font-bold tabular-nums text-indigo-600">{glossary.meta.as_is_to_be_count}</div>
+                  <div className="text-[10.5px] font-medium text-slate-500">UX·UI</div>
+                  <div className="mt-0.5 text-base font-bold tabular-nums text-indigo-600">{UX_COUNT}</div>
                 </div>
                 <div className="px-3.5">
-                  <div className="text-[10.5px] font-medium text-slate-500">분야</div>
-                  <div className="mt-0.5 text-base font-bold tabular-nums text-slate-900">{glossary.meta.domains.length}</div>
+                  <div className="text-[10.5px] font-medium text-slate-500">부트스트래핑</div>
+                  <div className="mt-0.5 text-base font-bold tabular-nums text-slate-900">{BOOT_COUNT}</div>
                 </div>
               </div>
 
@@ -203,6 +311,15 @@ export function App() {
                   <span>GLOSSARY.md (SSOT)</span>
                 </a>
                 <a
+                  href={REPO_URL + "/blob/main/BOOTSTRAP_GLOSSARY.md"}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900"
+                >
+                  <FileText className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+                  <span>BOOTSTRAP_GLOSSARY.md</span>
+                </a>
+                <a
                   href="./data/glossary.json"
                   target="_blank"
                   rel="noreferrer"
@@ -210,6 +327,15 @@ export function App() {
                 >
                   <FileCode2 className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
                   <span>glossary.json</span>
+                </a>
+                <a
+                  href="./data/bootstrap-glossary.json"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900"
+                >
+                  <FileCode2 className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+                  <span>bootstrap-glossary.json</span>
                 </a>
                 <a
                   href={REPO_URL}
@@ -222,6 +348,33 @@ export function App() {
                 </a>
               </div>
             </div>
+          </div>
+
+          {/* Top-level Collection Switcher */}
+          <div
+            role="tablist"
+            aria-label="용어집 컬렉션 선택"
+            className="mt-5 grid grid-cols-3 gap-1 rounded-xl border border-slate-200 bg-slate-100 p-1 sm:inline-grid sm:w-auto"
+          >
+            {COLLECTIONS.map((c) => {
+              const active = collection === c.key;
+              return (
+                <button
+                  key={c.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => selectCollection(c.key)}
+                  className={
+                    "inline-flex min-h-10 flex-col items-center justify-center gap-0.5 rounded-lg px-2 py-1.5 text-center transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 sm:flex-row sm:gap-1.5 sm:px-4 " +
+                    (active ? "bg-white text-slate-900 shadow-xs ring-1 ring-slate-200/80" : "text-slate-500 hover:text-slate-800")
+                  }
+                >
+                  <span className="text-[12px] font-semibold leading-tight sm:text-[13px]">{c.label}</span>
+                  <span className={"font-mono text-[11px] tabular-nums " + (active ? "text-indigo-600" : "text-slate-400")}>({c.count})</span>
+                </button>
+              );
+            })}
           </div>
         </div>
       </header>
@@ -238,8 +391,8 @@ export function App() {
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="360개 용어 검색 (예: CLS, 스켈레톤, 모달, unslop, 피츠)"
-                aria-label="UX/UI 용어 검색"
+                placeholder={HUB_COUNT + "개 용어 검색 (예: CLS, 스켈레톤, 멱등성, coyote time, RAG)"}
+                aria-label="용어 검색"
                 className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-14 text-base sm:text-sm text-slate-900 placeholder:text-slate-400 transition-all focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-indigo-500/15"
               />
               {query ? (
@@ -262,6 +415,8 @@ export function App() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
+              {collection !== "bootstrap" && (
+              <>
               {/* Global AS-IS / TO-BE Segmented Switch */}
               <div
                 className="inline-flex items-center rounded-xl border border-slate-200 bg-slate-100 p-0.5"
@@ -308,6 +463,8 @@ export function App() {
                 <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>AS-IS↔TO-BE 비교만</span>
               </button>
+              </>
+              )}
 
               {/* Sort */}
               <select
@@ -326,7 +483,7 @@ export function App() {
           {/* Row 2: Single-Row Horizontally Scrollable Domain Pill Rail with Right Fade Cue */}
           <div className="relative">
             <nav
-              aria-label="UX/UI 12개 분야 탭"
+              aria-label="분야 탭"
               role="tablist"
               className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-0.5 pr-8"
             >
@@ -343,16 +500,18 @@ export function App() {
               >
                 <span>전체</span>
                 <span className={`font-mono text-[11px] tabular-nums ${activeDomain === "all" ? "text-slate-300" : "text-slate-400"}`}>
-                  {baseMatchedTerms.length}
+                  {baseMatchedItems.length}
                 </span>
               </button>
 
-              {glossary.meta.domains.map((d) => {
+              {visibleDomains.map((d, di) => {
                 const count = domainCounts.get(d.key) || 0;
+                const firstBoot = collection === "all" && d.collection === "bootstrap" && (di === 0 || visibleDomains[di - 1].collection !== "bootstrap");
                 const active = activeDomain === d.key;
                 return (
+                  <React.Fragment key={d.key}>
+                  {firstBoot && <span aria-hidden="true" className="mx-1 h-5 w-px shrink-0 bg-slate-200" />}
                   <button
-                    key={d.key}
                     type="button"
                     role="tab"
                     aria-selected={active}
@@ -368,6 +527,7 @@ export function App() {
                       {count}
                     </span>
                   </button>
+                  </React.Fragment>
                 );
               })}
             </nav>
@@ -399,7 +559,11 @@ export function App() {
 
           <div className="flex items-center gap-2 text-[12.5px] text-slate-500" aria-live="polite">
             <span>
-              총 <strong className="font-semibold tabular-nums text-slate-900">{glossary.meta.total_terms}</strong>개 중{" "}
+              {COLLECTIONS.find((c) => c.key === collection)?.label}{" "}
+              <strong className="font-semibold tabular-nums text-slate-900">
+                {collection === "all" ? HUB_COUNT : collection === "uxui" ? UX_COUNT : BOOT_COUNT}
+              </strong>개 중{" "}
+
               <strong className="font-semibold tabular-nums text-indigo-600">{filteredTerms.length}</strong>개 일치
             </span>
             {hasActiveFilters && (
@@ -418,16 +582,16 @@ export function App() {
         {/* Active Domain Context Note */}
         {activeDomain !== "all" && (
           <div className="mb-5 rounded-xl border border-slate-200/80 bg-white px-4 py-3 text-[13px] text-slate-600">
-            <strong className="font-semibold text-slate-900">{domainMap.get(activeDomain)}</strong>
+            <strong className="font-semibold text-slate-900">{activeDomainInfo?.ko}</strong>
             <span className="mx-2 text-slate-300">|</span>
-            <span>{glossary.meta.domains.find((d) => d.key === activeDomain)?.description}</span>
+            <span>{activeDomainInfo?.description}</span>
           </div>
         )}
 
         {/* Cards Grid or Zero-Results Recovery */}
-        {visibleTerms.length === 0 ? (
+        {visibleItems.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center">
-            <p className="text-base font-semibold text-slate-900">일치하는 UX/UI 용어가 없어요</p>
+            <p className="text-base font-semibold text-slate-900">일치하는 용어가 없어요</p>
             <p className="mt-1.5 text-[13.5px] text-slate-500">
               검색어 조건을 완화하거나 적용된 필터를 초기화해 보세요.
             </p>
@@ -443,23 +607,33 @@ export function App() {
         ) : (
           <>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-              {visibleTerms.map((term) => (
-                <TermCard
-                  key={term.id}
-                  term={term}
-                  domainKo={domainMap.get(term.domain) ?? term.domain}
-                  globalMode={globalMode}
-                  onCopyPrompt={handleCopyPrompt}
-                  onOpenDetail={setSelectedTerm}
-                />
-              ))}
+              {visibleItems.map((item) =>
+                item.collection === "uxui" ? (
+                  <TermCard
+                    key={item.id}
+                    term={item.ux}
+                    domainKo={domainMap.get(item.domain) ?? item.domain}
+                    globalMode={globalMode}
+                    onCopyPrompt={handleCopyPrompt}
+                    onOpenDetail={setSelectedTerm}
+                  />
+                ) : (
+                  <BootstrapCard
+                    key={item.id}
+                    term={item.boot}
+                    domainKo={bootDomainMap.get(item.domain) ?? item.domain}
+                    onCopyPrompt={handleCopyBootPrompt}
+                    onOpenDetail={setSelectedBoot}
+                  />
+                )
+              )}
             </div>
 
             {/* Chunked Pagination / Load More */}
             {remaining > 0 && (
               <div className="mt-8 flex flex-col items-center gap-2">
                 <p className="text-[12.5px] tabular-nums text-slate-500">
-                  {visibleTerms.length} / {filteredTerms.length}개 표시 중
+                  {visibleItems.length} / {filteredTerms.length}개 표시 중
                 </p>
                 <div className="flex items-center gap-2">
                   <button
@@ -488,7 +662,7 @@ export function App() {
       {/* Footer */}
       <footer className="mt-12 border-t border-slate-200/80 bg-white">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 text-[12.5px] text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <span>UX/UI 동적 용어집 360 · SSOT Markdown (`GLOSSARY.md`) 자동 동기화</span>
+          <span>AI 프롬프트 용어집 허브 860 · SSOT Markdown (GLOSSARY.md + BOOTSTRAP_GLOSSARY.md) 자동 동기화</span>
           <span>업데이트: {glossary.meta.updated_at} · corollazer0/ux-ui-glossary</span>
         </div>
       </footer>
@@ -502,6 +676,15 @@ export function App() {
         onClose={() => setSelectedTerm(null)}
         onSelectTerm={(next) => setSelectedTerm(next)}
         onCopyPrompt={handleCopyPrompt}
+      />
+
+      <BootstrapDetailModal
+        term={selectedBoot}
+        domainMap={bootDomainMap}
+        termMap={bootTermMap}
+        onClose={() => setSelectedBoot(null)}
+        onSelectTerm={(next) => setSelectedBoot(next)}
+        onCopyPrompt={handleCopyBootPrompt}
       />
 
       {/* Non-Blocking Toast */}
