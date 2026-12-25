@@ -1,0 +1,842 @@
+[
+  {
+    "id": "inline-validation",
+    "domain": "forms",
+    "subdomain": "Validation",
+    "term": "Reward Early, Punish Late Validation",
+    "ko": "인라인 검증 (보상은 빠르게, 오류는 늦게)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-form-input",
+    "tags": [
+      "validation",
+      "inline",
+      "onBlur",
+      "인라인검증",
+      "폼UX"
+    ],
+    "related_ids": [
+      "constructive-error-message",
+      "error-summary-anchor",
+      "disabled-state-clarity"
+    ],
+    "leverage": "high",
+    "source": "Luke Wroblewski / Form Design Patterns",
+    "summary": "타이핑 도중 첫 글자부터 빨간 에러를 띄우지 않고 필드 이탈(onBlur) 시 오류를 알리며, 일단 오류가 뜬 뒤에는 올바르게 고치는 순간 즉시(onChange) 초록 확인으로 보상합니다.",
+    "why": "이메일 첫 글자 'a'를 치자마자 '유효한 이메일이 아닙니다'라고 혼내면 사용자가 스트레스를 받습니다.",
+    "as_is": "이메일을 치기 시작하자마자 빨간 오류 메시지가 깜빡여 사용자를 재촉하고 짜증 나게 함",
+    "to_be": "입력 중에는 조용히 기다리고 onBlur에서 오류 안내, 수정 완료 즉시 초록 체크로 빠른 보상",
+    "prompt": "Implement 'Reward early, punish late' inline validation: validate errors on blur (not on the first keystroke), then clear errors immediately on change once valid."
+  },
+  {
+    "id": "top-aligned-labels",
+    "domain": "forms",
+    "subdomain": "Labels",
+    "term": "Persistent Top-Aligned Labels",
+    "ko": "상단 고정 라벨 (Placeholder 대체 금지)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-form-input",
+    "tags": [
+      "label",
+      "placeholder",
+      "form",
+      "상단라벨",
+      "입력폼"
+    ],
+    "related_ids": [
+      "placeholder-as-example",
+      "proximity-grouping",
+      "wcag-form-labels"
+    ],
+    "leverage": "high",
+    "source": "Nielsen Norman Group / Baymard",
+    "summary": "입력칸 내부 placeholder로 라벨을 대신하지 않고 항상 입력칸 바로 위에 고정 라벨을 두어, 입력 후에도 어떤 항목인지 잊지 않게 합니다.",
+    "why": "placeholder를 라벨로 쓰면 글자를 치는 순간 라벨이 사라져 입력값을 검토할 때 작업 기억을 소모합니다.",
+    "as_is": "라벨 없이 입력창 안의 placeholder에만 '사업자등록번호'가 적혀 있어 입력 후 검토가 불가능함",
+    "to_be": "입력창 바로 위에 고정 라벨을 배치하고 placeholder에는 '000-00-00000' 예시 형식만 제공",
+    "prompt": "Always place persistent top-aligned <label> elements above form inputs; never rely on disappearing placeholders as the sole label."
+  },
+  {
+    "id": "placeholder-as-example",
+    "domain": "forms",
+    "subdomain": "Labels",
+    "term": "Format Example in Placeholder",
+    "ko": "입력 형식 예시용 플레이스홀더",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-form-input",
+    "tags": [
+      "placeholder",
+      "example",
+      "format",
+      "예시",
+      "폼"
+    ],
+    "related_ids": [
+      "top-aligned-labels",
+      "input-masking",
+      "delete-extra-text"
+    ],
+    "leverage": "medium",
+    "source": "Form UX Best Practices",
+    "summary": "라벨의 말을 그대로 반복('이메일을 입력하세요')하는 대신, 실제 기대 형식을 보여주는 짧은 예시('name@company.com')를 옅은 톤으로 넣습니다.",
+    "why": "중복 텍스트를 없애고 사용자가 하이픈·국가번호·형식 여부를 묻지 않고 바로 맞게 입력하게 돕습니다.",
+    "as_is": "라벨이 '이메일'인데 입력창 안에도 '이메일을 입력해 주세요'라고 같은 말을 반복함",
+    "to_be": "라벨은 '이메일', placeholder는 'alex@company.com'으로 기대 포맷을 즉각 암시",
+    "prompt": "Use placeholders for concrete format examples (e.g., 'alex@company.com') rather than repeating the label text."
+  },
+  {
+    "id": "input-masking",
+    "domain": "forms",
+    "subdomain": "Input Assistance",
+    "term": "Auto-Formatting & Input Masking",
+    "ko": "자동 포맷팅·입력 마스킹",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-form-input",
+    "tags": [
+      "masking",
+      "card-number",
+      "phone",
+      "자동포맷",
+      "관용입력"
+    ],
+    "related_ids": [
+      "postels-law",
+      "appropriate-input-types",
+      "inline-validation"
+    ],
+    "leverage": "high",
+    "source": "Baymard Checkout UX",
+    "summary": "전화번호·카드번호·금액을 입력할 때 사용자가 공백이나 하이픈을 어떻게 쳐도 자동으로 4자리씩 끊어주거나 콤마를 붙여 오타를 방지합니다.",
+    "why": "'하이픈(-) 없이 숫자만 입력하세요'라며 사용자를 혼내는 대신 시스템이 알아서 정규화하는 것이 정석입니다.",
+    "as_is": "'010-1234-5678'을 입력했더니 '하이픈 없이 입력하라'며 빨간 에러로 거절함",
+    "to_be": "숫자만 쳐도 010-1234-5678로 자동 그룹핑되고 하이픈 붙여넣기도 유연하게 수용",
+    "prompt": "Auto-format structured inputs (phone, credit card, currency) as the user types and accept pasted values with spaces or hyphens gracefully."
+  },
+  {
+    "id": "smart-defaults",
+    "domain": "forms",
+    "subdomain": "Friction Reduction",
+    "term": "Smart Defaults & Pre-Filled Values",
+    "ko": "스마트 기본값 (Smart Defaults)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-form-input",
+    "tags": [
+      "defaults",
+      "friction",
+      "pre-fill",
+      "기본값",
+      "전환"
+    ],
+    "related_ids": [
+      "default-effect",
+      "progressive-disclosure",
+      "hicks-law"
+    ],
+    "leverage": "high",
+    "source": "Luke Wroblewski",
+    "summary": "국가·시간대·통화·가장 흔한 옵션처럼 80% 이상 사용자가 고를 값을 미리 선택해 두어 불필요한 입력·선택 횟수를 최소화합니다.",
+    "why": "폼의 입력 필드가 1개 줄거나 미리 채워질 때마다 완료율이 눈에 띄게 상승합니다.",
+    "as_is": "한국 사용자가 매번 200개 국가 드롭다운을 열어 '대한민국'을 찾아야 함",
+    "to_be": "로케일 기반으로 '대한민국 (+82)'과 'KRW'를 기본 선택해 두고 필요시에만 변경 가능하게 구성",
+    "prompt": "Pre-populate forms with smart defaults (locale country, timezone, most common plan) so 80% of users can confirm instead of typing from scratch."
+  },
+  {
+    "id": "single-column-form",
+    "domain": "forms",
+    "subdomain": "Layout",
+    "term": "Single-Column Vertical Form Flow",
+    "ko": "단일 열 수직 폼 흐름",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-form-input",
+    "tags": [
+      "single-column",
+      "form",
+      "eye-tracking",
+      "단일열",
+      "폼레이아웃"
+    ],
+    "related_ids": [
+      "z-pattern-f-pattern",
+      "top-aligned-labels",
+      "multi-step-form"
+    ],
+    "leverage": "high",
+    "source": "Baymard / CXL Eye-Tracking",
+    "summary": "다단 2~3열 폼은 시선이 지그재그로 흔들리고 필드를 건너뛰기 쉬우므로, 밀접한 한 쌍(예: 유효기간+CVC)만 제외하고 단일 세로 열로 배치합니다.",
+    "why": "위에서 아래로 일직선으로 내려오는 시선 동선은 완료 속도가 빠르고 누락 오류를 크게 줄입니다.",
+    "as_is": "2열로 흩어진 8개 입력창 때문에 사용자가 오른쪽 열을 놓치거나 탭 순서가 엉킴",
+    "to_be": "단일 열 수직 스택(max-w-md)으로 일직선 입력 흐름을 만들고 연관 쌍(MM/YY + CVC)만 같은 줄 배치",
+    "prompt": "Lay out forms in a single vertical column (max-w-md), grouping side-by-side only tightly coupled micro-fields like expiry date and CVC."
+  },
+  {
+    "id": "mark-optional-not-required",
+    "domain": "forms",
+    "subdomain": "Visual Noise",
+    "term": "Mark Optional Fields Instead of Required *",
+    "ko": "필수(*) 대신 선택(Optional)만 표시",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-form-input",
+    "tags": [
+      "optional",
+      "required",
+      "asterisk",
+      "선택표시",
+      "시각잡음"
+    ],
+    "related_ids": [
+      "delete-extra-text",
+      "critique-delete-more",
+      "top-aligned-labels"
+    ],
+    "leverage": "medium",
+    "source": "Nielsen Norman Group",
+    "summary": "대부분의 필드가 필수인 폼에서 모든 라벨마다 빨간 별표(*)를 도배하는 대신, 소수의 비필수 필드에만 '(선택)'을 부드럽게 표기합니다.",
+    "why": "빨간 별표 10개가 화면을 위협적으로 채우는 대신, 건너뛰어도 되는 필드만 깔끔하게 눈에 띕니다.",
+    "as_is": "8개 필드 중 7개에 빨간 별표(*)가 붙어 화면이 경고처럼 보이고 어수선함",
+    "to_be": "필수 표시는 생략하고 유일한 비필수 항목 1개에만 옅은 '(선택)' 텍스트를 병기",
+    "prompt": "When most form fields are required, omit red asterisks and label only the few optional fields with a muted '(선택)' / '(Optional)' tag."
+  },
+  {
+    "id": "multi-step-form",
+    "domain": "forms",
+    "subdomain": "Chunking",
+    "term": "Multi-Step Form Chunking",
+    "ko": "다단계 폼 청킹 (Wizard)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-form-input",
+    "tags": [
+      "multi-step",
+      "wizard",
+      "conversion",
+      "단계분할",
+      "전환율"
+    ],
+    "related_ids": [
+      "stepper-progress-nav",
+      "progressive-disclosure",
+      "zeigarnik-effect"
+    ],
+    "leverage": "high",
+    "source": "Conversion Rate Optimization",
+    "summary": "15개 이상 입력항목이 필요한 가입·결제 폼을 한 페이지에 다 쏟아내지 않고, 3~4개씩 의미 단위로 쪼개어 심리적 진입 장벽을 낮춥니다.",
+    "why": "긴 스크롤 폼을 보는 순간 포기하지만, 첫 단계에 2~3개 쉬운 질문만 있으면 시작 후 완료까지 이어집니다.",
+    "as_is": "한 페이지에 18개 입력칸이 끝없이 펼쳐져 보자마자 압도되어 이탈",
+    "to_be": "1단계 기본 정보(3개) → 2단계 상세 설정(3개) → 3단계 확인으로 쪼개어 완주율 상승",
+    "prompt": "Break long forms (>8 fields) into 3–4 logical steps with a clear progress stepper so each screen feels light and achievable."
+  },
+  {
+    "id": "password-visibility-toggle",
+    "domain": "forms",
+    "subdomain": "Security UX",
+    "term": "Show/Hide Password Toggle + Live Checklist",
+    "ko": "비밀번호 보기 토글 + 실시간 규칙 체크리스트",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-form-input",
+    "tags": [
+      "password",
+      "show-hide",
+      "checklist",
+      "비밀번호",
+      "오타방지"
+    ],
+    "related_ids": [
+      "inline-validation",
+      "user-control-freedom",
+      "appropriate-input-types"
+    ],
+    "leverage": "high",
+    "source": "Nielsen Norman Group",
+    "summary": "비밀번호 확인(2번 입력) 대신 눈 아이콘(보기/숨기기) 토글을 제공하고, 8자 이상·숫자 포함 같은 규칙을 입력 전에 미리 실시간 체크리스트로 보여줍니다.",
+    "why": "제출 버튼을 누른 뒤에야 '특수문자가 빠졌습니다'라고 알려주는 것은 최악의 마찰입니다.",
+    "as_is": "규칙 안내 없이 비밀번호를 2번 입력하게 하고 제출 후 '대문자 1개 이상 필요' 에러 발생",
+    "to_be": "단일 비밀번호 입력창 + 보기 토글 + 입력과 동시에 초록 체크로 바뀌는 3개 규칙 표시",
+    "prompt": "Include an accessible Show/Hide password toggle and a live inline requirement checklist instead of surprising users with rules after submission."
+  },
+  {
+    "id": "appropriate-input-types",
+    "domain": "forms",
+    "subdomain": "Mobile & HTML",
+    "term": "Semantic Input Types & inputmode",
+    "ko": "목적별 입력 타입·모바일 키패드 최적화",
+    "has_as_is_to_be": false,
+    "visual_archetype": "arch-mobile-touch",
+    "tags": [
+      "inputmode",
+      "keyboard",
+      "mobile",
+      "키패드",
+      "HTML5"
+    ],
+    "related_ids": [
+      "input-masking",
+      "autocomplete-attributes",
+      "otp-input-ux"
+    ],
+    "leverage": "high",
+    "source": "Web Platform / Mobile Form UX",
+    "summary": "숫자·전화·이메일·인증번호 입력에 `type='email'`, `inputmode='numeric'`, `inputmode='decimal'`을 지정해 모바일에서 최적의 키패드가 바로 뜨게 합니다.",
+    "why": "인증번호 6자리를 치는데 일반 문자 키보드가 뜨면 숫자 전환을 매번 눌러야 해 오타가 늘어납니다.",
+    "as_is": "OTP·금액 입력창이 기본 type='text'라 모바일에서 한글/영문 키보드가 뜸",
+    "to_be": "inputmode='numeric'·type='email' 지정으로 1초 만에 숫자 패드나 @ 키가 포함된 키보드 호출",
+    "prompt": "Always set semantic HTML input types and inputmode ('numeric', 'decimal', 'email', 'tel') so mobile devices open the optimal soft keyboard."
+  },
+  {
+    "id": "autocomplete-attributes",
+    "domain": "forms",
+    "subdomain": "Autofill",
+    "term": "Standardized Autofill & Autocomplete",
+    "ko": "브라우저 자동완성 속성(autocomplete) 지원",
+    "has_as_is_to_be": false,
+    "visual_archetype": "arch-form-input",
+    "tags": [
+      "autocomplete",
+      "autofill",
+      "checkout",
+      "자동완성",
+      "결제"
+    ],
+    "related_ids": [
+      "appropriate-input-types",
+      "otp-input-ux",
+      "smart-defaults"
+    ],
+    "leverage": "medium",
+    "source": "WHATWG HTML / WCAG 1.3.5",
+    "summary": "이름·이메일·주소·카드·원타임 코드에 표준 `autocomplete` 속성(`email`, `one-time-code`, `cc-number`)을 부여해 브라우저·OS 자동완성이 작동하게 합니다.",
+    "why": "모바일에서 타이핑 40타를 1탭 자동완성으로 줄여주며 접근성 기준(WCAG 1.3.5)도 충족합니다.",
+    "as_is": "autocomplete 속성이 누락되거나 'off'로 막혀 있어 사용자가 주소·카드·인증코드를 매번 직접 타이핑",
+    "to_be": "표준 autocomplete 토큰 지정으로 SMS 인증번호와 저장된 주소가 원탭으로 자동 입력됨",
+    "prompt": "Add standard HTML autocomplete attributes (name, email, street-address, one-time-code, cc-number) to enable effortless browser/OS autofill."
+  },
+  {
+    "id": "radio-vs-dropdown",
+    "domain": "forms",
+    "subdomain": "Selection Controls",
+    "term": "Visible Radios/Pills over Dropdown (≤5 Options)",
+    "ko": "5개 이하 선택지는 드롭다운 대신 노출형 라디오/필",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-form-input",
+    "tags": [
+      "radio",
+      "dropdown",
+      "pills",
+      "선택컨트롤",
+      "클릭절감"
+    ],
+    "related_ids": [
+      "segmented-control-switching",
+      "hicks-law",
+      "accent-border-top-selection"
+    ],
+    "leverage": "high",
+    "source": "Luke Wroblewski / Baymard",
+    "summary": "선택지가 2~5개뿐일 때 드롭다운 안에 숨기지 말고 라디오 카드나 세그먼트 필로 펼쳐 보여 1클릭으로 비교·선택하게 합니다.",
+    "why": "드롭다운은 열기-읽기-선택 2~3단계가 필요하지만, 노출형 필은 한눈에 전체 옵션을 보고 1탭으로 끝납니다.",
+    "as_is": "'배송 방식(일반/빠른/당일)' 3개 옵션을 드롭다운에 숨겨 눌러보기 전까지 옵션을 모름",
+    "to_be": "3개의 선택 카드로 가격·소요시간과 함께 펼쳐 보여 한눈에 비교하고 1클릭 선택",
+    "prompt": "Use visible radio cards or segmented pills instead of a <select> dropdown whenever there are 5 or fewer options."
+  },
+  {
+    "id": "inline-combobox-search",
+    "domain": "forms",
+    "subdomain": "Selection Controls",
+    "term": "Searchable Inline Combobox + Chips",
+    "ko": "검색형 인라인 콤보박스 + 선택 칩",
+    "has_as_is_to_be": true,
+    "visual_archetype": "bespoke-nested-modals",
+    "tags": [
+      "combobox",
+      "chips",
+      "multi-select",
+      "콤보박스",
+      "다중선택"
+    ],
+    "related_ids": [
+      "nested-modals",
+      "instant-search-filtering",
+      "active-filter-chips"
+    ],
+    "leverage": "high",
+    "source": "gokhan (@gkurttech) — How to unslop your UI #3",
+    "summary": "참석자·태그·카테고리 다중 선택을 새 모달로 띄우지 않고, 현재 폼 안의 검색 가능한 인라인 콤보박스로 즉시 고르고 선택 항목은 삭제 가능한 칩으로 표시합니다.",
+    "why": "컨텍스트 전환 없이 타이핑과 엔터만으로 여러 항목을 고속 추가·제거할 수 있습니다.",
+    "as_is": "게스트 추가를 누르면 새 모달이 열리고, 그룹 생성을 누르면 또 모달이 쌓임",
+    "to_be": "현재 모달 내부의 인라인 검색 콤보박스에서 즉시 검색·선택하고 상단에 칩(×)으로 누적",
+    "prompt": "Use a searchable inline combobox with removable selected chips for multi-select fields instead of spawning secondary picker modals."
+  },
+  {
+    "id": "toggle-vs-checkbox",
+    "domain": "forms",
+    "subdomain": "Selection Controls",
+    "term": "Toggle Switch (Instant) vs Checkbox (Submit)",
+    "ko": "토글(즉시 반영) vs 체크박스(저장 후 반영) 구분",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-affordance-state",
+    "tags": [
+      "toggle",
+      "switch",
+      "checkbox",
+      "토글",
+      "체크박스"
+    ],
+    "related_ids": [
+      "optimistic-ui",
+      "signifier",
+      "jakobs-law"
+    ],
+    "leverage": "high",
+    "source": "Nielsen Norman Group",
+    "summary": "토글 스위치는 전등 스위치처럼 누르는 즉시 시스템에 적용되는 설정에, 체크박스는 '저장' 버튼을 눌러야 확정되는 폼 항목이나 다중 선택에 사용합니다.",
+    "why": "토글을 켰는데 아래 '저장' 버튼을 따로 눌러야 반영되면 사용자는 설정이 저장됐다고 착각하고 나갑니다.",
+    "as_is": "설정을 토글 스위치로 만들어 놓고 하단 '변경사항 저장'을 안 누르면 원래대로 초기화됨",
+    "to_be": "즉시 반영 설정(다크모드·알림)은 토글 스위치, 제출 필요한 동의·목록 선택은 체크박스로 엄격 구분",
+    "prompt": "Use toggle switches exclusively for settings that take effect immediately, and checkboxes for selections that require a Submit/Save confirmation."
+  },
+  {
+    "id": "stepper-numeric-input",
+    "domain": "forms",
+    "subdomain": "Numeric Input",
+    "term": "Minus/Plus Numeric Stepper",
+    "ko": "증감 스테퍼 입력 (- / +)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-form-input",
+    "tags": [
+      "stepper",
+      "quantity",
+      "counter",
+      "수량조절",
+      "터치"
+    ],
+    "related_ids": [
+      "fitts-law",
+      "touch-target-44px",
+      "appropriate-input-types"
+    ],
+    "leverage": "medium",
+    "source": "E-commerce & Booking UX",
+    "summary": "인원수·수량처럼 1~10 사이의 작은 정수 조절에는 키보드 입력창이나 드롭다운 대신 큼직한 `-` / `+` 스테퍼 버튼을 제공합니다.",
+    "why": "모바일에서 소프트 키보드를 띄우지 않고도 1탭으로 수량을 정확히 조절할 수 있습니다.",
+    "as_is": "수량을 1에서 2로 바꾸려고 입력창을 눌러 키보드를 띄우고 백스페이스 후 2를 입력함",
+    "to_be": "44px 터치 영역의 [ -  2  + ] 스테퍼로 키보드 없이 1탭 증감 (최소값 시 - 자동 비활성)",
+    "prompt": "Use a tactile [- value +] numeric stepper for small integer adjustments (guests, quantity) so users can change values in one tap without opening a keyboard."
+  },
+  {
+    "id": "otp-input-ux",
+    "domain": "forms",
+    "subdomain": "Authentication",
+    "term": "Paste-Friendly Auto-Advance OTP Input",
+    "ko": "붙여넣기·자동이동 지원 OTP 입력",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-form-input",
+    "tags": [
+      "otp",
+      "2fa",
+      "paste",
+      "인증번호",
+      "자동이동"
+    ],
+    "related_ids": [
+      "autocomplete-attributes",
+      "appropriate-input-types",
+      "postels-law"
+    ],
+    "leverage": "high",
+    "source": "Auth UX Best Practices",
+    "summary": "6자리 인증번호 입력 시 1칸 입력마다 자동 포커스 이동, 백스페이스 시 이전 칸 복귀, 6자리 통째로 붙여넣기(Paste) 및 마지막 자리 입력 시 자동 제출을 지원합니다.",
+    "why": "6칸 분리 OTP에서 복사-붙여넣기가 첫 칸에만 들어가면 사용자는 엄청난 분노를 느낍니다.",
+    "as_is": "6자리 코드를 복사해 붙여넣기했는데 첫 칸에 '4' 한 글자만 들어가고 나머지가 잘림",
+    "to_be": "onPaste로 6칸 자동 분배, 입력 시 자동 다음 칸 이동, 6자리 완성 시 즉시 검증 실행",
+    "prompt": "Build 6-digit OTP inputs with full paste-splitting, auto-advance on digit entry, Backspace jump-back, autocomplete='one-time-code', and auto-submit."
+  },
+  {
+    "id": "field-width-affordance",
+    "domain": "forms",
+    "subdomain": "Signifiers",
+    "term": "Proportional Field Width Signifier",
+    "ko": "기대 길이 비례 입력창 너비",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-form-input",
+    "tags": [
+      "width",
+      "affordance",
+      "form",
+      "입력창너비",
+      "시그니파이어"
+    ],
+    "related_ids": [
+      "signifier",
+      "single-column-form",
+      "placeholder-as-example"
+    ],
+    "leverage": "medium",
+    "source": "Baymard / Luke Wroblewski",
+    "summary": "우편번호(5자리), CVC(3자리), 연도(4자리) 같은 짧은 값의 입력창은 전체 폭으로 늘리지 않고 기대 글자 수에 비례하는 폭으로 만들어 직관적 단서를 줍니다.",
+    "why": "3자리 CVC 칸이 가로 500px이면 사용자가 '카드번호 전체를 치는 건가?' 하고 순간 망설입니다.",
+    "as_is": "CVC(3자리)와 우편번호 입력칸이 이메일 칸과 똑같이 가로 100%로 길게 늘어져 있음",
+    "to_be": "CVC는 w-24, 유효기간은 w-28, 이메일은 w-full처럼 기대 길이에 비례해 폭을 설계",
+    "prompt": "Size short structured inputs (ZIP, CVC, expiry, year) proportionally to their expected character count so field width acts as a visual signifier."
+  },
+  {
+    "id": "error-summary-anchor",
+    "domain": "forms",
+    "subdomain": "Error Handling",
+    "term": "Top Error Summary + Auto-Focus First Error",
+    "ko": "오류 요약 배너 + 첫 오류 자동 스크롤·포커스",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-feedback-toast",
+    "tags": [
+      "error-summary",
+      "focus",
+      "form",
+      "오류요약",
+      "자동포커스"
+    ],
+    "related_ids": [
+      "inline-validation",
+      "constructive-error-message",
+      "aria-live-region"
+    ],
+    "leverage": "high",
+    "source": "GOV.UK Design System / W3C",
+    "summary": "긴 폼 제출 시 오류가 있으면 화면 위쪽에서 보이지 않는 오류를 방치하지 않고, 첫 번째 오류 필드로 부드럽게 스크롤·포커스하고 필요시 상단 요약 링크를 띄웁니다.",
+    "why": "제출 버튼을 눌렀는데 화면 맨 위에 빨간 글씨가 숨어 있어 아무 일도 안 일어난 것처럼 보이는 버그를 막습니다.",
+    "as_is": "긴 폼 하단에서 제출 클릭 시 상단 필드에 에러가 났지만 스크롤이 안 움직여 무반응처럼 보임",
+    "to_be": "제출 실패 시 첫 오류 필드로 자동 스크롤 + 포커스 이동 + role='alert' 오류 요약 제공",
+    "prompt": "On failed form submission, automatically scroll to and focus the first invalid field, and announce an accessible error summary when multiple fields fail."
+  },
+  {
+    "id": "unsaved-changes-guard",
+    "domain": "forms",
+    "subdomain": "Data Safety",
+    "term": "Unsaved Changes Protection (Dirty Guard)",
+    "ko": "미저장 변경사항 이탈 방지",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-feedback-toast",
+    "tags": [
+      "autosave",
+      "dirty-state",
+      "data-loss",
+      "이탈방지",
+      "임시저장"
+    ],
+    "related_ids": [
+      "sticky-footer-actions",
+      "autosave-indicator",
+      "user-control-freedom"
+    ],
+    "leverage": "high",
+    "source": "Enterprise Form UX",
+    "summary": "폼을 수정한 상태에서 실수로 탭을 닫거나 모달 배경을 눌렀을 때 작성 내용이 증발하지 않도록 '저장하지 않은 변경사항' 경고나 자동 임시저장을 둡니다.",
+    "why": "10분 공들여 쓴 글이 모달 바깥 오클릭 한 번으로 날아가는 것은 가장 치명적인 신뢰 손실입니다.",
+    "as_is": "긴 폼을 작성하다 모달 바깥을 실수로 클릭하자 확인 없이 닫혀 입력 내용이 전부 증발함",
+    "to_be": "dirty 상태 감지 시 배경 클릭 즉시 닫힘 방지 + '변경사항을 버리시겠습니까?' 확인 또는 자동 초안 저장",
+    "prompt": "Guard dirty forms against accidental data loss: disable silent backdrop-dismiss when modified and prompt before discarding unsaved edits (or autosave drafts)."
+  },
+  {
+    "id": "autosave-indicator",
+    "domain": "forms",
+    "subdomain": "Data Safety",
+    "term": "Reassuring Autosave Status Indicator",
+    "ko": "안심 자동저장 상태 표시",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-feedback-toast",
+    "tags": [
+      "autosave",
+      "status",
+      "notion",
+      "자동저장",
+      "신뢰"
+    ],
+    "related_ids": [
+      "unsaved-changes-guard",
+      "visibility-of-system-status",
+      "optimistic-ui"
+    ],
+    "leverage": "medium",
+    "source": "Google Docs / Notion UX",
+    "summary": "편집기나 설정에서 자동저장이 작동할 때 상단에 조용히 '저장 중… → 방금 저장됨 ✓' 상태를 보여주어 사용자가 저장 버튼을 찾지 않고 안심하게 합니다.",
+    "why": "자동저장인데 표시가 없으면 사용자는 불안해서 Ctrl+S를 계속 누르거나 데이터가 날아갈까 걱정합니다.",
+    "as_is": "자동저장 기능이 있지만 화면에 아무 표시가 없어 저장이 됐는지 안 됐는지 불안함",
+    "to_be": "헤더 우측에 저대비 텍스트로 '저장 중…' → '✓ 14:22 저장됨' 상태를 조용히 갱신",
+    "prompt": "Surface a quiet, non-intrusive autosave status indicator ('Saving…' -> 'Saved just now ✓') in the editor header to reassure users without modals."
+  },
+  {
+    "id": "inline-edit-click",
+    "domain": "forms",
+    "subdomain": "Direct Manipulation",
+    "term": "Click-to-Edit Inline Field",
+    "ko": "인라인 클릭 즉시 편집",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-form-input",
+    "tags": [
+      "inline-edit",
+      "direct-manipulation",
+      "notion",
+      "인라인편집",
+      "효율"
+    ],
+    "related_ids": [
+      "nested-modals",
+      "autosave-indicator",
+      "hover-surface-shift"
+    ],
+    "leverage": "medium",
+    "source": "Notion / Linear UX",
+    "summary": "제목이나 태그 하나를 고치기 위해 별도 '수정 페이지'나 모달로 이동하지 않고, 텍스트를 클릭하면 그 자리에서 바로 입력창으로 바뀌고 Enter/Blur로 저장합니다.",
+    "why": "단순 오타 수정에 필요한 클릭 수와 페이지 전환 비용을 5단계에서 1단계로 압축합니다.",
+    "as_is": "프로젝트 이름 한 글자를 고치려고 설정 > 일반 > 수정 버튼 > 저장의 4단계를 거쳐야 함",
+    "to_be": "제목에 마우스를 올리면 미세 편집 배경이 나타나고 클릭 즉시 인라인 수정 후 Enter로 저장",
+    "prompt": "Allow quick single-field edits inline (click text -> input with Enter to save / Escape to cancel) instead of routing to a separate edit page."
+  },
+  {
+    "id": "character-counter-threshold",
+    "domain": "forms",
+    "subdomain": "Constraints",
+    "term": "Threshold-Based Character Counter",
+    "ko": "임계점 기반 글자 수 카운터",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-form-input",
+    "tags": [
+      "counter",
+      "maxlength",
+      "constraint",
+      "글자수",
+      "피드백"
+    ],
+    "related_ids": [
+      "inline-validation",
+      "delete-extra-text",
+      "tabular-numerals"
+    ],
+    "leverage": "medium",
+    "source": "X / Twitter & Form UX",
+    "summary": "글자 수 제한이 있는 입력창에서 한도를 넘기면 무조건 입력을 막아 자르는 대신, 남은 글자 수를 초과 표시(-12)로 허용해 사용자가 문장을 다듬을 여유를 줍니다.",
+    "why": "붙여넣기한 문장이 끝에서 무자비하게 잘려나가면 사용자가 무엇을 지우고 편집할지 막막해집니다.",
+    "as_is": "maxlength로 입력이 딱 끊겨 붙여넣은 문장 끝부분이 소리 없이 잘려나감",
+    "to_be": "한도의 75% 도달 시 카운터 노출, 초과 시 입력은 허용하되 빨간 '-14' 표시와 제출 가드로 편집 지원",
+    "prompt": "Avoid hard-truncating maxlength pastes: show a soft character counter as users approach the limit, and highlight overflow (-N) so they can edit smoothly."
+  },
+  {
+    "id": "date-range-presets",
+    "domain": "forms",
+    "subdomain": "Date Pickers",
+    "term": "Quick Date Presets + Calendar",
+    "ko": "자주 쓰는 기간 프리셋 + 달력",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-form-input",
+    "tags": [
+      "date-picker",
+      "presets",
+      "analytics",
+      "기간선택",
+      "프리셋"
+    ],
+    "related_ids": [
+      "smart-defaults",
+      "hicks-law",
+      "popover-over-modal"
+    ],
+    "leverage": "high",
+    "source": "Analytics & SaaS UX",
+    "summary": "날짜 범위 선택 시 매번 달력에서 시작일·종료일을 두 번 클릭하게 하지 않고 좌측에 '오늘 / 최근 7일 / 최근 30일 / 이번 달' 원클릭 프리셋을 제공합니다.",
+    "why": "대시보드 기간 조회의 90%는 반복되는 표준 구간이므로 프리셋이 클릭 수를 1/4로 줄입니다.",
+    "as_is": "최근 7일을 보려고 매번 달력을 열고 오늘에서 7일 전을 손으로 세어 두 번 클릭함",
+    "to_be": "달력 팝오버 좌측에 '최근 7일 · 30일 · 90일 · 이번 분기' 원클릭 프리셋 레일 배치",
+    "prompt": "Pair date-range calendars with a quick-preset rail ('Last 7 days', 'Last 30 days', 'This month') for one-click selection of common intervals."
+  },
+  {
+    "id": "file-dropzone-paste",
+    "domain": "forms",
+    "subdomain": "Uploads",
+    "term": "Drag-Drop + Click + Clipboard Paste Upload",
+    "ko": "드래그·클릭·붙여넣기 통합 파일 업로드",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-form-input",
+    "tags": [
+      "upload",
+      "dropzone",
+      "paste",
+      "파일업로드",
+      "편의성"
+    ],
+    "related_ids": [
+      "visibility-of-system-status",
+      "constructive-error-message",
+      "affordance"
+    ],
+    "leverage": "medium",
+    "source": "Modern Web App UX",
+    "summary": "파일 업로드 영역에 드래그 앤 드롭, 클릭 탐색, Ctrl+V 스크린샷 붙여넣기를 모두 지원하고 허용 형식·최대 용량·업로드 진행률을 명확히 표시합니다.",
+    "why": "스크린샷을 찍고 파일로 저장한 뒤 찾아 올리는 5단계를 Ctrl+V 한 번으로 끝낼 수 있습니다.",
+    "as_is": "작은 '파일 선택' 버튼만 있고 허용 용량 안내가 없어 올린 뒤에야 '10MB 초과' 에러 발생",
+    "to_be": "점선 드롭존(드래그 시 하이라이트) + Ctrl+V 붙여넣기 + 허용 확장자/최대 용량 사전 안내 + 진행 바",
+    "prompt": "Build file uploaders as generous dropzones supporting drag-and-drop, click, and Ctrl+V paste, with upfront file type/size limits and live upload progress."
+  },
+  {
+    "id": "clearable-input-button",
+    "domain": "forms",
+    "subdomain": "Micro-Controls",
+    "term": "Inline Clear (×) Action on Filled Inputs",
+    "ko": "입력값 원클릭 지우기(×) 버튼",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-search-filter",
+    "tags": [
+      "clear-button",
+      "search",
+      "mobile",
+      "지우기버튼",
+      "입력"
+    ],
+    "related_ids": [
+      "instant-search-filtering",
+      "touch-target-44px",
+      "user-control-freedom"
+    ],
+    "leverage": "medium",
+    "source": "Apple HIG / Search UX",
+    "summary": "검색창이나 필터 입력칸에 텍스트가 1글자 이상 들어있을 때만 우측 끝에 원클릭 지우기(×) 버튼을 띄워 백스페이스 연타를 없앱니다.",
+    "why": "특히 모바일에서 긴 검색어를 지우려고 백스페이스를 꾹 누르는 불편을 1탭으로 해결합니다.",
+    "as_is": "검색어를 바꾸려면 15글자를 백스페이스로 하나씩 지우거나 전체 선택 후 삭제해야 함",
+    "to_be": "값이 있을 때만 우측에 × 버튼이 나타나 1탭으로 즉시 비우고 입력창 포커스를 유지",
+    "prompt": "Show an inline clear (×) button inside search and filter inputs whenever non-empty, returning focus to the input after clearing."
+  },
+  {
+    "id": "primary-secondary-button-order",
+    "domain": "forms",
+    "subdomain": "Buttons",
+    "term": "Unmistakable Primary vs Secondary CTA",
+    "ko": "프라이머리 vs 세컨더리 버튼 위계 분리",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-button-cta",
+    "tags": [
+      "cta",
+      "buttons",
+      "hierarchy",
+      "버튼위계",
+      "전환"
+    ],
+    "related_ids": [
+      "destructive-color-restraint",
+      "60-30-10-color-rule",
+      "visual-anchor"
+    ],
+    "leverage": "high",
+    "source": "Refactoring UI",
+    "summary": "한 영역에 솔리드 프라이머리 버튼은 최대 1개만 두고, 취소·보조 액션은 아웃라인(Secondary)이나 고스트(Tertiary) 스타일로 무게를 확실히 낮춥니다.",
+    "why": "'취소'와 '저장'이 똑같은 채움 버튼이면 오클릭 확률이 치솟고 결정 시간이 길어집니다.",
+    "as_is": "'취소', '임시저장', '제출' 3개 버튼이 모두 똑같은 크기의 진한 솔리드 버튼으로 나열됨",
+    "to_be": "제출(솔리드 인디고), 임시저장(아웃라인), 취소(고스트 텍스트) 3단 무게로 즉각 구분",
+    "prompt": "Enforce strict button hierarchy: at most one solid primary CTA per group, with secondary actions as subtle outlines and cancel/tertiary actions as ghost links."
+  },
+  {
+    "id": "prevent-double-submit",
+    "domain": "forms",
+    "subdomain": "Resilience",
+    "term": "Submit Loading Lock (Anti Double-Submit)",
+    "ko": "중복 제출 방지 로딩 잠금",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-button-cta",
+    "tags": [
+      "idempotency",
+      "loading-button",
+      "payment",
+      "중복제출방지",
+      "안정성"
+    ],
+    "related_ids": [
+      "visibility-of-system-status",
+      "optimistic-ui",
+      "cls-layout-shift"
+    ],
+    "leverage": "high",
+    "source": "Payment & Form Resilience",
+    "summary": "결제·저장 버튼 클릭 즉시 버튼을 비활성화하고 버튼 너비가 흔들리지 않게 유지하면서 인라인 스피너 + 진행 문구('결제 처리 중…')를 표시합니다.",
+    "why": "응답이 1초만 늦어도 사용자는 버튼을 2~3번 연타해 중복 결제나 중복 생성을 일으킵니다.",
+    "as_is": "결제 버튼 클릭 후 아무 변화가 없어 사용자가 2번 더 눌러 중복 요청 발생",
+    "to_be": "클릭 즉시 동일 너비 유지 상태로 스피너 + '처리 중…' 잠금, 완료/실패 시 명확한 피드백 복귀",
+    "prompt": "Lock submit buttons immediately on click with a width-preserving inline spinner and progress label ('Saving…') to prevent accidental double-submissions."
+  },
+  {
+    "id": "preserve-form-on-error",
+    "domain": "forms",
+    "subdomain": "Forgiveness",
+    "term": "Never Wipe User Input on Error",
+    "ko": "오류 발생 시 사용자 입력값 보존",
+    "has_as_is_to_be": false,
+    "visual_archetype": "arch-form-input",
+    "tags": [
+      "forgiveness",
+      "error",
+      "state",
+      "입력보존",
+      "관용성"
+    ],
+    "related_ids": [
+      "error-summary-anchor",
+      "inline-validation",
+      "unsaved-changes-guard"
+    ],
+    "leverage": "high",
+    "source": "Nielsen Usability Heuristics",
+    "summary": "서버 검증이나 네트워크 오류로 제출이 실패했을 때 비밀번호 등 민감 필드를 제외한 모든 사용자 입력값을 그대로 유지해 재입력 고통을 막습니다.",
+    "why": "필드 하나 틀렸다고 10개 입력칸을 전부 초기화하면 사용자는 즉시 사이트를 닫습니다.",
+    "as_is": "휴대폰 번호 오타로 제출 실패하자 페이지가 새로고침되며 12개 입력값이 전부 비워짐",
+    "to_be": "모든 입력값을 보존한 채 문제가 된 1개 필드만 붉게 강조하고 커서를 바로 이동",
+    "prompt": "Preserve all entered form values when submission or validation fails, highlighting only the specific field(s) that need correction."
+  },
+  {
+    "id": "conditional-fields-reveal",
+    "domain": "forms",
+    "subdomain": "Dynamic Forms",
+    "term": "Contextual Conditional Field Reveal",
+    "ko": "조건부 필드 동적 노출",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-form-input",
+    "tags": [
+      "conditional",
+      "dynamic-form",
+      "progressive",
+      "조건부필드",
+      "폼"
+    ],
+    "related_ids": [
+      "progressive-disclosure",
+      "single-column-form",
+      "cognitive-load-reduction"
+    ],
+    "leverage": "medium",
+    "source": "Form Design Patterns",
+    "summary": "'법인 회원'이나 '다른 주소로 배송'을 선택했을 때만 사업자번호·배송지 입력칸이 부드럽게 펼쳐지도록 해 불필요한 필드를 숨깁니다.",
+    "why": "해당하지도 않는 필드를 비활성 상태로 5개씩 깔아두면 폼이 실제보다 훨씬 길고 복잡해 보입니다.",
+    "as_is": "개인 회원인데도 사업자등록번호·법인명 입력칸이 항상 노출되어 폼이 길고 혼란스러움",
+    "to_be": "'법인' 선택 시에만 관련 필드 2개가 부드럽게 슬라이드 다운되어 노출됨",
+    "prompt": "Reveal conditional form fields dynamically only when the triggering option is selected, keeping the default form lean and uncluttered."
+  },
+  {
+    "id": "range-slider-with-inputs",
+    "domain": "forms",
+    "subdomain": "Numeric Input",
+    "term": "Dual Slider + Direct Numeric Input",
+    "ko": "슬라이더 + 직접 숫자 입력 병행",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-form-input",
+    "tags": [
+      "slider",
+      "range",
+      "precision",
+      "슬라이더",
+      "정밀입력"
+    ],
+    "related_ids": [
+      "fitts-law",
+      "stepper-numeric-input",
+      "user-control-freedom"
+    ],
+    "leverage": "medium",
+    "source": "Nielsen Norman Group",
+    "summary": "가격 범위나 비율 조절에서 슬라이더만 두면 정확한 숫자(예: 150,000원)를 맞추기 어렵으므로, 옆에 직접 타이핑할 수 있는 숫자 입력칸을 함께 동기화합니다.",
+    "why": "대략적 탐색은 슬라이더가 빠르고, 정확한 목표값 입력은 타이핑이 빠르므로 둘을 결합하면 최상입니다.",
+    "as_is": "슬라이더만 있어서 150,000원을 맞추려다 148,500원과 152,000원 사이에서 손가락이 미끄러짐",
+    "to_be": "슬라이더와 최소/최대 숫자 입력칸을 양방향 바인딩해 탐색과 정밀 입력 모두 완벽 지원",
+    "prompt": "Always pair range sliders with synchronized numeric input fields when users may need to enter an exact value."
+  }
+]

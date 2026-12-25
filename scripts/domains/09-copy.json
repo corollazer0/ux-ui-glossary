@@ -1,0 +1,842 @@
+[
+  {
+    "id": "delete-extra-text",
+    "domain": "copy",
+    "subdomain": "Conciseness",
+    "term": "Delete Extra Text",
+    "ko": "군더더기 보조 문구 삭제",
+    "has_as_is_to_be": true,
+    "visual_archetype": "bespoke-delete-text",
+    "tags": [
+      "unslop",
+      "helper-text",
+      "cognitive-load",
+      "문구삭제",
+      "간결성"
+    ],
+    "related_ids": [
+      "write-plain-copy",
+      "critique-delete-more",
+      "scannability"
+    ],
+    "leverage": "high",
+    "source": "gokhan (@gkurttech) — How to unslop your UI #2",
+    "summary": "입력 폼과 CTA 버튼 주변에 AI가 과잉 친절로 덧붙이는 당연한 부제·장황한 설명·중복 안내문을 과감히 삭제해 인지 부하를 낮추고 스캔 속도를 높입니다.",
+    "why": "'이메일 주소를 아래 입력란에 정확하게 입력해 주시면 확인 메일을 발송해 드립니다' 같은 사족은 아무도 안 읽고 화면만 무겁게 합니다.",
+    "as_is": "폼 제목 아래 2줄 설명, 각 입력창 아래 장황한 헬퍼 텍스트, CTA 아래 부가 문구가 빼곡함",
+    "to_be": "명확한 제목·라벨·핵심 CTA만 남기고 당연한 설명 문구를 모두 제거해 한눈에 스캔 가능",
+    "prompt": "Delete redundant subtitles, obvious helper text, and filler descriptions around form inputs and CTAs to minimize cognitive load and boost scannability."
+  },
+  {
+    "id": "write-plain-copy",
+    "domain": "copy",
+    "subdomain": "Clarity",
+    "term": "Write Plain Copy",
+    "ko": "은유 대신 직설적 일반 명사 카피",
+    "has_as_is_to_be": true,
+    "visual_archetype": "bespoke-plain-copy",
+    "tags": [
+      "unslop",
+      "plain-language",
+      "microcopy",
+      "직설카피",
+      "명사형"
+    ],
+    "related_ids": [
+      "delete-extra-text",
+      "information-scent",
+      "action-oriented-cta"
+    ],
+    "leverage": "high",
+    "source": "gokhan (@gkurttech) — How to unslop your UI #4",
+    "summary": "'Room to breathe', 'Your digital sanctuary' 같은 시적·은유적 카피 대신 'Files', 'Storage', 'Backups'처럼 기능을 0.1초 만에 드러내는 평범하고 정확한 단어를 씁니다.",
+    "why": "재치 있는 은유는 카피라이터만 즐거울 뿐, 바쁜 사용자는 '그래서 이게 무슨 기능이지?' 하며 멈칫합니다.",
+    "as_is": "'Room to breathe', 'Effortless harmony', 'Peace of mind' 같은 모호한 은유적 소제목 사용",
+    "to_be": "'Files', 'Storage', 'Backups'처럼 기능을 있는 그대로 가리키는 평명한 명사형 헤딩으로 교체",
+    "prompt": "Write plain, literal UI copy: replace poetic/metaphorical headings ('Room to breathe') with direct functional nouns ('Files', 'Storage', 'Backups')."
+  },
+  {
+    "id": "action-oriented-cta",
+    "domain": "copy",
+    "subdomain": "Buttons",
+    "term": "Verb + Object Specific CTA Labels",
+    "ko": "동사+목적어 구체적 CTA 라벨",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-button-cta",
+    "tags": [
+      "cta",
+      "verb",
+      "microcopy",
+      "버튼라벨",
+      "명확성"
+    ],
+    "related_ids": [
+      "destructive-confirmation",
+      "write-plain-copy",
+      "clear-exit-escapes"
+    ],
+    "leverage": "high",
+    "source": "UX Writing Best Practices",
+    "summary": "'확인', '예', '제출' 같은 맥락 없는 버튼 대신 '초안 저장', '팀원 초대', '계정 삭제'처럼 클릭 시 일어날 정확한 결과를 동사+목적어로 씁니다.",
+    "why": "사용자는 대화상자 본문을 읽지 않고 버튼 텍스트만 보고 누르는 경우가 많으므로 버튼 자체가 설명이어야 합니다.",
+    "as_is": "모달 버튼이 '[취소] [확인]'으로만 되어 있어 본문을 정독해야 무엇을 확인하는지 앎",
+    "to_be": "'[계속 편집] [변경사항 버리기]'처럼 두 버튼 모두 클릭 결과를 구체적 동사로 명시",
+    "prompt": "Label every button with a specific Verb + Object ('Save draft', 'Delete project') instead of vague 'OK', 'Yes', or 'Submit'."
+  },
+  {
+    "id": "constructive-error-message",
+    "domain": "copy",
+    "subdomain": "Error Copy",
+    "term": "3-Part Constructive Error Copy",
+    "ko": "원인+해결책 제시형 오류 메시지",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-microcopy",
+    "tags": [
+      "error-copy",
+      "helpful",
+      "tone",
+      "오류메시지",
+      "복구"
+    ],
+    "related_ids": [
+      "inline-validation",
+      "inline-banner-vs-toast",
+      "error-summary-anchor"
+    ],
+    "leverage": "high",
+    "source": "Nielsen Heuristic #9",
+    "summary": "'Error 422: Invalid input' 같은 개발자 코드나 '잘못 입력했습니다' 같은 비난 대신, ①무엇이 문제인지 ②어떻게 고치면 되는지를 평이한 말로 1줄 안내합니다.",
+    "why": "사용자를 탓하지 않고 즉각적인 해결 행동을 제시하면 오류 직후 이탈률을 크게 낮출 수 있습니다.",
+    "as_is": "'Error 400: Invalid format' 또는 '올바르지 않은 값입니다'처럼 원인도 해결책도 없음",
+    "to_be": "'비밀번호에 숫자를 1개 이상 포함해 주세요'처럼 바로 고칠 수 있는 구체적 행동 안내",
+    "prompt": "Write constructive error messages in plain language: state what went wrong and exactly how to fix it — never expose raw error codes or blame the user."
+  },
+  {
+    "id": "front-loaded-headings",
+    "domain": "copy",
+    "subdomain": "Scannability",
+    "term": "Front-Loaded Keyword Headings",
+    "ko": "핵심 키워드 앞배치 (Front-Loading)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-microcopy",
+    "tags": [
+      "front-loading",
+      "scannability",
+      "headings",
+      "앞배치",
+      "스캔"
+    ],
+    "related_ids": [
+      "scannability",
+      "z-pattern-f-pattern",
+      "write-plain-copy"
+    ],
+    "leverage": "high",
+    "source": "Nielsen Norman Group",
+    "summary": "제목·탭·리스트 항목의 가장 중요한 정보 키워드를 첫 1~2단어에 배치해 F-패턴 스캔 시 앞머리만 보고도 내용을 파악하게 합니다.",
+    "why": "'How to configure your API keys'보다 'API 키 설정하기'가 왼쪽 2단어만 훑을 때 3배 빨리 잡힙니다.",
+    "as_is": "'효율적인 작업을 위한 다크모드 설정 방법'처럼 핵심어가 문장 맨 뒤에 숨어 있음",
+    "to_be": "'다크모드 설정: 작업 효율 높이기'처럼 핵심 키워드를 맨 앞에 배치",
+    "prompt": "Front-load key nouns in headings, list items, and tabs so the first 2 words carry the core meaning during F-pattern scanning."
+  },
+  {
+    "id": "eliminate-double-negatives",
+    "domain": "copy",
+    "subdomain": "Clarity",
+    "term": "Positive Framing (No Double Negatives)",
+    "ko": "긍정형 문장 (이중 부정 금지)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-microcopy",
+    "tags": [
+      "double-negative",
+      "checkbox",
+      "clarity",
+      "긍정문",
+      "오해방지"
+    ],
+    "related_ids": [
+      "toggle-vs-checkbox",
+      "write-plain-copy",
+      "cognitive-load-reduction"
+    ],
+    "leverage": "high",
+    "source": "UX Writing Fundamentals",
+    "summary": "'마케팅 수신 거부 안 함'이나 '알림 끄기 비활성화' 같은 이중 부정 체크박스를 없애고, 체크=켜짐, 해제=꺼짐이 직관적으로 일치하는 긍정형 문장으로 씁니다.",
+    "why": "이중 부정은 사용자를 멈춰 서서 논리 퍼즐을 풀게 만들고 오설정을 유발합니다.",
+    "as_is": "[✓] 주간 요약 이메일 수신 거부 안 함 (체크하면 받는 건지 안 받는 건지 헷갈림)",
+    "to_be": "[✓] 주간 요약 이메일 받기 (체크 = 받음, 해제 = 안 받음으로 직관적 일치)",
+    "prompt": "Write checkbox and toggle labels in clear positive phrasing (checked = ON, unchecked = OFF); strictly forbid double negatives."
+  },
+  {
+    "id": "consistent-terminology",
+    "domain": "copy",
+    "subdomain": "Vocabulary",
+    "term": "One Concept, One Term Consistency",
+    "ko": "단일 개념 단일 용어 일관성",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-microcopy",
+    "tags": [
+      "consistency",
+      "glossary",
+      "terminology",
+      "용어일관성",
+      "신뢰"
+    ],
+    "related_ids": [
+      "write-plain-copy",
+      "navigation-redundancy-trim",
+      "jakobs-law"
+    ],
+    "leverage": "high",
+    "source": "Nielsen Heuristic #4",
+    "summary": "같은 기능을 어떤 화면에서는 '워크스페이스', 다른 버튼에서는 '팀', 모달에서는 '조직'이라고 섞어 부르지 않고 제품 전체에서 단 하나의 공식 용어로 통일합니다.",
+    "why": "용어가 흔들리면 사용자는 서로 다른 두 기능이라고 오해해 학습 비용이 배로 듭니다.",
+    "as_is": "상단 탭은 '프로젝트', 버튼은 '새 작업공간 만들기', 삭제 모달은 '보드 삭제'로 제각각",
+    "to_be": "전 화면에서 '프로젝트' 단일 용어로 통일해 멘탈 모델 일관성 유지",
+    "prompt": "Enforce strict terminology consistency: pick one canonical noun for each domain object and use it identically across nav, buttons, and modals."
+  },
+  {
+    "id": "human-readable-timestamps",
+    "domain": "copy",
+    "subdomain": "Formatting",
+    "term": "Relative Time + Exact Tooltip Timestamp",
+    "ko": "상대 시간 표시 + 호버 시 정확한 시각",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-microcopy",
+    "tags": [
+      "timestamp",
+      "relative-time",
+      "timezone",
+      "시간표기",
+      "가독성"
+    ],
+    "related_ids": [
+      "tooltip-timing",
+      "tabular-numerals",
+      "scannability"
+    ],
+    "leverage": "medium",
+    "source": "Social & Collaboration UX",
+    "summary": "최근 이벤트는 '2026-12-25T21:42:08Z' 같은 기계 문자열 대신 '3분 전', '어제 오후 4:10'으로 읽히게 하고, 마우스를 올리면 정확한 현지 시각(KST)을 보여줍니다.",
+    "why": "사용자가 현재 시각에서 UTC를 암산하는 인지 노력을 없애면서 감사·추적 정밀도도 유지합니다.",
+    "as_is": "활동 로그에 '2026-12-25T12:40:00.000Z'가 그대로 출력되어 한국 시간으로 암산해야 함",
+    "to_be": "최근 항목은 '12분 전', 오래된 항목은 '12월 20일'로 표기하고 호버 툴팁에 정확한 KST 시각 표시",
+    "prompt": "Format recent timestamps in human-friendly relative time ('3분 전', '어제') and expose the exact localized timestamp via title/tooltip."
+  },
+  {
+    "id": "reassurance-microcopy",
+    "domain": "copy",
+    "subdomain": "Trust",
+    "term": "Point-of-Friction Reassurance Microcopy",
+    "ko": "불안 지점 해소용 1줄 안심 마이크로카피",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-conversion-trust",
+    "tags": [
+      "trust",
+      "reassurance",
+      "checkout",
+      "안심문구",
+      "전환"
+    ],
+    "related_ids": [
+      "transparent-pricing",
+      "delete-extra-text",
+      "action-oriented-cta"
+    ],
+    "leverage": "high",
+    "source": "Conversion UX Writing",
+    "summary": "무료 체험 시작, 카드 등록, 권한 연동처럼 사용자가 망설이는 바로 그 버튼 아래에 '신용카드 불필요 · 언제든 1클릭 해지' 같은 짧은 사실 기반 안심 문구 1줄을 배치합니다.",
+    "why": "불필요한 설명은 지우되, 결정적 심리 장벽 앞의 1줄 안심 문구는 전환율을 크게 높입니다.",
+    "as_is": "'무료 체험 시작' 버튼만 있어 지금 누르면 자동 결제될까 봐 사용자가 주저함",
+    "to_be": "CTA 바로 아래 12px muted 톤으로 '카드 등록 없이 시작 · 14일 후 자동 결제 없음' 1줄 명시",
+    "prompt": "Add a single concise, factual reassurance line directly beneath high-friction CTAs (e.g., '카드 등록 불필요 · 언제든 해지 가능') to dissolve hesitation."
+  },
+  {
+    "id": "avoid-jargon-acronyms",
+    "domain": "copy",
+    "subdomain": "Accessibility",
+    "term": "Plain Explanations for Technical Jargon",
+    "ko": "전문용어·약어 1줄 풀어서 설명",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-microcopy",
+    "tags": [
+      "jargon",
+      "acronyms",
+      "onboarding",
+      "약어풀이",
+      "이해도"
+    ],
+    "related_ids": [
+      "write-plain-copy",
+      "scannability",
+      "cognitive-load-reduction"
+    ],
+    "leverage": "medium",
+    "source": "Plain Language Guidelines",
+    "summary": "CLS, ARIA, SSOT 같은 약어를 쓸 때는 괄호나 1줄 한국어 풀이를 함께 제공해 비전공자나 초보 사용자도 문맥을 바로 이해하게 합니다.",
+    "why": "약어를 아는 전문가에게는 빠른 스캔을, 처음 보는 사람에게는 즉각적인 학습을 동시에 제공합니다.",
+    "as_is": "'CLS와 FCP를 개선해 TTI를 낮추세요'처럼 약어만 나열해 초보자가 즉시 이탈",
+    "to_be": "'레이아웃 밀림(CLS)을 막아 첫 화면 체감 속도를 높이세요'처럼 자연스럽게 병기",
+    "prompt": "Pair technical acronyms (CLS, ARIA, SSOT) with a plain Korean gloss on first mention so both experts and newcomers parse them immediately."
+  },
+  {
+    "id": "empty-state-voice",
+    "domain": "copy",
+    "subdomain": "Tone & Voice",
+    "term": "Helpful, Never Blaming Empty/Error Voice",
+    "ko": "비난 없는 따뜻한 빈 상태·오류 어조",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-empty-error",
+    "tags": [
+      "tone",
+      "voice",
+      "empathy",
+      "어조",
+      "빈상태"
+    ],
+    "related_ids": [
+      "empty-state",
+      "constructive-error-message",
+      "zero-results-recovery"
+    ],
+    "leverage": "medium",
+    "source": "Mailchimp / Slack Voice & Tone",
+    "summary": "오류나 빈 화면에서 차갑고 기계적인 '데이터 없음(0)'이나 '잘못된 요청' 대신 간결하고 정중한 안내와 다음 행동을 제시합니다.",
+    "why": "사용자가 가장 당황하는 순간(오류·빈 화면)의 문장이 브랜드의 인격과 신뢰를 결정합니다.",
+    "as_is": "'결과 0건. 검색어가 유효하지 않습니다.'처럼 차갑고 책임을 사용자에게 돌리는 어조",
+    "to_be": "'일치하는 용어가 없어요. 필터를 초기화하거나 다른 키워드로 찾아보세요.'로 부드럽게 안내",
+    "prompt": "Keep empty-state and error copy calm, concise, and blame-free, immediately pointing to the next productive action."
+  },
+  {
+    "id": "scannable-pricing-copy",
+    "domain": "copy",
+    "subdomain": "Conversion Copy",
+    "term": "Benefit-First Feature Comparison Copy",
+    "ko": "스펙 나열 대신 가치 중심 비교 문구",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-conversion-trust",
+    "tags": [
+      "pricing",
+      "benefits",
+      "comparison",
+      "요금제카피",
+      "비교"
+    ],
+    "related_ids": [
+      "scannability",
+      "front-loaded-headings",
+      "transparent-pricing"
+    ],
+    "leverage": "medium",
+    "source": "SaaS Copywriting",
+    "summary": "기능 목록에서 같은 말('무제한 ~', '고급 ~')을 모든 요금제에 반복하지 않고, 상위 플랜에서는 'Free의 모든 기능 +'로 줄인 뒤 차별화되는 핵심 3~4개만 강조합니다.",
+    "why": "중복 항목 15줄을 읽느라 정작 상위 요금제가 무엇이 다른지 못 찾는 문제를 해결합니다.",
+    "as_is": "Free/Pro/Team 3개 카드에 똑같은 기본 기능 10줄이 반복되어 차이점이 안 보임",
+    "to_be": "Pro 카드에 'Free의 모든 기능 포함 +' 1줄 후 Pro만의 핵심 차이 3가지만 선명하게 제시",
+    "prompt": "In tiered comparison cards, avoid repeating shared base features; use 'Everything in Base, plus:' and highlight only the 3–4 differentiating capabilities."
+  },
+  {
+    "id": "confirmation-consequence-clarity",
+    "domain": "copy",
+    "subdomain": "Dialogs",
+    "term": "Explicit Consequence & Reversibility Copy",
+    "ko": "결과 및 복구 가능성 명시 문구",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-modal-overlay",
+    "tags": [
+      "dialog",
+      "reversibility",
+      "clarity",
+      "복구가능성",
+      "확인창"
+    ],
+    "related_ids": [
+      "destructive-confirmation",
+      "action-oriented-cta",
+      "undo-toast"
+    ],
+    "leverage": "high",
+    "source": "Safety UX Writing",
+    "summary": "확인 모달 본문에 '정말 진행하시겠습니까?' 같은 빈 질문 대신 '이 작업은 되돌릴 수 없으며 연결된 12개 파일이 함께 삭제됩니다'처럼 구체적 영향 범위를 1~2줄로 명시합니다.",
+    "why": "복구 가능 여부와 영향 범위를 정확히 알아야 사용자가 안심하고 결정을 내릴 수 있습니다.",
+    "as_is": "'삭제하시겠습니까?' 한 줄만 있어 휴지통으로 가는지 영구 삭제인지 알 수 없음",
+    "to_be": "'영구 삭제되며 복구할 수 없습니다. 팀원 4명의 접근 권한도 즉시 해제됩니다.'로 명확히 고지",
+    "prompt": "State exact scope and reversibility in confirmation dialogs ('Permanent, cannot be undone; affects N items') instead of asking 'Are you sure?'."
+  },
+  {
+    "id": "button-length-concise",
+    "domain": "copy",
+    "subdomain": "Buttons",
+    "term": "1–3 Word Scannable Button Copy",
+    "ko": "1~3단어 간결 버튼 라벨",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-button-cta",
+    "tags": [
+      "button",
+      "concise",
+      "mobile",
+      "짧은버튼",
+      "줄바꿈방지"
+    ],
+    "related_ids": [
+      "action-oriented-cta",
+      "korean-word-break",
+      "delete-extra-text"
+    ],
+    "leverage": "medium",
+    "source": "Apple HIG / Material",
+    "summary": "버튼 안의 문구는 1~3단어(한글 2~8자)로 압축해 모바일에서도 절대 2줄로 꺾이지 않고 즉각 읽히게 합니다.",
+    "why": "버튼이 문장처럼 길어지면 2줄로 깨지며 클릭 버튼이 아니라 배너처럼 보입니다.",
+    "as_is": "'지금 바로 이 프롬프트를 클립보드에 복사하기'처럼 긴 문장이 2줄로 접힘",
+    "to_be": "'프롬프트 복사' 2단어 + 복사 아이콘으로 깔끔한 1줄 버튼 유지",
+    "prompt": "Keep button labels to 1–3 crisp words (e.g., '프롬프트 복사', 'AS-IS 비교') so buttons never wrap to two lines on mobile."
+  },
+  {
+    "id": "placeholder-vs-helper-split",
+    "domain": "copy",
+    "subdomain": "Forms",
+    "term": "Persistent Helper for Rules, Placeholder for Example",
+    "ko": "규칙은 고정 헬퍼에, 예시는 플레이스홀더에 분리",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-form-input",
+    "tags": [
+      "helper-text",
+      "placeholder",
+      "rules",
+      "규칙안내",
+      "폼라이팅"
+    ],
+    "related_ids": [
+      "top-aligned-labels",
+      "placeholder-as-example",
+      "delete-extra-text"
+    ],
+    "leverage": "medium",
+    "source": "Form UX Writing",
+    "summary": "비밀번호 규칙이나 파일 용량 제한처럼 입력 중 계속 기억해야 할 제약 조건은 사라지는 placeholder가 아니라 입력창 아래 1줄 고정 헬퍼에 둡니다.",
+    "why": "타이핑하는 순간 사라지는 placeholder에 필수 규칙을 적으면 사용자가 규칙을 까먹고 오류를 냅니다.",
+    "as_is": "placeholder에 '영문·숫자 포함 8~20자 입력'을 적어 글자를 치자마자 규칙이 사라짐",
+    "to_be": "placeholder는 비우거나 예시만 두고, 필수 제약은 입력창 아래 12px 고정 안내로 유지",
+    "prompt": "Place must-remember input constraints in persistent helper text below the input, never inside a disappearing placeholder."
+  },
+  {
+    "id": "meaningful-link-text",
+    "domain": "copy",
+    "subdomain": "Accessibility & Copy",
+    "term": "Descriptive Link Text (Never 'Click Here')",
+    "ko": "목적지 명시 링크 텍스트 ('여기 클릭' 금지)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-microcopy",
+    "tags": [
+      "links",
+      "a11y",
+      "seo",
+      "링크텍스트",
+      "접근성"
+    ],
+    "related_ids": [
+      "information-scent",
+      "scannability",
+      "screen-reader-labels"
+    ],
+    "leverage": "high",
+    "source": "WCAG 2.4.4 (Link Purpose)",
+    "summary": "'여기를 클릭하세요', '더보기' 같은 맥락 없는 링크 대신 'GLOSSARY.md 원문 보기', 'GitHub 저장소 열기'처럼 링크만 단독으로 읽어도 목적지가 드러나게 씁니다.",
+    "why": "시각적 스캔 사용자와 스크린리더 사용자 모두 링크 목록만 훑고도 어디로 가는지 즉시 압니다.",
+    "as_is": "'자세한 스키마는 여기를 클릭하세요.' ('여기'만 링크)",
+    "to_be": "'SSOT 마크다운 스키마 문서 보기 →'처럼 목적지가 담긴 명사구에 링크 부여",
+    "prompt": "Write self-describing link text ('View GLOSSARY.md schema') instead of generic 'Click here' or 'Read more' for scannability and WCAG 2.4.4 compliance."
+  },
+  {
+    "id": "number-formatting-readability",
+    "domain": "copy",
+    "subdomain": "Data Copy",
+    "term": "Compact & Localized Number Formatting",
+    "ko": "천단위 콤마 및 맥락형 축약 숫자 표기",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-data-display",
+    "tags": [
+      "numbers",
+      "formatting",
+      "intl",
+      "숫자포맷",
+      "가독성"
+    ],
+    "related_ids": [
+      "tabular-numerals",
+      "kpi-hero-formatting",
+      "right-aligned-numbers"
+    ],
+    "leverage": "medium",
+    "source": "Data UX Writing",
+    "summary": "1245000처럼 생숫자를 그대로 찍지 않고 정밀도가 필요하면 `1,245,000`, 대략적 규모 파악이 목적이면 `124.5만` 또는 `1.2M`으로 현지화 포맷합니다.",
+    "why": "콤마 없는 7자리 숫자는 자릿수를 손가락으로 세어야 해 즉각적인 규모 파악이 불가능합니다.",
+    "as_is": "조회수 '1482930', 금액 '4500000원'처럼 콤마 없이 생숫자 출력",
+    "to_be": "Intl.NumberFormat 기반 '1,482,930' 또는 요약 카드 '148.3만'으로 즉각 가독화",
+    "prompt": "Format all displayed numbers with Intl.NumberFormat (thousand separators or compact notation like 1.2M / 120만 depending on precision needs)."
+  },
+  {
+    "id": "status-copy-tense",
+    "domain": "copy",
+    "subdomain": "State Copy",
+    "term": "Accurate Tense for System States",
+    "ko": "시스템 상태별 시제 정확화 (진행 중 / 완료 / 대기)",
+    "has_as_is_to_be": false,
+    "visual_archetype": "arch-feedback-toast",
+    "tags": [
+      "tense",
+      "status",
+      "copy",
+      "시제",
+      "상태문구"
+    ],
+    "related_ids": [
+      "visibility-of-system-status",
+      "autosave-indicator",
+      "stepped-loading-messages"
+    ],
+    "leverage": "medium",
+    "source": "UX Writing Craft",
+    "summary": "진행 중인 작업은 현재진행형('배포 중…'), 끝난 작업은 과거완료형('배포됨'), 앞으로 할 행동은 동사 원형('배포하기')으로 시제를 엄격히 구분합니다.",
+    "why": "상태 배지와 버튼의 시제가 섞이면 현재 상태인지 눌러야 실행되는 버튼인지 헷갈립니다.",
+    "as_is": "이미 저장이 끝났는데 배지에 '저장'이라고만 적혀 있어 버튼인지 상태인지 모호함",
+    "to_be": "버튼은 '저장하기', 진행 중은 '저장 중…', 완료 상태는 '저장됨 ✓'으로 시제 명확 분리",
+    "prompt": "Distinguish action triggers from status labels by tense: imperative for buttons ('배포하기'), progressive for active ('배포 중…'), past participle for done ('배포됨')."
+  },
+  {
+    "id": "prompt-entropy-vocabulary",
+    "domain": "copy",
+    "subdomain": "AI Prompting",
+    "term": "Low-Entropy Technical Specifier Prompting",
+    "ko": "저엔트로피 전문용어 프롬프트 지시",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-microcopy",
+    "tags": [
+      "prompt",
+      "entropy",
+      "specification",
+      "프롬프트",
+      "정밀지시"
+    ],
+    "related_ids": [
+      "write-plain-copy",
+      "consistent-terminology",
+      "no-colored-left-borders"
+    ],
+    "leverage": "high",
+    "source": "lauren (@poteto) / Prompt Engineering UX",
+    "summary": "'깔끔하고 세련되게 만들어 줘' 같은 고엔트로피 추상 형용사 대신 `8pt grid`, `tabular-nums`, `hairline divider`, `no nested modals`처럼 구체적 UI 용어로 지시해 AI 출력 분산을 10분의 1로 줄입니다.",
+    "why": "용어 하나가 수십 줄의 모호한 설명을 대체하며 AI가 정확히 원하는 디자인 패턴을 한 번에 생성하게 만듭니다.",
+    "as_is": "'모던하고 깔끔하고 쓰기 편한 대시보드 카드 만들어 줘' (매번 들쭉날쭉한 AI 슬롭 출력)",
+    "to_be": "'No colored left borders, 1px hairline divider, tabular-nums KPI, exception-only badge로 만들어 줘'",
+    "prompt": "Replace vague adjectives ('clean, modern, nice') in AI prompts with exact UX/UI technical specifiers (8pt grid, hairline dividers, tabular-nums, inline combobox) to collapse output entropy."
+  },
+  {
+    "id": "zero-ambiguity-toggle-copy",
+    "domain": "copy",
+    "subdomain": "Controls",
+    "term": "State-Explicit Toggle Label",
+    "ko": "현재 상태가 헷갈리지 않는 토글 라벨",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-affordance-state",
+    "tags": [
+      "toggle",
+      "label",
+      "ambiguity",
+      "토글라벨",
+      "명확성"
+    ],
+    "related_ids": [
+      "toggle-vs-checkbox",
+      "eliminate-double-negatives",
+      "segmented-control-switching"
+    ],
+    "leverage": "medium",
+    "source": "Interaction Design",
+    "summary": "단일 버튼에 'AS-IS 보기'라고 쓰면 지금이 AS-IS인지 누르면 AS-IS가 되는지 헷갈리므로, 항상 `[ AS-IS | TO-BE ]`처럼 두 상태가 다 보이는 세그먼트 토글을 씁니다.",
+    "why": "현재 상태와 전환 대상 상태가 동시에 보이면 오해 가능성이 0%가 됩니다.",
+    "as_is": "단일 버튼에 'TO-BE'라고만 적혀 있어 지금 화면이 TO-BE인지 누르면 바뀐다는 건지 모호함",
+    "to_be": "[ AS-IS | TO-BE ] 양쪽 상태를 모두 표시하고 현재 활성 쪽에 선명한 필 하이라이트 적용",
+    "prompt": "Avoid ambiguous single-label state buttons; use a two-sided segmented toggle ([AS-IS | TO-BE]) so both the active state and alternate state are explicit."
+  },
+  {
+    "id": "pluralization-korean-particles",
+    "domain": "copy",
+    "subdomain": "Localization",
+    "term": "Natural Korean Particle & Count Formatting",
+    "ko": "자연스러운 한국어 조사·수량 표기",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-microcopy",
+    "tags": [
+      "korean",
+      "l10n",
+      "particles",
+      "한국어UX",
+      "조사"
+    ],
+    "related_ids": [
+      "korean-word-break",
+      "write-plain-copy",
+      "number-formatting-readability"
+    ],
+    "leverage": "medium",
+    "source": "Korean UX Writing",
+    "summary": "'항목(들)을(를) 삭제' 같은 번역투 괄호 조사 대신 '선택한 3개 항목 삭제'처럼 수량을 앞으로 빼거나 받침에 맞는 자연스러운 한국어로 씁니다.",
+    "why": "'은(는)', '이(가)', '(들)'이 도배된 UI는 기계 번역된 미완성 제품 인상을 줍니다.",
+    "as_is": "'3개 항목(들)을(를) 성공적으로 복사하였습니다.'처럼 어색한 번역투 문장",
+    "to_be": "'항목 3개를 복사했어요'처럼 간결하고 자연스러운 한국어 어순 사용",
+    "prompt": "Eliminate awkward Korean translation artifacts like '을(를)' or '(들)' by restructuring sentences naturally (e.g., '3개 항목 복사됨')."
+  },
+  {
+    "id": "progressive-onboarding-copy",
+    "domain": "copy",
+    "subdomain": "Onboarding",
+    "term": "Outcome-Oriented Value Headline",
+    "ko": "기능 나열 대신 결과 중심 헤드라인",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-conversion-trust",
+    "tags": [
+      "headline",
+      "value-prop",
+      "hero",
+      "가치제안",
+      "히어로"
+    ],
+    "related_ids": [
+      "above-the-fold",
+      "write-plain-copy",
+      "front-loaded-headings"
+    ],
+    "leverage": "high",
+    "source": "Product Positioning Copy",
+    "summary": "페이지 상단 소개에서 'React 기반 용어 데이터베이스' 같은 내부 구현 설명 대신 '프롬프트 엔트로피를 줄이는 360개 UX/UI 동적 용어집'처럼 사용자 효익을 첫 문장에 담습니다.",
+    "why": "방문자가 3초 안에 '이게 나한테 왜 유용하지?'에 대한 답을 얻어야 스크롤을 내립니다.",
+    "as_is": "'Tailwind와 JSON으로 구축된 360개 컴포넌트 목록 페이지입니다.' (구현 중심)",
+    "to_be": "'상상하는 UI를 정확한 용어로 AI에게 한 번에 지시하세요 — AS-IS/TO-BE 360 카드' (효익 중심)",
+    "prompt": "Write hero headlines around user outcomes and concrete utility rather than internal tech stacks or generic slogans."
+  },
+  {
+    "id": "microcopy-unit-clarity",
+    "domain": "copy",
+    "subdomain": "Forms & Data",
+    "term": "Explicit Units & Currency Suffixes",
+    "ko": "단위·통화(KRW/USD, px/ms) 명시 접미사",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-form-input",
+    "tags": [
+      "units",
+      "currency",
+      "suffix",
+      "단위명시",
+      "오해방지"
+    ],
+    "related_ids": [
+      "baseline-alignment",
+      "input-masking",
+      "number-formatting-readability"
+    ],
+    "leverage": "medium",
+    "source": "Financial & Tool UX",
+    "summary": "금액, 시간, 용량 입력창과 표에서 숫자만 덩그러니 두지 않고 입력창 안쪽 우측에 고정 접미사(`원`, `ms`, `px`, `%`)를 붙여 단위 착오를 없앱니다.",
+    "why": "초(s)인지 밀리초(ms)인지, 달러인지 원인지 모호하면 치명적인 설정 실수가 발생합니다.",
+    "as_is": "타임아웃 입력칸에 '300'만 적혀 있어 300초인지 300ms인지 알 수 없음",
+    "to_be": "입력창 우측에 muted 고정 접미사 'ms'를 붙여 단위를 100% 명확화",
+    "prompt": "Attach fixed unit prefixes/suffixes (KRW, %, ms, px) inside numeric inputs and KPIs so users never guess the unit of measurement."
+  },
+  {
+    "id": "tooltip-concise-one-liner",
+    "domain": "copy",
+    "subdomain": "Micro-Help",
+    "term": "Single-Line Scannable Tooltip Copy",
+    "ko": "1줄 압축 툴팁 문구",
+    "has_as_is_to_be": false,
+    "visual_archetype": "arch-modal-overlay",
+    "tags": [
+      "tooltip",
+      "concise",
+      "copy",
+      "짧은툴팁",
+      "단축키"
+    ],
+    "related_ids": [
+      "tooltip-timing",
+      "tooltip-no-essential-info",
+      "keyboard-shortcuts-discoverable"
+    ],
+    "leverage": "medium",
+    "source": "Microcopy Craft",
+    "summary": "툴팁은 2~6단어 이내(필요시 단축키 배지 포함)로 압축해 말풍선이 화면의 다른 요소를 가리지 않게 합니다.",
+    "why": "3줄짜리 장문 툴팁은 읽다가 마우스가 살짝만 움직여도 사라져 최악의 읽기 경험을 줍니다.",
+    "as_is": "아이콘 호버 툴팁에 3문장짜리 설명서가 들어있어 아래 버튼 2개를 가림",
+    "to_be": "'AS-IS / TO-BE 전체 전환 (T)'처럼 1줄 핵심 동작 + 단축키만 표시",
+    "prompt": "Keep tooltip copy to a single concise phrase (<=6 words, plus optional shortcut badge) so it reads in a glance without blocking adjacent UI."
+  },
+  {
+    "id": "toast-short-scannable",
+    "domain": "copy",
+    "subdomain": "Notifications",
+    "term": "3-Second Readable Toast Copy (≤8 Words)",
+    "ko": "3초 내 판독 가능한 초단문 토스트",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-feedback-toast",
+    "tags": [
+      "toast",
+      "copy",
+      "concise",
+      "짧은토스트",
+      "알림"
+    ],
+    "related_ids": [
+      "non-blocking-toast",
+      "inline-banner-vs-toast",
+      "undo-toast"
+    ],
+    "leverage": "medium",
+    "source": "Material Design / UX Writing",
+    "summary": "3초 뒤 사라지는 토스트 문구는 한글 15자(영문 8단어) 이내로 압축해 눈을 살짝만 던져도 완벽히 읽히게 합니다.",
+    "why": "읽는 데 5초 걸리는 문장을 3초 토스트에 넣으면 사용자는 절반만 읽고 놓칩니다.",
+    "as_is": "'선택하신 UX/UI 용어의 AI 지시용 프롬프트 텍스트가 성공적으로 클립보드에 복사되었습니다.'",
+    "to_be": "'프롬프트가 복사되었습니다 ✓' (핵심만 11자)",
+    "prompt": "Keep auto-dismissing toast copy under ~8 words (<=15 Korean chars) so users finish reading effortlessly within 2–3 seconds."
+  },
+  {
+    "id": "search-placeholder-hints",
+    "domain": "copy",
+    "subdomain": "Search",
+    "term": "Example-Driven Search Placeholder",
+    "ko": "구체적 예시형 검색창 플레이스홀더",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-search-filter",
+    "tags": [
+      "search",
+      "placeholder",
+      "examples",
+      "검색예시",
+      "발견성"
+    ],
+    "related_ids": [
+      "empty-search-suggestions",
+      "fuzzy-search",
+      "placeholder-as-example"
+    ],
+    "leverage": "medium",
+    "source": "Search UX",
+    "summary": "단순히 '검색...'이라고 적는 대신 '용어·한국어·태그 검색 (예: CLS, 스켈레톤, 피츠)'처럼 검색 가능한 범위와 예시를 보여줍니다.",
+    "why": "사용자가 한국어로 쳐도 되는지, 약어로 쳐도 되는지 즉시 알고 첫 검색 성공률이 높아집니다.",
+    "as_is": "검색창에 '검색어를 입력하세요'만 적혀 있어 무엇을 검색할 수 있는지 막연함",
+    "to_be": "'360개 용어 검색 (예: CLS, 모달, 스켈레톤, unslop)'으로 검색 가능 차원을 즉각 안내",
+    "prompt": "Use search placeholders that signal searchable dimensions with 2–3 concrete examples (e.g., '용어·태그 검색 (예: CLS, 스켈레톤, unslop)')."
+  },
+  {
+    "id": "destructive-verb-specificity",
+    "domain": "copy",
+    "subdomain": "Safety",
+    "term": "Distinguish Remove vs Delete vs Archive",
+    "ko": "제거(Remove)·보관(Archive)·영구삭제(Delete) 용어 구분",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-microcopy",
+    "tags": [
+      "remove",
+      "delete",
+      "archive",
+      "용어구분",
+      "안전"
+    ],
+    "related_ids": [
+      "consistent-terminology",
+      "destructive-confirmation",
+      "undo-toast"
+    ],
+    "leverage": "high",
+    "source": "Apple HIG / Material Writing",
+    "summary": "목록에서 연결만 끊는 것은 '제거(Remove)', 숨겨두는 것은 '보관(Archive)', 데이터를 영구 파기하는 것은 '영구 삭제(Delete)'로 엄격히 구분해 불필요한 공포나 사고를 막습니다.",
+    "why": "팀에서 멤버를 '제거'하는 버튼에 '삭제'라고 쓰면 그 사람의 계정 자체가 지워지는 줄 알고 겁을 먹습니다.",
+    "as_is": "그룹에서 빼는 기능도, 휴지통 이동도, 영구 파기도 전부 '삭제'로 표기해 불안 유발",
+    "to_be": "연결 해제는 '목록에서 제거', 임시 숨김은 '보관', 복구 불가 파기는 '영구 삭제'로 정확히 구분",
+    "prompt": "Distinguish 'Remove' (unlink from collection), 'Archive' (hide reversibly), and 'Delete permanently' (irreversible destruction) in all UI copy."
+  },
+  {
+    "id": "consistent-tone-register",
+    "domain": "copy",
+    "subdomain": "Korean UX",
+    "term": "Unified Korean Politeness Register (해요체)",
+    "ko": "한국어 어체 통일 (해요체 / 명사형)",
+    "has_as_is_to_be": false,
+    "visual_archetype": "arch-microcopy",
+    "tags": [
+      "korean",
+      "tone",
+      "register",
+      "해요체",
+      "일관성"
+    ],
+    "related_ids": [
+      "pluralization-korean-particles",
+      "consistent-terminology",
+      "empty-state-voice"
+    ],
+    "leverage": "medium",
+    "source": "Toss / Korean Product UX Writing",
+    "summary": "한 앱 안에서 '저장했습니다(하십시오체)', '복사했어요(해요체)', '오류 발생(명사형)'을 뒤섞지 않고 안내 문장은 해요체, 짧은 버튼·배지는 명사형으로 일관된 규칙을 지킵니다.",
+    "why": "어체가 들쭉날쭉하면 여러 사람이 따로 만들어 이어 붙인 듯한 어설픈 인상을 줍니다.",
+    "as_is": "배너는 '확인하십시오', 토스트는 '복사됐어요!', 모달은 '진행할까요?'로 어체가 뒤섞임",
+    "to_be": "안내·설명은 간결한 해요체, 버튼·배지·상태 라벨은 명사형으로 제품 전체 어조 통일",
+    "prompt": "Maintain one consistent Korean voice register across the UI (e.g., concise 해요체 for guidance/toasts, clean noun phrases for buttons and status chips)."
+  },
+  {
+    "id": "scannable-diff-labels",
+    "domain": "copy",
+    "subdomain": "Comparison",
+    "term": "Parallel Before/After Contrast Phrasing",
+    "ko": "대칭형 AS-IS / TO-BE 대조 문구",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-microcopy",
+    "tags": [
+      "before-after",
+      "parallel",
+      "contrast",
+      "대조문구",
+      "비교"
+    ],
+    "related_ids": [
+      "scannability",
+      "front-loaded-headings",
+      "write-plain-copy"
+    ],
+    "leverage": "medium",
+    "source": "Educational & Technical UX",
+    "summary": "AS-IS와 TO-BE 설명을 나란히 둘 때 같은 문장 구조와 길이로 대칭되게 작성해, 무엇이 어떻게 바뀌었는지 1초 만에 대조되게 합니다.",
+    "why": "한쪽은 3줄 장문이고 다른 쪽은 단어 2개면 비교 초점이 흐려집니다.",
+    "as_is": "AS-IS는 긴 사연으로 적고 TO-BE는 추상적 형용사로 적어 변화 지점이 안 잡힘",
+    "to_be": "AS-IS(문제 요소 + 결과) ↔ TO-BE(교체 기법 + 개선 결과)를 동일한 1줄 대칭 구조로 작성",
+    "prompt": "Write AS-IS and TO-BE descriptions in parallel 1-line structure (problem mechanism -> concrete fix) so the delta jumps out immediately."
+  },
+  {
+    "id": "honest-empty-zero-count",
+    "domain": "copy",
+    "subdomain": "Formatting",
+    "term": "Meaningful Count Grammar ('360개 용어')",
+    "ko": "의미 있는 수량 표기 ('총 360개 중 24개')",
+    "has_as_is_to_be": false,
+    "visual_archetype": "arch-data-display",
+    "tags": [
+      "count",
+      "catalog",
+      "feedback",
+      "수량표기",
+      "필터피드백"
+    ],
+    "related_ids": [
+      "faceted-filtering",
+      "chunked-pagination-loadmore",
+      "number-formatting-readability"
+    ],
+    "leverage": "medium",
+    "source": "Catalog UX",
+    "summary": "필터나 검색을 적용했을 때 단순히 숫자 '42'만 띄우지 않고 '360개 중 42개 일치'처럼 전체 모수 대비 현재 필터링된 분량을 명확히 보여줍니다.",
+    "why": "필터가 실제로 작동해 좁혀졌다는 확신과 전체 규모 감각을 동시에 제공합니다.",
+    "as_is": "필터를 걸었는데 결과 건수 표시가 없어 몇 개가 남았는지 스크롤해 봐야 앎",
+    "to_be": "필터 바 바로 아래 '총 360개 중 42개 표시 (AS-IS 비교 31개)'로 실시간 피드백",
+    "prompt": "Show explicit filtered result counts relative to the total corpus (e.g., '총 360개 중 42개 일치') right above the catalog grid."
+  }
+]

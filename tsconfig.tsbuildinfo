@@ -1,0 +1,1 @@
+{"root":["./src/App.tsx","./src/main.tsx","./src/types.ts","./src/components/TermCard.tsx","./src/components/TermDetailModal.tsx","./src/components/VisualStage.tsx","./src/components/visuals/ArchetypeVisuals.tsx","./src/components/visuals/BespokeVisuals.tsx"],"version":"5.9.3"}

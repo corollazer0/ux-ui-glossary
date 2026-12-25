@@ -1,0 +1,842 @@
+[
+  {
+    "id": "sticky-bottom-sheet",
+    "domain": "mobile",
+    "subdomain": "Commerce & CTAs",
+    "term": "Study Real Apps: Sticky Bottom Bar (Persistent Footer)",
+    "ko": "모바일 하단 고정 결제·CTA 바 (Sticky Bottom Bar)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "bespoke-sticky-bottom",
+    "tags": [
+      "unslop",
+      "mobile",
+      "sticky-footer",
+      "하단고정",
+      "결제UX"
+    ],
+    "related_ids": [
+      "thumb-zone",
+      "safe-area-inset",
+      "sticky-footer-actions"
+    ],
+    "leverage": "high",
+    "source": "gokhan (@gkurttech) — How to unslop your UI #9",
+    "summary": "데스크톱식 폼 배치를 모바일에 그대로 축소하지 않고, 실제 모바일 커머스 표준처럼 총액 요약과 메인 결제/실행 버튼을 엄지 영역 하단 고정 바(Sticky Bottom Bar)에 묶어 배치합니다.",
+    "why": "스크롤 길이와 무관하게 핵심 금액과 결제 버튼이 항상 엄지 바로 아래에 있어 모바일 전환율이 크게 올라갑니다.",
+    "as_is": "모바일에서 데스크톱 폼을 그대로 세로로 쌓아 총액과 결제 버튼이 스크롤 맨 아래에 묻힘",
+    "to_be": "본문은 자유롭게 스크롤되고, 화면 최하단 고정 바에 총액 + 메인 CTA를 안전 영역(safe-area)과 함께 고정",
+    "prompt": "Follow real mobile app conventions: pin the price summary and primary CTA in a Sticky Bottom Bar inside the thumb zone with safe-area-inset-bottom padding."
+  },
+  {
+    "id": "thumb-zone",
+    "domain": "mobile",
+    "subdomain": "Ergonomics",
+    "term": "Natural Thumb Zone Ergonomics",
+    "ko": "한 손 엄지 영역(Thumb Zone) 배치",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-mobile-touch",
+    "tags": [
+      "thumb-zone",
+      "ergonomics",
+      "one-hand",
+      "엄지영역",
+      "모바일"
+    ],
+    "related_ids": [
+      "sticky-bottom-sheet",
+      "bottom-tab-bar",
+      "action-sheet-mobile"
+    ],
+    "leverage": "high",
+    "source": "Steven Hoober — Mobile Ergonomics",
+    "summary": "스마트폰 사용자의 75%가 한 손 엄지로 조작하므로, 가장 자주 누르는 핵심 액션·탭·CTA는 화면 하단 1/3(자연스러운 엄지 호)에 두고 덜 쓰는 설정·파괴 액션은 상단에 배치합니다.",
+    "why": "상단 좌측 모서리는 큰 스마트폰에서 엄지가 닿지 않아 두 손으로 고쳐 잡아야 하는 최악의 도달 영역입니다.",
+    "as_is": "주요 '새로 만들기', '검색', '필터' 버튼이 모두 화면 맨 위 좌상단에 몰려 있어 한 손 조작 불가",
+    "to_be": "핵심 탐색 탭과 주요 액션을 화면 하단 엄지 영역으로 내려 한 손으로 편안하게 조작",
+    "prompt": "Place high-frequency mobile actions, primary CTAs, and navigation tabs in the bottom Thumb Zone, reserving top corners for infrequent controls."
+  },
+  {
+    "id": "touch-target-44px",
+    "domain": "mobile",
+    "subdomain": "Touch Ergonomics",
+    "term": "Minimum 44×44px Touch Target + 8px Gap",
+    "ko": "최소 44×44px 터치 타겟 + 8px 간격",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-mobile-touch",
+    "tags": [
+      "touch-target",
+      "44px",
+      "fat-finger",
+      "터치영역",
+      "오터치방지"
+    ],
+    "related_ids": [
+      "fitts-law",
+      "thumb-zone",
+      "full-row-clickable"
+    ],
+    "leverage": "high",
+    "source": "Apple HIG (44pt) / Material (48dp) / WCAG 2.5.8",
+    "summary": "아이콘이 시각적으로 16~20px로 작더라도 투명 패딩을 포함해 실제 터치 히트 영역은 최소 44×44px(권장 48px)을 확보하고 인접 버튼 간 8px 이상 여백을 둡니다.",
+    "why": "사람 손가락 끝 접촉 면적은 약 10~14mm(44~48px)이므로 작은 X 버튼은 오터치와 분노 클릭을 유발합니다.",
+    "as_is": "20×20px 닫기·필터 아이콘이 2px 간격으로 붙어 있어 옆 버튼을 자꾸 잘못 누름",
+    "to_be": "시각 아이콘은 18px로 정갈하게 유지하되 실제 터치 박스 min-h-[44px] min-w-[44px] + gap-2 확보",
+    "prompt": "Guarantee a minimum 44×44px interactive touch target (via padding/hit-area expansion) and >=8px separation between adjacent mobile controls."
+  },
+  {
+    "id": "safe-area-inset",
+    "domain": "mobile",
+    "subdomain": "Device Adaptation",
+    "term": "Safe Area Insets (env(safe-area-inset-*))",
+    "ko": "노치·홈 인디케이터 안전 영역(Safe Area) 보정",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-mobile-touch",
+    "tags": [
+      "safe-area",
+      "notch",
+      "ios",
+      "홈바",
+      "모바일웹"
+    ],
+    "related_ids": [
+      "sticky-bottom-sheet",
+      "bottom-tab-bar",
+      "dynamic-viewport-dvh"
+    ],
+    "leverage": "high",
+    "source": "Apple WebKit / iOS HIG",
+    "summary": "아이폰 하단 홈 인디케이터 바나 상단 노치·다이내믹 아일랜드에 고정 버튼이 가려지지 않도록 `padding-bottom: max(12px, env(safe-area-inset-bottom))`을 적용합니다.",
+    "why": "하단 고정 바가 iOS 홈 바 바로 위에 겹치면 버튼을 누르려다 앱 전환 제스처가 발동합니다.",
+    "as_is": "하단 고정 결제 버튼이 iOS 홈 인디케이터 선과 겹쳐 누르기 불편하고 잘려 보임",
+    "to_be": "env(safe-area-inset-bottom) 패딩을 더해 홈 인디케이터 위로 쾌적하게 떠 있는 하단 바 구현",
+    "prompt": "Add padding-bottom: max(12px, env(safe-area-inset-bottom)) on mobile sticky bottom bars and sheets so iOS home indicators never overlap controls."
+  },
+  {
+    "id": "bottom-sheet-mobile",
+    "domain": "mobile",
+    "subdomain": "Mobile Overlays",
+    "term": "Draggable Bottom Sheet (Modal on Mobile)",
+    "ko": "모바일 바텀 시트 (Bottom Sheet)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-mobile-touch",
+    "tags": [
+      "bottom-sheet",
+      "drawer",
+      "mobile",
+      "바텀시트",
+      "한손조작"
+    ],
+    "related_ids": [
+      "action-sheet-mobile",
+      "drawer-vs-modal",
+      "thumb-zone"
+    ],
+    "leverage": "high",
+    "source": "iOS / Android Material 3",
+    "summary": "데스크톱에서는 중앙 모달이나 사이드 드로어로 띄우는 상세·필터 패널을 모바일에서는 하단에서 올라오는 둥근 상단 모서리 + 그랩 핸들 바텀 시트로 전환합니다.",
+    "why": "모바일 상단 X 버튼에 엄지가 닿지 않는 문제를 아래로 스와이프해 닫는 제스처로 해결합니다.",
+    "as_is": "모바일에서 데스크톱 중앙 모달이 떠서 상단 우측 끝 X 버튼에 엄지가 안 닿음",
+    "to_be": "모바일(<640px)에서 하단 고정 바텀 시트(rounded-t-2xl + 그랩 핸들 + safe-area)로 자동 전환",
+    "prompt": "Adapt desktop modals/drawers into Bottom Sheets on mobile (<640px) with rounded top corners, a grab handle, and safe-area bottom padding."
+  },
+  {
+    "id": "bottom-tab-bar",
+    "domain": "mobile",
+    "subdomain": "Navigation",
+    "term": "3–5 Item Mobile Bottom Tab Bar",
+    "ko": "3~5개 핵심 모바일 하단 탭 바",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-mobile-touch",
+    "tags": [
+      "bottom-nav",
+      "tabs",
+      "mobile",
+      "하단탭",
+      "내비게이션"
+    ],
+    "related_ids": [
+      "thumb-zone",
+      "hub-and-spoke-vs-tabs",
+      "safe-area-inset"
+    ],
+    "leverage": "high",
+    "source": "iOS HIG / Material 3",
+    "summary": "모바일 최상위 이동 경로는 3~5개로 제한해 아이콘 + 짧은 1단어 라벨을 하단 탭 바에 고정합니다.",
+    "why": "아이콘만 두면 의미를 못 알아보고, 6개 이상 넣으면 터치 영역이 좁아져 오터치가 납니다.",
+    "as_is": "하단 탭에 아이콘만 7개 빽빽하게 들어가 무엇을 뜻하는지 모르고 오터치 발생",
+    "to_be": "4개 핵심 탭(아이콘 + 11px 라벨) + 활성 탭 선명 강조 + safe-area 하단 여백 적용",
+    "prompt": "Limit mobile bottom navigation bars to 3–5 destinations, always pairing icons with concise 1-word labels and clear active states."
+  },
+  {
+    "id": "dynamic-viewport-dvh",
+    "domain": "mobile",
+    "subdomain": "Mobile CSS",
+    "term": "Dynamic Viewport Height (100dvh over 100vh)",
+    "ko": "모바일 동적 뷰포트 높이 (100dvh)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-mobile-touch",
+    "tags": [
+      "dvh",
+      "100vh",
+      "safari",
+      "모바일뷰포트",
+      "주소창"
+    ],
+    "related_ids": [
+      "safe-area-inset",
+      "sticky-bottom-sheet",
+      "above-the-fold"
+    ],
+    "leverage": "high",
+    "source": "CSS Values Level 4",
+    "summary": "모바일 Safari·Chrome에서 주소창 높이를 포함해 하단이 잘리는 `100vh` 버그 대신 `100dvh`(Dynamic Viewport Height)를 사용해 하단 CTA가 주소창 뒤에 숨지 않게 합니다.",
+    "why": "모바일 웹에서 100vh를 쓰면 하단 결제 버튼이 브라우저 툴바 뒤로 숨어버리는 고질적 버그가 생깁니다.",
+    "as_is": "min-h-screen(100vh) 사용으로 모바일 Safari 하단 주소창 뒤에 고정 버튼이 반쯤 가려짐",
+    "to_be": "min-h-dvh / max-h-[85dvh] 사용으로 주소창 확장·축소에 맞춰 정확히 가시 영역에 맞춤",
+    "prompt": "Use dynamic viewport units (100dvh / 85dvh) instead of 100vh for full-height mobile shells and sheets so mobile browser toolbars never clip bottom CTAs."
+  },
+  {
+    "id": "ios-input-zoom-prevention",
+    "domain": "mobile",
+    "subdomain": "Mobile Forms",
+    "term": "16px Minimum Input Font Size (No iOS Auto-Zoom)",
+    "ko": "모바일 입력창 최소 16px (iOS 자동 확대 방지)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-mobile-touch",
+    "tags": [
+      "ios",
+      "auto-zoom",
+      "16px",
+      "입력창",
+      "모바일웹"
+    ],
+    "related_ids": [
+      "appropriate-input-types",
+      "touch-target-44px",
+      "sticky-filter-bar"
+    ],
+    "leverage": "high",
+    "source": "iOS Safari Web Quirks",
+    "summary": "iOS Safari는 font-size가 16px 미만인 `<input>`을 탭하면 화면을 강제로 확대해 레이아웃을 망가뜨리므로, 모바일 입력창은 반드시 16px(`text-base sm:text-sm`) 이상으로 지정합니다.",
+    "why": "검색창을 탭할 때마다 화면이 확 줌인되고 닫아도 원래 배율로 안 돌아오는 치명적 모바일 웹 버그를 막습니다.",
+    "as_is": "모바일 검색창이 text-xs(12px)라 탭하는 순간 iOS Safari가 화면을 강제 확대해 우측이 잘림",
+    "to_be": "모바일에서 text-base(16px), 데스크톱에서 sm:text-sm(14px) 적용으로 줌인 없이 쾌적하게 입력",
+    "prompt": "Set mobile form/search input font-size to at least 16px (text-base sm:text-sm) to prevent jarring iOS Safari auto-zoom on focus."
+  },
+  {
+    "id": "horizontal-pill-scroll",
+    "domain": "mobile",
+    "subdomain": "Mobile Navigation",
+    "term": "Scrollable Horizontal Category Pill Rail",
+    "ko": "모바일 가로 스크롤 카테고리 필 레일",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-mobile-touch",
+    "tags": [
+      "pills",
+      "horizontal-scroll",
+      "tabs",
+      "가로스크롤",
+      "도메인탭"
+    ],
+    "related_ids": [
+      "peek-carousel",
+      "hub-and-spoke-vs-tabs",
+      "sticky-filter-bar"
+    ],
+    "leverage": "high",
+    "source": "YouTube / App Store / Mobile Catalog UX",
+    "summary": "12개 도메인 탭을 모바일에서 4줄로 쌓아 첫 화면을 다 잡아먹지 않고, 1줄 가로 스크롤 필 레일(+우측 페이드 힌트)로 배치해 세로 공간을 지킵니다.",
+    "why": "모바일에서 탭이 3~4줄로 접히면 정작 카드가 첫 화면에 1장도 안 보입니다.",
+    "as_is": "모바일에서 12개 도메인 탭이 4줄로 줄바꿈되어 첫 화면의 60%를 차지함",
+    "to_be": "1줄 가로 스크롤 필 레일(overflow-x-auto + 우측 그라데이션 페이드)로 깔끔하게 압축",
+    "prompt": "Render many category tabs (6–12+) as a single-row horizontally scrollable pill rail with a right-edge fade cue on mobile instead of wrapping into 4 tall rows."
+  },
+  {
+    "id": "no-hover-only-actions",
+    "domain": "mobile",
+    "subdomain": "Touch Compatibility",
+    "term": "Touch-Accessible Actions (No Hover-Only UI)",
+    "ko": "호버 전용(Hover-Only) 액션 금지",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-mobile-touch",
+    "tags": [
+      "hover-only",
+      "touch",
+      "pointer-coarse",
+      "터치호환",
+      "모바일"
+    ],
+    "related_ids": [
+      "tooltip-no-essential-info",
+      "touch-target-44px",
+      "contextual-action-placement"
+    ],
+    "leverage": "high",
+    "source": "Cross-Device Interaction UX",
+    "summary": "복사·삭제·편집 버튼을 `opacity-0 group-hover:opacity-100`으로만 숨기면 모바일·태블릿에서 영영 보이지 않으므로, 터치 기기에서는 항상 노출하거나 명확한 메뉴로 제공합니다.",
+    "why": "데스크톱 마우스만 생각하고 만든 hover-only UI는 스마트폰 사용자에게 기능이 아예 없는 것처럼 보입니다.",
+    "as_is": "프롬프트 복사 버튼이 카드 호버 시에만 나타나서 스마트폰에서는 복사 버튼을 누를 수 없음",
+    "to_be": "핵심 '프롬프트 복사' 버튼은 모바일·데스크톱 모두 상시 노출하고 보조 액션만 정돈",
+    "prompt": "Never gate essential actions (Copy, Edit, Delete) behind hover-only visibility; keep primary card actions always visible on touch devices."
+  },
+  {
+    "id": "swipe-row-actions",
+    "domain": "mobile",
+    "subdomain": "Gestures",
+    "term": "Swipe-to-Reveal List Actions + Visible Fallback",
+    "ko": "리스트 행 스와이프 액션 + 버튼 폴백",
+    "has_as_is_to_be": false,
+    "visual_archetype": "arch-mobile-touch",
+    "tags": [
+      "swipe",
+      "gesture",
+      "ios-mail",
+      "스와이프",
+      "목록액션"
+    ],
+    "related_ids": [
+      "undo-toast",
+      "touch-target-44px",
+      "discoverability"
+    ],
+    "leverage": "medium",
+    "source": "iOS Mail / Mobile Patterns",
+    "summary": "모바일 리스트에서 행을 좌우로 밀어 보관·삭제를 빠르게 실행하되, 숨겨진 제스처만 있으면 못 찾는 사용자를 위해 상세 화면이나 더보기 버튼에도 같은 액션을 제공합니다.",
+    "why": "숙련자는 스와이프로 초고속 정리하고, 초보자도 눈에 보이는 버튼으로 막힘없이 조작합니다.",
+    "as_is": "스와이프 제스처 외에는 삭제 경로가 없어 제스처를 모르는 사용자가 삭제 방법을 못 찾음",
+    "to_be": "스와이프 빠른 액션 + 행 내부/상세의 명시적 버튼 폴백을 함께 제공",
+    "prompt": "Treat swipe-to-act list gestures as power-user shortcuts and always pair them with a visible button/menu fallback."
+  },
+  {
+    "id": "overscroll-contain",
+    "domain": "mobile",
+    "subdomain": "Scroll Polish",
+    "term": "Scroll Chaining Prevention (overscroll-behavior: contain)",
+    "ko": "스크롤 체이닝 방지 (overscroll-behavior: contain)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-modal-overlay",
+    "tags": [
+      "overscroll",
+      "scroll-chaining",
+      "modal",
+      "스크롤체이닝",
+      "모바일"
+    ],
+    "related_ids": [
+      "bottom-sheet-mobile",
+      "scroll-lock-no-jump",
+      "drawer-vs-modal"
+    ],
+    "leverage": "medium",
+    "source": "CSS Overscroll Behavior",
+    "summary": "바텀 시트나 모달 내부 스크롤이 끝에 닿았을 때 스크롤이 뒤쪽 본문 페이지로 새어나가 배경이 움직이거나 당겨서 새로고침이 발동하는 현상을 `overscroll-behavior: contain`으로 차단합니다.",
+    "why": "모달을 읽다가 실수로 뒤 페이지가 새로고침되는 모바일 웹의 흔한 사고를 CSS 한 줄로 막습니다.",
+    "as_is": "바텀 시트를 끝까지 스크롤하자 뒤쪽 메인 페이지가 같이 움직이거나 브라우저 새로고침이 걸림",
+    "to_be": "모달/시트 스크롤 컨테이너에 overscroll-behavior: contain 적용으로 깔끔하게 경계 격리",
+    "prompt": "Apply overscroll-behavior: contain to scrollable modals, drawers, and bottom sheets to prevent scroll chaining and accidental pull-to-refresh."
+  },
+  {
+    "id": "touch-action-manipulation",
+    "domain": "mobile",
+    "subdomain": "Touch Latency",
+    "term": "Instant Tap Response (touch-action: manipulation)",
+    "ko": "더블탭 줌 지연 제거 (touch-action: manipulation)",
+    "has_as_is_to_be": false,
+    "visual_archetype": "arch-mobile-touch",
+    "tags": [
+      "touch-action",
+      "300ms",
+      "tap",
+      "터치지연제거",
+      "반응성"
+    ],
+    "related_ids": [
+      "stepper-numeric-input",
+      "doherty-threshold",
+      "tactile-button-press"
+    ],
+    "leverage": "medium",
+    "source": "Mobile Web Performance",
+    "summary": "수량 `+` 버튼이나 AS-IS/TO-BE 토글을 빠르게 연속 탭할 때 브라우저가 더블탭 확대로 오인해 화면이 줌인되거나 지연되는 현상을 `touch-action: manipulation`으로 막습니다.",
+    "why": "스테퍼 버튼이나 토글을 연타해도 화면이 확대되지 않고 네이티브 앱처럼 즉각 반응합니다.",
+    "as_is": "수량 '+' 버튼을 빠르게 3번 눌렀더니 모바일 브라우저가 화면을 2배로 확대해 버림",
+    "to_be": "인터랙티브 컨트롤에 touch-action: manipulation 적용으로 지연·오확대 0ms 구현",
+    "prompt": "Set touch-action: manipulation on buttons, steppers, and toggles so rapid taps never trigger accidental browser double-tap zoom."
+  },
+  {
+    "id": "mobile-single-cta-focus",
+    "domain": "mobile",
+    "subdomain": "Layout",
+    "term": "Full-Width Stacked Buttons on Narrow Screens",
+    "ko": "모바일 전체 폭 버튼 스택 (Primary 상단)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-button-cta",
+    "tags": [
+      "mobile",
+      "buttons",
+      "full-width",
+      "모바일버튼",
+      "스택"
+    ],
+    "related_ids": [
+      "primary-secondary-button-order",
+      "touch-target-44px",
+      "thumb-zone"
+    ],
+    "leverage": "medium",
+    "source": "Responsive Button Patterns",
+    "summary": "좁은 모바일 화면에서 버튼 2~3개를 억지로 한 줄에 구겨 넣어 글자가 깨지게 하지 않고, 전체 폭(w-full) 세로 스택으로 넓혀 오터치를 없앱니다.",
+    "why": "모바일에서 전체 폭 버튼은 왼손·오른손 어느 엄지로도 가장 편하게 누를 수 있습니다.",
+    "as_is": "모바일 360px 폭에 버튼 3개가 가로로 눌려 '프롬프트/복사'처럼 2줄로 깨지고 좁아짐",
+    "to_be": "모바일에서 핵심 CTA를 w-full(높이 44~48px)로 넉넉하게 배치해 왼손·오른손 모두 쾌적",
+    "prompt": "Stack multi-button action bars to full-width (>=44px height) on narrow mobile screens when inline labels risk wrapping or cramping."
+  },
+  {
+    "id": "mobile-card-whitespace",
+    "domain": "mobile",
+    "subdomain": "Spacing",
+    "term": "Edge-to-Edge Breathing Margin (16px Mobile Gutter)",
+    "ko": "모바일 16px 표준 좌우 여백 및 카드 패딩",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-grid-spacing",
+    "tags": [
+      "mobile",
+      "padding",
+      "gutter",
+      "모바일여백",
+      "가독성"
+    ],
+    "related_ids": [
+      "grid-bleed-gutter",
+      "8pt-grid-system",
+      "inner-outer-padding"
+    ],
+    "leverage": "medium",
+    "source": "iOS / Material Layout",
+    "summary": "모바일 375~390px 화면에서 좌우 외곽 패딩을 32px씩 과하게 먹여 본문이 좁아지지 않게, 외곽 16px + 카드 내부 16px의 균형 잡힌 모바일 여백을 유지합니다.",
+    "why": "데스크톱 패딩(p-8)을 모바일에 그대로 두면 375px 화면에서 실제 글자가 들어갈 폭이 너무 좁아집니다.",
+    "as_is": "데스크톱 p-8(32px) 패딩이 모바일에도 그대로 적용돼 카드 내부 폭이 240px로 좁아짐",
+    "to_be": "반응형 px-4 sm:px-6, 카드 p-4 sm:p-5로 모바일 가독 면적을 넉넉히 확보",
+    "prompt": "Scale container padding down cleanly on mobile (px-4 outer, p-4 card padding) so 375px viewports retain comfortable reading width."
+  },
+  {
+    "id": "keyboard-avoiding-cta",
+    "domain": "mobile",
+    "subdomain": "Virtual Keyboard",
+    "term": "Soft-Keyboard Aware Input Visibility",
+    "ko": "모바일 가상 키보드 대응 입력창 가시성",
+    "has_as_is_to_be": false,
+    "visual_archetype": "arch-mobile-touch",
+    "tags": [
+      "keyboard",
+      "mobile",
+      "viewport",
+      "가상키보드",
+      "폼"
+    ],
+    "related_ids": [
+      "dynamic-viewport-dvh",
+      "appropriate-input-types",
+      "sticky-bottom-sheet"
+    ],
+    "leverage": "medium",
+    "source": "Mobile Form UX",
+    "summary": "모바일에서 입력창을 탭해 화면 절반을 덮는 가상 키보드가 올라왔을 때, 현재 입력 중인 필드와 다음/제출 버튼이 키보드 뒤에 가려지지 않게 scrollIntoView 및 유연한 높이를 유지합니다.",
+    "why": "내가 치고 있는 글자가 키보드에 가려 안 보이면 사용자는 오타를 낸 채 제출하게 됩니다.",
+    "as_is": "하단 입력창을 누르니 가상 키보드가 입력창과 제출 버튼을 완전히 가려버림",
+    "to_be": "dvh 기반 레이아웃과 포커스 시 스크롤 보정으로 키보드 위에 입력창과 액션이 항상 노출됨",
+    "prompt": "Ensure focused mobile form fields and their submit controls remain visible above the virtual keyboard using dvh layouts and scroll-margin."
+  },
+  {
+    "id": "one-tap-copy-mobile",
+    "domain": "mobile",
+    "subdomain": "Utility",
+    "term": "One-Tap Copy over Text-Selection Dragging",
+    "ko": "드래그 대신 원탭 복사 버튼 제공",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-feedback-toast",
+    "tags": [
+      "copy",
+      "mobile",
+      "clipboard",
+      "원탭복사",
+      "편의성"
+    ],
+    "related_ids": [
+      "copy-to-clipboard",
+      "touch-target-44px",
+      "monospace-code-ids"
+    ],
+    "leverage": "high",
+    "source": "Mobile Utility UX",
+    "summary": "모바일에서 프롬프트·코드·계좌번호를 손가락으로 길게 눌러 선택 핸들을 드래그하게 만들지 않고, 눈에 잘 띄는 44px 원탭 '복사' 버튼을 항상 제공합니다.",
+    "why": "스마트폰에서 긴 문장을 정밀하게 드래그 선택하는 것은 가장 짜증 나는 작업 중 하나입니다.",
+    "as_is": "프롬프트 문장만 텍스트로 있고 복사 버튼이 없어 모바일에서 손가락으로 끝까지 드래그해야 함",
+    "to_be": "각 카드 하단에 44px 높이 원탭 [프롬프트 복사] 버튼과 즉시 '✓ 복사됨' 피드백 제공",
+    "prompt": "Provide a prominent >=44px one-tap Copy button on every prompt snippet, code block, or ID so mobile users never have to drag-select text."
+  },
+  {
+    "id": "tap-highlight-clean",
+    "domain": "mobile",
+    "subdomain": "Polish",
+    "term": "Clean Custom Tap Feedback (-webkit-tap-highlight)",
+    "ko": "기본 파란 터치 박스 제거 + 커스텀 탭 피드백",
+    "has_as_is_to_be": false,
+    "visual_archetype": "arch-affordance-state",
+    "tags": [
+      "tap-highlight",
+      "mobile",
+      "polish",
+      "터치피드백",
+      "웹앱"
+    ],
+    "related_ids": [
+      "tactile-button-press",
+      "hover-surface-shift",
+      "touch-action-manipulation"
+    ],
+    "leverage": "medium",
+    "source": "Mobile Web Craft",
+    "summary": "모바일 웹에서 버튼 탭 시 못생긴 반투명 파란 사각형이 번쩍이는 기본 `-webkit-tap-highlight-color`를 투명화하고 대신 정교한 `active:` 상태 피드백을 제공합니다.",
+    "why": "네이티브 앱과 모바일 웹을 가르는 가장 미묘하지만 확실한 디테일입니다.",
+    "as_is": "둥근 버튼을 탭할 때마다 바깥에 직사각형 회색/파란색 브라우저 기본 하이라이트가 번쩍임",
+    "to_be": "-webkit-tap-highlight-color: transparent + active:bg-slate-100 / active:scale-[0.98] 커스텀 피드백",
+    "prompt": "Remove default rectangular mobile tap flashes (-webkit-tap-highlight-color: transparent) and replace them with intentional active: state styles."
+  },
+  {
+    "id": "scroll-fade-edge-cue",
+    "domain": "mobile",
+    "subdomain": "Scroll Cue",
+    "term": "Horizontal Scroll Edge Gradient Cue",
+    "ko": "가로 스크롤 끝단 페이드 힌트",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-mobile-touch",
+    "tags": [
+      "scroll-cue",
+      "fade",
+      "horizontal",
+      "페이드힌트",
+      "모바일탭"
+    ],
+    "related_ids": [
+      "horizontal-pill-scroll",
+      "peek-carousel",
+      "signifier"
+    ],
+    "leverage": "medium",
+    "source": "Mobile Navigation UX",
+    "summary": "가로 스크롤 가능한 탭 바나 테이블 오른쪽 끝에 미묘한 배경색 그라데이션 마스크를 두어 오른쪽에 숨은 항목이 더 있음을 즉각 암시합니다.",
+    "why": "모바일에서는 스크롤바가 안 보이므로 페이드 힌트가 없으면 사용자가 옆으로 밀 생각을 못 합니다.",
+    "as_is": "가로 스크롤 탭이 화면 끝에 딱 잘려 끝나 오른쪽에 8개 탭이 더 있다는 사실을 모름",
+    "to_be": "우측 끝에 부드러운 페이드 마스크 + 잘린 다음 탭 노출로 가로 스크롤 어포던스 명확화",
+    "prompt": "Add a subtle right-edge fade cue (and let the next pill peek) on horizontally scrollable mobile tab rails to signal hidden overflow items."
+  },
+  {
+    "id": "mobile-search-sticky-compact",
+    "domain": "mobile",
+    "subdomain": "Mobile Catalog",
+    "term": "Compact Collapsing Mobile Search Header",
+    "ko": "모바일 콤팩트 고정 검색 헤더",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-search-filter",
+    "tags": [
+      "mobile",
+      "sticky",
+      "header",
+      "모바일헤더",
+      "공간확보"
+    ],
+    "related_ids": [
+      "sticky-filter-bar",
+      "horizontal-pill-scroll",
+      "above-the-fold"
+    ],
+    "leverage": "medium",
+    "source": "Mobile App Patterns",
+    "summary": "모바일에서 상단 고정 헤더가 180px씩 차지해 실제 카드 볼 공간이 손바닥만 해지지 않도록, 고정 영역을 컴팩트한 2줄(검색+도메인 필) 이내로 유지합니다.",
+    "why": "작은 6인치 화면에서 고정 크롬이 30%를 먹으면 콘텐츠 탐색이 극도로 답답해집니다.",
+    "as_is": "로고, 설명, 검색창, 필터 버튼, 3줄 탭이 전부 sticky로 고정되어 카드가 반쪽만 보임",
+    "to_be": "히어로 소개는 스크롤로 넘어가고, 핵심 검색+도메인 필 바(약 96px)만 깔끔하게 상단 고정",
+    "prompt": "Keep mobile sticky headers lean (<=100px): let hero intros scroll away and pin only the compact search + filter rail."
+  },
+  {
+    "id": "biometric-passkey-frictionless",
+    "domain": "mobile",
+    "subdomain": "Mobile Auth",
+    "term": "Passkey / Biometric One-Tap Sign-In",
+    "ko": "패스키·생체인증 원탭 로그인",
+    "has_as_is_to_be": false,
+    "visual_archetype": "arch-conversion-trust",
+    "tags": [
+      "passkey",
+      "biometric",
+      "auth",
+      "생체인증",
+      "마찰제거"
+    ],
+    "related_ids": [
+      "otp-input-ux",
+      "autocomplete-attributes",
+      "smart-defaults"
+    ],
+    "leverage": "medium",
+    "source": "FIDO2 / Apple & Google Passkeys",
+    "summary": "모바일에서 복잡한 특수문자 비밀번호를 매번 타이핑하게 하지 않고 패스키·Face ID·지문 인증을 1순위 로그인 옵션으로 배치합니다.",
+    "why": "모바일 로그인 실패의 절반 이상이 비밀번호 오타·망각에서 발생하며 생체인증은 이를 1초로 줄입니다.",
+    "as_is": "모바일에서 매번 이메일 + 12자리 특수문자 비밀번호 + SMS OTP를 입력해야 로그인 가능",
+    "to_be": "패스키/Face ID 원탭 로그인을 전면에 두고 이메일/비밀번호를 보조 옵션으로 배치",
+    "prompt": "Prioritize passkey/biometric authentication and one-tap autofill on mobile login screens to remove password typing friction."
+  },
+  {
+    "id": "mobile-table-card-transform",
+    "domain": "mobile",
+    "subdomain": "Responsive Data",
+    "term": "Mobile Key-Value Card over Horizontal Table",
+    "ko": "모바일 표 → 키-값 스택 카드 전환",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-data-display",
+    "tags": [
+      "responsive-table",
+      "mobile",
+      "cards",
+      "반응형표",
+      "모바일데이터"
+    ],
+    "related_ids": [
+      "responsive-breakpoint-shift",
+      "label-value-pairing",
+      "scannability"
+    ],
+    "leverage": "high",
+    "source": "Responsive Data UX",
+    "summary": "5열 이상 데이터 테이블을 모바일에서 좌우로 스크롤하며 보게 방치하지 않고, 각 행을 깔끔한 제목 + 핵심 지표 2×2 카드로 변환합니다.",
+    "why": "좁은 화면에서 표를 좌우로 밀며 첫 열의 이름이 사라진 채 숫자를 보는 것은 극도의 피로를 유발합니다.",
+    "as_is": "모바일에서 6열 표를 가로 스크롤하자 왼쪽 항목명이 화면 밖으로 사라져 누구의 숫자인지 모름",
+    "to_be": "모바일에서 행을 독립 카드로 전환해 제목과 핵심 수치·예외 배지를 한눈에 세로 스캔",
+    "prompt": "Transform multi-column data tables into clean stacked key-value cards on mobile (<640px) so users never lose row identity while scrolling."
+  },
+  {
+    "id": "haptic-visual-pairing",
+    "domain": "mobile",
+    "subdomain": "Sensory Feedback",
+    "term": "Visual + Optional Haptic Confirmation",
+    "ko": "시각·미세 햅틱 피드백 동기화",
+    "has_as_is_to_be": false,
+    "visual_archetype": "arch-feedback-toast",
+    "tags": [
+      "haptics",
+      "tactile",
+      "mobile",
+      "햅틱",
+      "촉각피드백"
+    ],
+    "related_ids": [
+      "tactile-button-press",
+      "copy-to-clipboard",
+      "toggle-knob-stretch"
+    ],
+    "leverage": "medium",
+    "source": "iOS Core Haptics / Web Vibration",
+    "summary": "토글 전환, 복사 완료, 스와이프 임계점 도달처럼 분명한 상태 변화 순간에 시각적 피드백과 함께 미세한 햅틱 감각을 매칭해(지원 환경) 조작 확신을 높입니다.",
+    "why": "손가락으로 누른 버튼이 손가락에 가려질 때도 즉각적인 물리적 확인감을 줍니다.",
+    "as_is": "모바일에서 작은 토글을 눌렀을 때 손가락에 가려 바뀌었는지 떼고 나서야 확인 가능",
+    "to_be": "즉각적인 시각 전환 + 미세 스케일 피드백(지원 시 10ms light haptic)으로 확실한 조작감 제공",
+    "prompt": "Pair crisp visual state changes on mobile toggles and copy actions with subtle tactile feedback so confirmations register even under the user's thumb."
+  },
+  {
+    "id": "mobile-filter-sheet-count",
+    "domain": "mobile",
+    "subdomain": "Mobile Search",
+    "term": "Live Result Count on Filter Apply Button",
+    "ko": "필터 시트 적용 버튼 실시간 건수 ('42개 결과 보기')",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-search-filter",
+    "tags": [
+      "filter-sheet",
+      "live-count",
+      "mobile",
+      "결과건수",
+      "모바일필터"
+    ],
+    "related_ids": [
+      "faceted-filtering",
+      "bottom-sheet-mobile",
+      "zero-results-recovery"
+    ],
+    "leverage": "high",
+    "source": "Airbnb / Baymard Mobile UX",
+    "summary": "모바일 필터 바텀 시트 하단의 고정 CTA에 단순히 '적용' 대신 '42개 용어 보기'처럼 현재 조건의 예상 결과 수를 실시간 표시합니다.",
+    "why": "조건을 너무 좁혀 0건이 되는 순간 시트를 닫기 전에 바로 눈치채고 조건을 풀 수 있습니다.",
+    "as_is": "필터 시트에서 조건 4개를 고르고 '적용'을 눌렀더니 그제야 '결과 0건'이 떠서 다시 시트를 염",
+    "to_be": "하단 고정 버튼이 조건 변경 즉시 '18개 결과 보기'로 실시간 갱신 (0건 시 조건 완화 안내)",
+    "prompt": "Show live matching item count inside mobile filter sheet apply buttons ('42개 결과 보기') so users avoid applying zero-result combinations."
+  },
+  {
+    "id": "portrait-landscape-resilience",
+    "domain": "mobile",
+    "subdomain": "Responsive",
+    "term": "Small-Height & Landscape Resilience",
+    "ko": "낮은 화면·가로모드 스크롤 내성",
+    "has_as_is_to_be": false,
+    "visual_archetype": "arch-modal-overlay",
+    "tags": [
+      "landscape",
+      "overflow-y",
+      "modal",
+      "가로모드",
+      "방어설계"
+    ],
+    "related_ids": [
+      "dynamic-viewport-dvh",
+      "modal-size-discipline",
+      "bottom-sheet-mobile"
+    ],
+    "leverage": "medium",
+    "source": "Responsive Resilience",
+    "summary": "모달·시트에 `max-h-[90dvh] flex flex-col`과 본문 `overflow-y-auto`를 반드시 걸어, 작은 폰이나 가로모드에서도 하단 버튼이 화면 밖으로 잘리지 않게 합니다.",
+    "why": "고정 높이 모달은 667px(iPhone SE)이나 가로모드에서 하단 닫기/저장 버튼이 아예 보이지 않습니다.",
+    "as_is": "모달에 내부 스크롤이 없어 작은 폰에서 하단 복사/닫기 버튼이 화면 밑으로 잘려 클릭 불가",
+    "to_be": "max-h-[88dvh] + 헤더/푸터 고정 + 본문만 독립 스크롤로 어떤 화면 높이에서도 안전 작동",
+    "prompt": "Cap modal/sheet height at max-h-[88dvh] with flex-col and an independently scrollable body so header close buttons and footer CTAs never clip on short screens."
+  },
+  {
+    "id": "mobile-image-aspect-crop",
+    "domain": "mobile",
+    "subdomain": "Media",
+    "term": "Smart Focal-Point Media Cropping",
+    "ko": "모바일 미디어 초점 보존 크롭 (object-cover)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-grid-spacing",
+    "tags": [
+      "object-cover",
+      "focal-point",
+      "media",
+      "크롭",
+      "이미지"
+    ],
+    "related_ids": [
+      "aspect-ratio-box",
+      "cls-layout-shift",
+      "image-scrim-overlay"
+    ],
+    "leverage": "medium",
+    "source": "Responsive Media UX",
+    "summary": "이미지가 좁은 모바일 카드에 들어갈 때 찌그러지거나(stretch) 인물 얼굴이 잘리지 않도록 `object-cover`와 적절한 `object-position`(예: object-top)을 지정합니다.",
+    "why": "비율이 찌그러진 이미지는 단 1장만 있어도 사이트 전체 신뢰도를 무너뜨립니다.",
+    "as_is": "width/height 고정으로 이미지가 가로로 납작하게 찌그러지거나 인물 이마가 잘림",
+    "to_be": "aspect-ratio + object-cover + 초점 위치 지정으로 모든 기기에서 비율 왜곡 0% 유지",
+    "prompt": "Always pair fixed-aspect image containers with object-cover and intentional object-position so media never stretches or crops key subjects awkwardly."
+  },
+  {
+    "id": "mobile-click-vs-scroll",
+    "domain": "mobile",
+    "subdomain": "Touch Precision",
+    "term": "Scroll-Safe Interactive Cards",
+    "ko": "스크롤 오작동 방지 카드 인터랙션",
+    "has_as_is_to_be": false,
+    "visual_archetype": "arch-mobile-touch",
+    "tags": [
+      "touch",
+      "scroll",
+      "click",
+      "오터치방지",
+      "모바일카드"
+    ],
+    "related_ids": [
+      "full-row-clickable",
+      "touch-target-44px",
+      "contextual-action-placement"
+    ],
+    "leverage": "medium",
+    "source": "Mobile Interaction Craft",
+    "summary": "카드 안의 토글 버튼·복사 버튼을 누를 때 이벤트 버블링(`e.stopPropagation()`)을 정확히 막아 카드 상세 모달이 원치 않게 같이 열리는 사고를 방지합니다.",
+    "why": "AS-IS/TO-BE 토글이나 복사 버튼을 눌렀는데 갑자기 상세 모달이 열리면 사용자는 극도로 당황합니다.",
+    "as_is": "카드 안의 '프롬프트 복사' 버튼을 탭했는데 카드 클릭 이벤트까지 번져 상세 모달이 열려버림",
+    "to_be": "카드 내부 독립 컨트롤(토글·재생·복사)에 명확한 이벤트 분리와 버튼 시맨틱을 적용",
+    "prompt": "Isolate nested card controls (AS-IS/TO-BE toggles, Copy buttons) with clean button semantics and stopPropagation so tapping a control never accidentally opens the card modal."
+  },
+  {
+    "id": "mobile-font-readability",
+    "domain": "mobile",
+    "subdomain": "Mobile Typography",
+    "term": "14–16px Minimum Mobile Body Copy",
+    "ko": "모바일 본문 최소 14~16px 가독성 하한",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-typography",
+    "tags": [
+      "mobile",
+      "font-size",
+      "readability",
+      "모바일본문",
+      "가독성"
+    ],
+    "related_ids": [
+      "ios-input-zoom-prevention",
+      "line-height-ratio",
+      "korean-word-break"
+    ],
+    "leverage": "high",
+    "source": "Apple HIG / Web Accessibility",
+    "summary": "모바일에서 설명 본문은 최소 14~15px, 보조 메타정보도 12px 이상을 유지해 흔들리는 지하철·야외 화면에서도 확대 없이 편안하게 읽히게 합니다.",
+    "why": "10~11px 본문은 폰 화면에서 눈을 찡그리게 만들어 체류 시간을 크게 깎아먹습니다.",
+    "as_is": "모바일 카드에 10px·11px 본문을 써서 확대하지 않으면 읽기 힘듦",
+    "to_be": "본문 14~15px(leading-relaxed), 보조 메타 12px 하한 준수로 흔들리는 이동 중에도 선명한 가독성",
+    "prompt": "Keep mobile body copy at >=14px (15–16px for reading) and metadata at >=12px with comfortable line-height for effortless on-the-go reading."
+  },
+  {
+    "id": "mobile-pwa-meta-polish",
+    "domain": "mobile",
+    "subdomain": "Mobile Web",
+    "term": "Native-Feeling Theme Color & Viewport Polish",
+    "ko": "모바일 브라우저 테마 컬러 및 뷰포트 마감",
+    "has_as_is_to_be": false,
+    "visual_archetype": "arch-mobile-touch",
+    "tags": [
+      "theme-color",
+      "viewport",
+      "mobile-web",
+      "테마컬러",
+      "마감"
+    ],
+    "related_ids": [
+      "safe-area-inset",
+      "dynamic-viewport-dvh",
+      "tap-highlight-clean"
+    ],
+    "leverage": "medium",
+    "source": "Mobile Web Polish",
+    "summary": "`<meta name='theme-color'>`를 페이지 상단 배경색과 일치시켜 모바일 Safari/Chrome 상단 상태바가 앱과 하나로 이어져 보이게 마감합니다.",
+    "why": "상단 상태바 색이 캔버스와 매끄럽게 이어지면 웹페이지가 네이티브 앱처럼 정돈되어 보입니다.",
+    "as_is": "모바일 브라우저 상단 주소창 영역이 페이지 배경과 따로 놀아 어색한 경계가 생김",
+    "to_be": "theme-color 메타 태그를 캔버스 배경(#f8fafc)과 일치시켜 일체감 있는 모바일 웹 마감",
+    "prompt": "Match <meta name='theme-color'> to the app's top header/canvas color so mobile browser chrome blends seamlessly."
+  },
+  {
+    "id": "mobile-skeleton-compact",
+    "domain": "mobile",
+    "subdomain": "Mobile Loading",
+    "term": "Single-Column Mobile Card Flow",
+    "ko": "모바일 단일 열 카드 흐름",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-grid-spacing",
+    "tags": [
+      "mobile",
+      "1-column",
+      "cards",
+      "단일열카드",
+      "반응형그리드"
+    ],
+    "related_ids": [
+      "responsive-breakpoint-shift",
+      "mobile-card-whitespace",
+      "mobile-font-readability"
+    ],
+    "leverage": "high",
+    "source": "Responsive Grid UX",
+    "summary": "텍스트와 인터랙티브 그래픽이 함께 들어가는 용어 카드는 모바일에서 2열로 구겨 넣지 않고 1열(grid-cols-1 md:grid-cols-2 xl:grid-cols-3)로 넉넉히 보여줍니다.",
+    "why": "375px 화면을 2열로 쪼개면 카드 폭이 165px밖에 안 되어 데모 UI와 한글 설명이 전부 깨집니다.",
+    "as_is": "모바일에서 인터랙티브 카드를 2열로 배치해 내부 데모와 텍스트가 좁게 찌그러짐",
+    "to_be": "모바일 1열, 태블릿 2열, 데스크톱 3열 반응형 그리드로 모든 기기에서 데모 그래픽이 선명함",
+    "prompt": "Use a responsive 1 -> 2 -> 3 column card grid (grid-cols-1 md:grid-cols-2 xl:grid-cols-3) so rich interactive cards stay spacious on mobile."
+  }
+]

@@ -1,0 +1,842 @@
+[
+  {
+    "id": "fitts-law",
+    "domain": "psychology",
+    "subdomain": "Motor Psychology",
+    "term": "Fitts's Law",
+    "ko": "피츠의 법칙 (Fitts's Law)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "bespoke-fitts-law",
+    "tags": [
+      "fitts-law",
+      "target-size",
+      "distance",
+      "피츠의법칙",
+      "UX법칙"
+    ],
+    "related_ids": [
+      "full-row-clickable",
+      "touch-target-44px",
+      "thumb-zone"
+    ],
+    "leverage": "high",
+    "source": "Paul Fitts (1954) / Laws of UX",
+    "summary": "목표물에 도달하는 시간은 목표까지의 거리가 멀수록 길어지고, 목표의 크기가 클수록 짧아진다는 법칙입니다.",
+    "why": "핵심 액션 버튼은 현재 손가락·커서 근처에 크게 배치하고, 위험한 삭제 버튼은 작고 멀리 떨어뜨리는 과학적 근거입니다.",
+    "as_is": "작은 18px 링크가 작업 위치에서 멀리 떨어져 있어 조준 시간과 오클릭률이 높음",
+    "to_be": "주요 CTA를 넓고(44px+ 또는 행 전체) 작업 대상 바로 인접하게 배치해 즉각 타격 가능",
+    "prompt": "Apply Fitts's Law: make primary actions large (>=44px or full-row targets) and place them close to the user's current pointer/thumb focus; distance destructive controls."
+  },
+  {
+    "id": "hicks-law",
+    "domain": "psychology",
+    "subdomain": "Decision Psychology",
+    "term": "Hick's Law (Hick-Hyman Law)",
+    "ko": "힉의 법칙 (Hick's Law)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "bespoke-hicks-law",
+    "tags": [
+      "hicks-law",
+      "choices",
+      "decision",
+      "힉의법칙",
+      "선택과부하"
+    ],
+    "related_ids": [
+      "progressive-disclosure",
+      "grouped-navigation-categories",
+      "smart-defaults"
+    ],
+    "leverage": "high",
+    "source": "William Edmund Hick (1952) / Laws of UX",
+    "summary": "선택지의 개수와 복잡도가 늘어날수록 사용자가 결정을 내리는 데 걸리는 시간이 로그 함수적으로 증가한다는 법칙입니다.",
+    "why": "한 화면에 버튼·옵션을 12개 늘어놓으면 마비(Choice Overload)가 오지만, 3개 핵심 옵션 + 추천 표시로 줄이면 전환이 빨라집니다.",
+    "as_is": "비슷한 무게의 선택지 12개가 평면으로 나열되어 사용자가 무엇을 고를지 멈칫함",
+    "to_be": "핵심 3개 추천 옵션으로 압축·그룹화하고 나머지는 '더 보기'로 단계적 공개",
+    "prompt": "Apply Hick's Law: minimize simultaneous choices on any screen to 3–5 clear options (highlighting a recommended choice) and group or progressively disclose the rest."
+  },
+  {
+    "id": "jakobs-law",
+    "domain": "psychology",
+    "subdomain": "Mental Models",
+    "term": "Jakob's Law",
+    "ko": "제이콥의 법칙 (Jakob's Law)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-cognitive-law",
+    "tags": [
+      "jakobs-law",
+      "conventions",
+      "mental-model",
+      "제이콥의법칙",
+      "관습"
+    ],
+    "related_ids": [
+      "sticky-bottom-sheet",
+      "bottom-tab-bar",
+      "toggle-vs-checkbox"
+    ],
+    "leverage": "high",
+    "source": "Jakob Nielsen / Laws of UX",
+    "summary": "사용자는 대부분의 시간을 다른 앱과 사이트에서 보내므로, 당신의 제품도 이미 익숙한 표준 패턴(좌상단 로고, 우상단 검색, 하단 결제 바 등)대로 작동하길 기대합니다.",
+    "why": "독창성이라는 이름으로 표준 UI 관습을 깨뜨리면 사용자는 기능을 쓰기 전에 조작법부터 다시 배워야 합니다.",
+    "as_is": "독특함을 위해 닫기 버튼을 좌하단에 두고 검색 아이콘을 별 모양으로 바꿔 학습 비용 폭증",
+    "to_be": "돋보기 검색, 우상단 닫기(×), 표준 세그먼트 토글 등 검증된 멘탈 모델을 따라 0초 학습 달성",
+    "prompt": "Follow Jakob's Law: lean on established UI conventions (familiar icons, search placement, standard controls) so users transfer existing mental models effortlessly."
+  },
+  {
+    "id": "doherty-threshold",
+    "domain": "psychology",
+    "subdomain": "Response Time",
+    "term": "Doherty Threshold (<400ms)",
+    "ko": "도허티 임계값 (<400ms 응답)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-cognitive-law",
+    "tags": [
+      "doherty",
+      "400ms",
+      "flow",
+      "도허티임계값",
+      "응답속도"
+    ],
+    "related_ids": [
+      "optimistic-ui",
+      "perceived-latency",
+      "perceived-instant-toggle"
+    ],
+    "leverage": "high",
+    "source": "Walter Doherty (1982) / Laws of UX",
+    "summary": "시스템 응답이 400ms(0.4초) 이내로 돌아올 때 인간과 컴퓨터가 서로 기다리지 않는 몰입(Flow) 상태에 들어가 생산성이 급격히 상승한다는 법칙입니다.",
+    "why": "실제 응답이 400ms를 넘을 때는 낙관적 UI·스켈레톤·즉각 피드백으로 몰입이 끊기지 않게 메워야 합니다.",
+    "as_is": "버튼 클릭 후 800ms 동안 무반응으로 멈춰 있어 사용자의 사고 흐름이 매번 끊김",
+    "to_be": "로컬 필터·토글 <16ms 즉각 반영, 비동기 작업은 0ms 낙관적 피드백/진행 표시로 몰입 유지",
+    "prompt": "Design for the Doherty Threshold (<400ms): keep local interactions instant (<16ms) and acknowledge async requests immediately with optimistic UI or skeletons."
+  },
+  {
+    "id": "zeigarnik-effect",
+    "domain": "psychology",
+    "subdomain": "Motivation",
+    "term": "Zeigarnik Effect",
+    "ko": "자이가르닉 효과 (미완성 기억 효과)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-cognitive-law",
+    "tags": [
+      "zeigarnik",
+      "progress",
+      "checklist",
+      "자이가르닉",
+      "완주율"
+    ],
+    "related_ids": [
+      "stepper-progress-nav",
+      "goal-gradient-effect",
+      "multi-step-form"
+    ],
+    "leverage": "high",
+    "source": "Bluma Zeigarnik / Laws of UX",
+    "summary": "인간은 끝난 과제보다 미완성으로 남은 과제를 훨씬 강하게 기억하고 완결짓고 싶어 한다는 심리 효과입니다.",
+    "why": "온보딩 체크리스트('3개 중 1개 완료 — 33%')나 진행 바를 보여주면 사용자가 자연스럽게 나머지 단계를 마저 완료합니다.",
+    "as_is": "온보딩 항목이 진행률 표시 없이 단순 목록으로만 있어 중간에 멈추고 다시 안 돌아옴",
+    "to_be": "'프로필 완성도 60% · 2단계 남음' 진행 바와 체크리스트로 자연스러운 완주 동기 부여",
+    "prompt": "Harness the Zeigarnik Effect in onboarding and multi-step flows by showing a visible progress bar and partially completed checklist."
+  },
+  {
+    "id": "peak-end-rule",
+    "domain": "psychology",
+    "subdomain": "Memory",
+    "term": "Peak-End Rule",
+    "ko": "피크-엔드 법칙 (Peak-End Rule)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-cognitive-law",
+    "tags": [
+      "peak-end",
+      "kahneman",
+      "delight",
+      "피크엔드",
+      "기억설계"
+    ],
+    "related_ids": [
+      "success-celebration-restraint",
+      "empty-state",
+      "constructive-error-message"
+    ],
+    "leverage": "high",
+    "source": "Daniel Kahneman / Laws of UX",
+    "summary": "사용자는 경험 전체의 평균이 아니라, 감정이 가장 강렬했던 절정(Peak) 순간과 마지막 끝맺음(End) 순간의 인상으로 제품 전체를 평가합니다.",
+    "why": "결제 완료·배포 성공·첫 복사 성공 같은 마지막 순간과 오류 복구 순간을 정교하게 다듬으면 제품 인상이 극적으로 좋아집니다.",
+    "as_is": "작업 완료 후 무미건조한 'Success: true' 텍스트만 뜨고 다음 행동 안내도 없음",
+    "to_be": "완료 순간 깔끔한 성취 요약 + 바로 열어볼 라이브 링크·다음 추천 액션으로 기분 좋게 마감",
+    "prompt": "Design for the Peak-End Rule: polish emotional peaks (key aha moments, error recovery) and endings (completion summary + clear next step)."
+  },
+  {
+    "id": "affordance",
+    "domain": "psychology",
+    "subdomain": "Interaction Theory",
+    "term": "Affordance (Action Possibility)",
+    "ko": "어포던스 (행동유도성)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-affordance-state",
+    "tags": [
+      "affordance",
+      "don-norman",
+      "interaction",
+      "어포던스",
+      "행동유도"
+    ],
+    "related_ids": [
+      "signifier",
+      "full-row-clickable",
+      "cursor-feedback-semantics"
+    ],
+    "leverage": "high",
+    "source": "Don Norman — The Design of Everyday Things",
+    "summary": "UI 요소가 사용자에게 '누를 수 있다, 밀 수 있다, 입력할 수 있다'는 가능한 행동을 형태와 맥락을 통해 직관적으로 드러내는 성질입니다.",
+    "why": "어포던스가 약하면 사용자는 무엇이 버튼이고 무엇이 그냥 텍스트인지 눌러보기 전까지 알 수 없습니다.",
+    "as_is": "클릭 가능한 액션과 정적 배지가 똑같이 평평한 회색 텍스트로 보여 누를 수 있는지 모름",
+    "to_be": "버튼은 경계·대비·호버·커서로, 입력창은 오목한 표면으로, 행은 셰브론(>)으로 가능 행동을 즉시 암시",
+    "prompt": "Make interactive affordances unmistakable: distinguish clickable buttons, inputs, and expandable rows clearly from static text and status tags."
+  },
+  {
+    "id": "signifier",
+    "domain": "psychology",
+    "subdomain": "Interaction Theory",
+    "term": "Signifier (Perceivable Cue)",
+    "ko": "시그니파이어 (지각 가능한 단서)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-affordance-state",
+    "tags": [
+      "signifier",
+      "don-norman",
+      "chevron",
+      "시그니파이어",
+      "단서"
+    ],
+    "related_ids": [
+      "affordance",
+      "full-row-clickable",
+      "chevron-rotation"
+    ],
+    "leverage": "high",
+    "source": "Don Norman",
+    "summary": "어디서 어떻게 행동해야 하는지를 명확히 가리키는 시각적 신호(드래그 점 6개 `⋮⋮`, 이동 셰브론 `>`, 외부링크 `↗`, 바텀시트 그랩 핸들)입니다.",
+    "why": "숨겨진 제스처는 아무도 못 쓰지만, 4px 그랩 핸들이나 우측 셰브론 하나가 사용법을 0.1초 만에 알려줍니다.",
+    "as_is": "순서 변경 가능한 카드인데 드래그 핸들이 없어 사용자가 끌 수 있다는 사실을 평생 모름",
+    "to_be": "좌측 6점 드래그 핸들(⋮⋮), 이동 행 우측 셰브론(>), 외부 링크 ↗ 시그니파이어 명확히 부착",
+    "prompt": "Attach crisp visual signifiers where actions happen: grab handles for draggable items, chevrons (>) for navigable rows, and external-link icons (↗) for outbound URLs."
+  },
+  {
+    "id": "millers-law",
+    "domain": "psychology",
+    "subdomain": "Working Memory",
+    "term": "Miller's Law (Chunking 7±2)",
+    "ko": "밀러의 법칙 (청킹 7±2)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-cognitive-law",
+    "tags": [
+      "millers-law",
+      "chunking",
+      "memory",
+      "밀러의법칙",
+      "청킹"
+    ],
+    "related_ids": [
+      "grouped-navigation-categories",
+      "input-masking",
+      "multi-step-form"
+    ],
+    "leverage": "high",
+    "source": "George A. Miller (1956) / Laws of UX",
+    "summary": "평균적인 인간의 작업 기억은 한 번에 약 5~7개(청크)의 덩어리만 유지할 수 있으므로, 긴 숫자·메뉴·폼은 의미 있는 작은 덩어리로 묶어야(Chunking) 합니다.",
+    "why": "16자리 카드번호를 4자리씩 끊어 보여주고, 18개 설정을 4개 섹션으로 나누는 근본 원리입니다.",
+    "as_is": "카드번호 '4111222233334444'와 16개 설정 항목이 덩어리 구분 없이 한 줄로 이어짐",
+    "to_be": "'4111 2222 3333 4444' 4자리 청킹과 3~4개 단위 섹션 그룹핑으로 즉각 스캔·기억 가능",
+    "prompt": "Apply Miller's Law via chunking: format long numbers in 3–4 digit groups and organize large option sets into semantic groups of 3–5 items."
+  },
+  {
+    "id": "teslers-law",
+    "domain": "psychology",
+    "subdomain": "Complexity",
+    "term": "Tesler's Law (Conservation of Complexity)",
+    "ko": "테슬러의 법칙 (복잡성 보존의 법칙)",
+    "has_as_is_to_be": false,
+    "visual_archetype": "arch-cognitive-law",
+    "tags": [
+      "teslers-law",
+      "complexity",
+      "defaults",
+      "테슬러의법칙",
+      "복잡성흡수"
+    ],
+    "related_ids": [
+      "smart-defaults",
+      "progressive-disclosure",
+      "input-masking"
+    ],
+    "leverage": "high",
+    "source": "Larry Tesler / Laws of UX",
+    "summary": "모든 시스템에는 더 이상 줄일 수 없는 본질적 복잡성이 존재하며, 그 복잡성을 시스템(코드·스마트 기본값·자동화)이 떠안을지 사용자에게 떠넘길지 선택해야 한다는 법칙입니다.",
+    "why": "사용자에게 하이픈 제거·시간대 변환·JSON 스키마 검증을 시키지 말고 시스템이 흡수해야 합니다.",
+    "as_is": "사용자가 직접 UTC 시간을 계산하고 하이픈을 빼고 형식을 맞춰 입력해야 함",
+    "to_be": "시스템이 로컬 시간대 자동 변환·자동 포맷·스마트 기본값으로 복잡성을 뒤에서 흡수",
+    "prompt": "Honor Tesler's Law: absorb irreducible complexity in code (auto-formatting, locale detection, smart defaults) instead of offloading it onto the user."
+  },
+  {
+    "id": "postels-law",
+    "domain": "psychology",
+    "subdomain": "Resilience",
+    "term": "Postel's Law (Be Liberal in What You Accept)",
+    "ko": "포스텔의 법칙 (입력은 관대하게, 출력은 엄격하게)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-form-input",
+    "tags": [
+      "postels-law",
+      "forgiving",
+      "input",
+      "포스텔의법칙",
+      "관용설계"
+    ],
+    "related_ids": [
+      "fuzzy-search",
+      "input-masking",
+      "otp-input-ux"
+    ],
+    "leverage": "high",
+    "source": "Jon Postel / Laws of UX",
+    "summary": "사용자가 입력하는 형식(앞뒤 공백, 대소문자, 하이픈, 다양한 검색어)은 최대한 관대하게 수용해 자동 정규화하고, 시스템이 내보내는 데이터와 UI는 엄격하고 일관되게 유지합니다.",
+    "why": "이메일 뒤에 공백 1칸이 붙었다고 로그인을 거절하는 깐깐한 시스템은 불필요한 실패만 양산합니다.",
+    "as_is": "이메일 앞뒤 공백이나 전화번호 하이픈, 대문자 검색어 때문에 매번 오류·결과 없음 발생",
+    "to_be": "trim·정규화·대소문자 무시·한영 통합 매칭으로 사용자 입력을 유연하게 수용하고 정갈한 출력 제공",
+    "prompt": "Follow Postel's Law: accept flexible user input (trim whitespace, ignore case, normalize hyphens/spaces) while outputting clean, validated canonical data."
+  },
+  {
+    "id": "aesthetic-usability-effect",
+    "domain": "psychology",
+    "subdomain": "Perception",
+    "term": "Aesthetic-Usability Effect",
+    "ko": "심미적 사용성 효과",
+    "has_as_is_to_be": false,
+    "visual_archetype": "arch-cognitive-law",
+    "tags": [
+      "aesthetics",
+      "trust",
+      "perception",
+      "심미성",
+      "신뢰"
+    ],
+    "related_ids": [
+      "8pt-grid-system",
+      "tinted-neutrals",
+      "no-colored-left-borders"
+    ],
+    "leverage": "medium",
+    "source": "Kurosu & Kashimura (1995) / Laws of UX",
+    "summary": "시각적으로 정돈되고 아름다운 인터페이스는 사용자에게 실제로 더 사용하기 쉽고 신뢰할 수 있다고 인식되며, 사소한 불편에도 더 관대해지는 심리 효과입니다.",
+    "why": "정렬·간격·대비·타이포그래피 마감은 단순 장식이 아니라 첫인상 신뢰와 전환율의 직접 변수입니다.",
+    "as_is": "기능은 훌륭하지만 정렬이 어긋나고 원색 테두리가 난잡해 미완성·신뢰 불가 도구로 보임",
+    "to_be": "일관된 8pt 리듬, 정제된 슬레이트 팔레트, 1px 헤어라인으로 첫 3초 만에 전문가용 신뢰 확보",
+    "prompt": "Leverage the Aesthetic-Usability Effect through disciplined alignment, neutral surface contrast, and clean typography — never at the expense of core usability."
+  },
+  {
+    "id": "von-restorff-effect",
+    "domain": "psychology",
+    "subdomain": "Attention",
+    "term": "Von Restorff Effect (Isolation Effect)",
+    "ko": "폰 레스토프 효과 (고립 강조 효과)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-conversion-trust",
+    "tags": [
+      "von-restorff",
+      "isolation",
+      "pricing",
+      "고립효과",
+      "주목"
+    ],
+    "related_ids": [
+      "badges-for-exceptions",
+      "visual-anchor",
+      "60-30-10-color-rule"
+    ],
+    "leverage": "high",
+    "source": "Hedwig von Restorff (1933) / Laws of UX",
+    "summary": "비슷한 여러 항목이 나열되어 있을 때, 그중 시각적으로 확연히 다른 단 하나의 항목이 가장 강하게 주목받고 기억된다는 효과입니다.",
+    "why": "요금제 3개 중 추천 플랜 1개만 강조하거나, 정상 행 10개 중 예외 'Delayed' 1개에만 배지를 남기는 원리입니다.",
+    "as_is": "요금제 3개 모두 '인기', '추천', '최고' 배지를 붙여 아무것도 눈에 띄지 않음",
+    "to_be": "추천 플랜 단 1개에만 액센트 링 + '추천' 틴트 배지를 주어 시선과 선택을 자연스럽게 집중",
+    "prompt": "Apply the Von Restorff Effect sparingly: visually isolate only ONE recommended option or true exception per group so contrast retains its power."
+  },
+  {
+    "id": "cognitive-load-reduction",
+    "domain": "psychology",
+    "subdomain": "Working Memory",
+    "term": "Extraneous Cognitive Load Reduction",
+    "ko": "외재적 인지 부하 최소화",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-cognitive-law",
+    "tags": [
+      "cognitive-load",
+      "simplicity",
+      "focus",
+      "인지부하",
+      "단순화"
+    ],
+    "related_ids": [
+      "delete-extra-text",
+      "critique-delete-more",
+      "progressive-disclosure"
+    ],
+    "leverage": "high",
+    "source": "John Sweller / Nielsen Norman Group",
+    "summary": "과제 자체의 난이도(내재적 부하) 외에 조잡한 레이아웃·불필요한 장식·모호한 카피가 유발하는 '외재적 인지 부하'를 제거해 사용자의 두뇌 에너지를 핵심 의사결정에 집중시킵니다.",
+    "why": "장식·사족·중복 컨트롤을 하나 뺄 때마다 사용자의 작업 속도와 정확도가 올라갑니다.",
+    "as_is": "장식 배너, 중복 설명, 4중 테두리, 불필요한 배지가 뇌의 작업 기억을 불필요하게 소모",
+    "to_be": "핵심 정보와 현재 필요한 액션만 남겨 뇌가 0.5초 만에 본질에 집중할 수 있는 화면 구현",
+    "prompt": "Ruthlessly strip extraneous cognitive load: eliminate decorative noise, redundant helper copy, and competing accents so mental energy goes strictly to the user's goal."
+  },
+  {
+    "id": "recognition-over-recall",
+    "domain": "psychology",
+    "subdomain": "Memory",
+    "term": "Recognition Rather Than Recall",
+    "ko": "회상(Recall)보다 재인(Recognition)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-search-filter",
+    "tags": [
+      "recognition",
+      "recall",
+      "nielsen",
+      "재인",
+      "기억부담제거"
+    ],
+    "related_ids": [
+      "empty-search-suggestions",
+      "radio-vs-dropdown",
+      "top-aligned-labels"
+    ],
+    "leverage": "high",
+    "source": "Nielsen Heuristic #6",
+    "summary": "사용자가 명령어·이전 화면의 값·옵션 이름을 머릿속에서 기억해 내게(Recall) 하지 말고, 눈앞에 보기·최근 기록·추천 칩·미리보기로 제시해 보고 고르게(Recognition) 합니다.",
+    "why": "인간은 빈칸을 떠올리는 것보다 눈앞의 선택지를 보고 알아보는 데 10배 적은 에너지를 씁니다.",
+    "as_is": "빈 검색창과 명령어 입력칸만 있어 정확한 키워드를 외워 쳐야만 함",
+    "to_be": "추천 키워드 칩, 최근 검색, 도메인 탭(건수 포함), 실시간 자동완성으로 보고 바로 클릭",
+    "prompt": "Favor recognition over recall: surface visible options, quick-start chips, recent items, and live previews instead of forcing users to remember syntax or prior values."
+  },
+  {
+    "id": "visibility-of-system-status",
+    "domain": "psychology",
+    "subdomain": "Heuristics",
+    "term": "Visibility of System Status",
+    "ko": "시스템 상태의 가시성 (Nielsen #1)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-feedback-toast",
+    "tags": [
+      "nielsen",
+      "status",
+      "feedback",
+      "시스템상태",
+      "신뢰"
+    ],
+    "related_ids": [
+      "autosave-indicator",
+      "determinate-progress",
+      "copy-to-clipboard"
+    ],
+    "leverage": "high",
+    "source": "Jakob Nielsen — 10 Usability Heuristics #1",
+    "summary": "사용자의 모든 행동(클릭, 저장, 복사, 로딩, 필터링)에 대해 적절한 시간 안에 명확한 시각적 피드백을 제공해 '지금 시스템이 무슨 일을 하고 있는지' 항상 알 수 있게 합니다.",
+    "why": "피드백 없는 침묵은 불안과 중복 클릭, 이탈로 직결됩니다.",
+    "as_is": "저장·복사·필터를 눌러도 아무 표시가 없어 작동했는지 고장 났는지 알 수 없음",
+    "to_be": "복사 체크 전환, 필터 결과 건수 실시간 표시, 저장 중/완료 인디케이터로 100% 투명한 상태 전달",
+    "prompt": "Provide immediate, unmistakable system status feedback for every user action (copy confirmation, live filter counts, saving/saved indicators, active tab states)."
+  },
+  {
+    "id": "user-control-freedom",
+    "domain": "psychology",
+    "subdomain": "Heuristics",
+    "term": "User Control and Freedom (Emergency Exit)",
+    "ko": "사용자 제어권과 자유 (Nielsen #3)",
+    "has_as_is_to_be": false,
+    "visual_archetype": "arch-feedback-toast",
+    "tags": [
+      "nielsen",
+      "undo",
+      "control",
+      "제어권",
+      "실행취소"
+    ],
+    "related_ids": [
+      "undo-toast",
+      "clear-exit-escapes",
+      "cancelable-long-request"
+    ],
+    "leverage": "high",
+    "source": "Jakob Nielsen — 10 Usability Heuristics #3",
+    "summary": "사용자가 실수로 진입한 상태나 원치 않는 변경에서 언제든 안전하게 빠져나오고(ESC, 취소, 필터 초기화, Undo) 주도권을 쥘 수 있게 설계합니다.",
+    "why": "실수해도 쉽게 되돌릴 수 있다는 확신이 있을 때 사용자는 제품을 두려움 없이 탐색합니다.",
+    "as_is": "필터를 초기화할 버튼이 없고, 자동 재생을 멈출 수도 없으며, 삭제를 되돌릴 수 없음",
+    "to_be": "원클릭 필터 초기화, ESC/X 모달 닫기, Undo 토스트, 자동 재생 일시정지로 완전한 통제권 제공",
+    "prompt": "Preserve User Control and Freedom everywhere: provide easy Undo, one-click filter reset, cancelable async tasks, and unambiguous Escape/Close exits."
+  },
+  {
+    "id": "default-effect",
+    "domain": "psychology",
+    "subdomain": "Behavioral Economics",
+    "term": "Default Effect (Ethical Smart Defaults)",
+    "ko": "기본값 효과 (Default Effect)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-conversion-trust",
+    "tags": [
+      "defaults",
+      "nudge",
+      "behavioral",
+      "기본값효과",
+      "넛지"
+    ],
+    "related_ids": [
+      "smart-defaults",
+      "sort-default-smart",
+      "transparent-pricing"
+    ],
+    "leverage": "high",
+    "source": "Richard Thaler / Behavioral Economics",
+    "summary": "대부분의 사용자는 미리 설정된 기본값을 그대로 따르는 경향이 있으므로, 사용자에게 가장 이롭고 안전한 옵션을 기본값으로 정직하게 설정합니다.",
+    "why": "선한 기본값은 결정 피로를 줄여주고(예: 추천순 정렬, 안전한 개인정보 보호 기본값), 반대로 기만적 기본값(다크패턴)은 브랜드 신뢰를 파괴합니다.",
+    "as_is": "유료 부가서비스나 마케팅 수신이 몰래 기본 체크되어 신뢰를 훼손하거나, 정렬 기본값이 비효율적임",
+    "to_be": "사용자에게 가장 유용한 보기(핵심 용어 우선, 안전 설정 기본)를 투명하게 기본값으로 제공",
+    "prompt": "Use ethical smart defaults that serve the user's best interest (optimal sorting, safe privacy defaults, locale pre-selection) — never deceptive pre-checked opt-ins."
+  },
+  {
+    "id": "goal-gradient-effect",
+    "domain": "psychology",
+    "subdomain": "Motivation",
+    "term": "Goal-Gradient Effect (Endowed Progress)",
+    "ko": "목표 기울기 효과 (Goal-Gradient Effect)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-cognitive-law",
+    "tags": [
+      "goal-gradient",
+      "progress",
+      "motivation",
+      "목표기울기",
+      "온보딩"
+    ],
+    "related_ids": [
+      "zeigarnik-effect",
+      "stepper-progress-nav",
+      "multi-step-form"
+    ],
+    "leverage": "medium",
+    "source": "Clark Hull / Kivetz et al. / Laws of UX",
+    "summary": "목표에 가까워질수록 완수하려는 동기와 속도가 빨라지며, 이미 1단계가 채워진 상태('1/4 완료')로 시작하면 완주율이 크게 올라갑니다.",
+    "why": "0%에서 시작하는 텅 빈 진행 바보다 '계정 생성 완료(25%)'로 시작하는 체크리스트가 완주율을 1.5~2배 높입니다.",
+    "as_is": "4단계 설정이 0% 빈 막대로 시작해 시작부터 막막한 느낌을 줌",
+    "to_be": "이미 완료된 첫 단계(✓)를 포함해 '25% 완료 · 3분 소요'로 시작해 자연스러운 탄력 유도",
+    "prompt": "Apply the Goal-Gradient Effect in onboarding checklists by crediting the first completed milestone (e.g., 1/4 done) so momentum carries users to completion."
+  },
+  {
+    "id": "serial-position-effect",
+    "domain": "psychology",
+    "subdomain": "Memory",
+    "term": "Serial Position Effect (Primacy & Recency)",
+    "ko": "계열 위치 효과 (첫 항목·끝 항목 집중)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-nav-structure",
+    "tags": [
+      "serial-position",
+      "primacy",
+      "recency",
+      "계열위치효과",
+      "내비게이션"
+    ],
+    "related_ids": [
+      "bottom-tab-bar",
+      "grouped-navigation-categories",
+      "above-the-fold"
+    ],
+    "leverage": "medium",
+    "source": "Hermann Ebbinghaus / Laws of UX",
+    "summary": "사용자는 목록이나 탭 바에서 가운데 항목보다 맨 처음(초두 효과)과 맨 마지막(최신 효과) 항목을 가장 잘 기억하고 찾습니다.",
+    "why": "하단 탭 바나 상단 내비게이션에서 가장 중요한 '홈'을 맨 왼쪽에, '프로필/핵심 CTA'를 맨 오른쪽에 두는 심리적 이유입니다.",
+    "as_is": "가장 중요한 핵심 메뉴나 메인 CTA가 5개 탭의 어정쩡한 3번째 가운데에 묻혀 있음",
+    "to_be": "가장 중요한 탐색은 맨 처음, 가장 중요한 전환/프로필은 맨 끝에 배치하고 보조 항목을 중앙에 둠",
+    "prompt": "Place the most important navigation destinations or actions at the far left (primacy) and far right (recency), tucking less critical items in the middle."
+  },
+  {
+    "id": "social-proof-authentic",
+    "domain": "psychology",
+    "subdomain": "Trust & Conversion",
+    "term": "Specific, Verifiable Social Proof",
+    "ko": "구체적이고 검증 가능한 사회적 증거",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-conversion-trust",
+    "tags": [
+      "social-proof",
+      "trust",
+      "conversion",
+      "사회적증거",
+      "신뢰"
+    ],
+    "related_ids": [
+      "reassurance-microcopy",
+      "transparent-pricing",
+      "visual-anchor"
+    ],
+    "leverage": "medium",
+    "source": "Robert Cialdini / Conversion UX",
+    "summary": "'수많은 고객이 사랑합니다' 같은 허풍이나 가짜 '방금 서울의 김OO님이 구매!' 팝업 대신, 실제 출처·실측 지표·구체적 레퍼런스를 담백하게 제시합니다.",
+    "why": "조작된 긴급성 팝업은 신뢰를 깎아먹지만, 검증된 출처(W3C, Nielsen, Apple HIG 등) 표기는 권위와 신뢰를 높입니다.",
+    "as_is": "가짜 '지금 48명이 보고 있습니다!' 팝업과 출처 없는 '최고의 서비스' 문구 남발",
+    "to_be": "각 항목마다 명확한 1차 출처(Nielsen, WCAG 2.2, gokhan 등)와 실측 기준을 담백하게 표기",
+    "prompt": "Build trust with specific, verifiable citations and real metrics rather than fake urgency popups or vague superlatives."
+  },
+  {
+    "id": "anchoring-framing",
+    "domain": "psychology",
+    "subdomain": "Decision Psychology",
+    "term": "Clear Reference Framing (Before → After Contrast)",
+    "ko": "명확한 기준점 프레이밍 (AS-IS → TO-BE 대비)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-conversion-trust",
+    "tags": [
+      "anchoring",
+      "framing",
+      "comparison",
+      "기준점",
+      "비교설득"
+    ],
+    "related_ids": [
+      "scannable-diff-labels",
+      "von-restorff-effect",
+      "transparent-pricing"
+    ],
+    "leverage": "high",
+    "source": "Tversky & Kahneman",
+    "summary": "인간은 절대 평가보다 기준점과의 상대 비교를 훨씬 잘하므로, 좋은 UI(TO-BE)만 단독으로 보여줄 때보다 흔한 나쁜 예(AS-IS)를 나란히 대조할 때 이해도와 설득력이 배가됩니다.",
+    "why": "이 용어집의 모든 핵심 카드에 AS-IS ↔ TO-BE 동적 토글을 탑재하는 인지심리학적 핵심 근거입니다.",
+    "as_is": "이상적인 TO-BE 결과만 단독으로 설명해 왜 기존 방식이 문제였는지 체감이 약함",
+    "to_be": "흔한 AI 슬롭(AS-IS)을 기준점으로 두고 클릭 한 번으로 TO-BE 전환을 체감시켜 차이를 각인",
+    "prompt": "Use explicit before/after reference framing (AS-IS vs TO-BE) when teaching or justifying UX improvements so the delta is felt viscerally."
+  },
+  {
+    "id": "transparent-pricing",
+    "domain": "psychology",
+    "subdomain": "Trust & Ethics",
+    "term": "Anti-Dark-Pattern Transparency",
+    "ko": "다크패턴 배제 및 투명한 비용·조건 공개",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-conversion-trust",
+    "tags": [
+      "dark-patterns",
+      "transparency",
+      "trust",
+      "투명성",
+      "윤리설계"
+    ],
+    "related_ids": [
+      "reassurance-microcopy",
+      "default-effect",
+      "confirmation-consequence-clarity"
+    ],
+    "leverage": "high",
+    "source": "Harry Brignull — Deceptive Design",
+    "summary": "숨겨진 수수료, 취소 버튼 숨기기(Roach Motel), 죄책감 유발 문구('아니요, 저는 돈을 아끼기 싫습니다') 같은 다크패턴을 배제하고 조건과 해지 경로를 정직하게 공개합니다.",
+    "why": "단기 클릭을 속여 얻은 전환은 환불·이탈·브랜드 평판 붕괴로 돌아오며, 투명성이 장기 리텐션을 만듭니다.",
+    "as_is": "결제 마지막 단계에 숨겨진 수수료가 튀어나오고 닫기 문구가 '아니요, 혜택 포기할래요'로 비꼼",
+    "to_be": "총액·조건을 처음부터 투명하게 공개하고 거절 버튼은 담백하게 '나중에 하기'로 표기",
+    "prompt": "Reject deceptive dark patterns (hidden fees, confirmshaming, hidden cancel flows); state total costs and neutral opt-out labels transparently."
+  },
+  {
+    "id": "paradox-of-active-user",
+    "domain": "psychology",
+    "subdomain": "Learning UX",
+    "term": "Paradox of the Active User (Learn by Doing)",
+    "ko": "능동적 사용자의 역설 (설명서 대신 즉시 체험)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-cognitive-law",
+    "tags": [
+      "onboarding",
+      "interactive",
+      "learn-by-doing",
+      "즉시체험",
+      "온보딩"
+    ],
+    "related_ids": [
+      "spotlight-coachmark-restraint",
+      "empty-state",
+      "progressive-disclosure"
+    ],
+    "leverage": "high",
+    "source": "Carroll & Rosson (1987) / UX Research",
+    "summary": "사용자는 긴 매뉴얼을 먼저 읽지 않고 바로 눌러보고 써보면서 배우려 하므로, 긴 가이드 대신 만져보며 즉시 결과를 확인하는 인터랙티브 카드와 샘플을 제공합니다.",
+    "why": "10쪽짜리 이론 설명보다 직접 AS-IS/TO-BE를 한 번 눌러보는 2초의 체험이 훨씬 깊게 남습니다.",
+    "as_is": "첫 화면에 긴 사용 설명서 5문단을 배치해 사용자가 읽지 않고 닫아버림",
+    "to_be": "설명서 없이 바로 첫 카드에서 AS-IS/TO-BE를 눌러보고 프롬프트를 복사해 보는 즉시 체험 구조",
+    "prompt": "Design for the Paradox of the Active User: replace upfront manuals with immediately interactive demos and copyable real examples."
+  },
+  {
+    "id": "mental-model-mapping",
+    "domain": "psychology",
+    "subdomain": "Conceptual Model",
+    "term": "Natural Mapping (Spatial Correspondence)",
+    "ko": "자연적 매핑 (컨트롤-결과 공간 일치)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-affordance-state",
+    "tags": [
+      "natural-mapping",
+      "don-norman",
+      "spatial",
+      "자연적매핑",
+      "직관"
+    ],
+    "related_ids": [
+      "affordance",
+      "signifier",
+      "directional-slide-continuity"
+    ],
+    "leverage": "medium",
+    "source": "Don Norman — Natural Mapping",
+    "summary": "조작 컨트롤의 위치와 방향이 실제 결과가 일어나는 방향과 물리적으로 일치하게(예: 왼쪽=이전/AS-IS, 오른쪽=다음/TO-BE, 위=증가) 배치합니다.",
+    "why": "자연적 매핑이 맞으면 라벨을 읽지 않고도 본능적으로 어느 쪽을 눌러야 할지 압니다.",
+    "as_is": "'다음' 버튼이 왼쪽에, '이전' 버튼이 오른쪽에 있거나 TO-BE가 왼쪽에 있어 방향 감각이 충돌함",
+    "to_be": "시간·진행 흐름대로 왼쪽=이전/AS-IS, 오른쪽=다음/TO-BE로 자연스럽게 공간 일치",
+    "prompt": "Respect Natural Mapping: align control direction with mental flow (Left = Previous / AS-IS, Right = Next / TO-BE)."
+  },
+  {
+    "id": "loss-aversion-framing",
+    "domain": "psychology",
+    "subdomain": "Behavioral Economics",
+    "term": "Ethical Loss-Prevention Safeguards",
+    "ko": "작업 손실 방지 심리 설계 (Safe Exploration)",
+    "has_as_is_to_be": false,
+    "visual_archetype": "arch-feedback-toast",
+    "tags": [
+      "loss-aversion",
+      "autosave",
+      "safety",
+      "손실회피",
+      "심리적안전"
+    ],
+    "related_ids": [
+      "unsaved-changes-guard",
+      "autosave-indicator",
+      "undo-toast"
+    ],
+    "leverage": "medium",
+    "source": "Kahneman & Tversky — Prospect Theory",
+    "summary": "인간은 얻는 기쁨보다 잃는 고통을 2배 이상 크게 느끼므로, 자동저장·실행 취소·미저장 경고를 통해 '내 작업이 절대 날아가지 않는다'는 심리적 안전감을 설계합니다.",
+    "why": "데이터 손실 공포가 사라지면 사용자는 도구를 훨씬 대담하고 창의적으로 활용합니다.",
+    "as_is": "실수 한 번으로 작성 중이던 설정이나 글이 복구 불가로 사라져 사용자가 위축됨",
+    "to_be": "자동저장 표시 + Undo 토스트 + 이탈 가드로 안심하고 실험할 수 있는 환경 보장",
+    "prompt": "Counter user loss aversion with visible safety nets: autosave indicators, Undo toasts, and dirty-state exit guards."
+  },
+  {
+    "id": "banner-blindness-avoidance",
+    "domain": "psychology",
+    "subdomain": "Attention",
+    "term": "Avoiding Banner Blindness",
+    "ko": "배너 블라인드니스(광고 착시 무시) 회피",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-feedback-toast",
+    "tags": [
+      "banner-blindness",
+      "attention",
+      "alerts",
+      "배너무시",
+      "주목"
+    ],
+    "related_ids": [
+      "inline-banner-vs-toast",
+      "accent-gradient-restraint",
+      "contextual-action-placement"
+    ],
+    "leverage": "medium",
+    "source": "Nielsen Norman Group",
+    "summary": "중요한 안내나 기능을 화려한 광고 배너처럼 원색 그라데이션 박스로 꾸미면 사용자가 무의식중에 광고로 인식해 눈으로 건너뛰므로, 본문과 조화로운 정갈한 인라인 UI로 녹입니다.",
+    "why": "역설적으로 너무 요란하게 꾸민 공지일수록 사용자가 광고로 오인해 클릭률이 떨어집니다.",
+    "as_is": "핵심 안내를 화려한 보라-노랑 그라데이션 대형 배너로 만들어 사용자가 광고인 줄 알고 무시함",
+    "to_be": "작업 흐름 바로 안에 단정한 중립·틴트 인라인 안내로 배치해 자연스럽게 읽히게 함",
+    "prompt": "Prevent banner blindness by styling important system notices and tips as clean inline UI integrated into the workflow rather than flashy ad-like banners."
+  },
+  {
+    "id": "chunked-learning-spaced",
+    "domain": "psychology",
+    "subdomain": "Knowledge UX",
+    "term": "Bite-Sized Micro-Learning Cards",
+    "ko": "한입 크기 마이크로 러닝 카드 (1카드 1개념)",
+    "has_as_is_to_be": false,
+    "visual_archetype": "arch-cognitive-law",
+    "tags": [
+      "micro-learning",
+      "cards",
+      "retention",
+      "마이크로러닝",
+      "학습UX"
+    ],
+    "related_ids": [
+      "cognitive-a11y-chunking",
+      "millers-law",
+      "paradox-of-active-user"
+    ],
+    "leverage": "medium",
+    "source": "Cognitive Science / Educational UX",
+    "summary": "하나의 카드에 단 하나의 개념, 1개의 시각 비교 데모, 1~2줄 핵심 이유, 1개의 즉시 실행 프롬프트만 담아 15초 만에 완결된 학습·적용 루프를 끝내게 합니다.",
+    "why": "이동 중 스마트폰에서도 30초마다 2~3개 고레버리지 용어를 부담 없이 흡수하고 바로 업무에 써먹을 수 있습니다.",
+    "as_is": "한 페이지에 10개 개념이 길게 이어져 어디서 끊어 읽고 어떻게 써먹을지 막막함",
+    "to_be": "1카드 = 1용어 + 1인터랙티브 데모 + 1복사 프롬프트로 15초 완결 단위 구성",
+    "prompt": "Structure knowledge hubs as bite-sized micro-learning cards (one concept, one interactive visual, one concise takeaway, one actionable prompt per card)."
+  },
+  {
+    "id": "friction-intentional-good",
+    "domain": "psychology",
+    "subdomain": "Decision Design",
+    "term": "Intentional Positive Friction",
+    "ko": "의도적 긍정적 마찰 (Positive Friction)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-modal-overlay",
+    "tags": [
+      "friction",
+      "safety",
+      "deliberation",
+      "긍정적마찰",
+      "오작동방지"
+    ],
+    "related_ids": [
+      "destructive-confirmation",
+      "modal-keyboard-enter-safety",
+      "transparent-pricing"
+    ],
+    "leverage": "medium",
+    "source": "Interaction Design Ethics",
+    "summary": "모든 마찰이 나쁜 것은 아니며, 영구 삭제·대규모 배포·금융 이체처럼 되돌릴 수 없는 중대 결정 앞에서는 의도적으로 1단계 속도 감속(요약 확인·이름 입력)을 두어 치명적 실수를 막습니다.",
+    "why": "일상 작업은 마찰을 0으로 줄이고, 고위험 작업에만 정밀한 마찰을 배치하는 것이 숙련된 UX 설계입니다.",
+    "as_is": "프로덕션 DB 삭제가 일반 저장 버튼과 똑같이 원클릭으로 즉시 실행됨",
+    "to_be": "일상 작업은 원클릭 + Undo, 영구 삭제에만 대상 이름 확인 등 의도적 긍정 마찰 적용",
+    "prompt": "Eliminate friction from routine actions, but introduce intentional positive friction (explicit review or typed confirmation) before irreversible high-stakes operations."
+  },
+  {
+    "id": "law-of-common-region",
+    "domain": "psychology",
+    "subdomain": "Gestalt",
+    "term": "Law of Common Region",
+    "ko": "공통 영역의 법칙 (Common Region)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-grid-spacing",
+    "tags": [
+      "gestalt",
+      "common-region",
+      "card",
+      "공통영역",
+      "게슈탈트"
+    ],
+    "related_ids": [
+      "proximity-grouping",
+      "figure-ground-separation",
+      "surface-nesting-limit"
+    ],
+    "leverage": "high",
+    "source": "Gestalt Principles / Laws of UX",
+    "summary": "동일한 배경 표면이나 경계(카드, 옅은 틴트 박스) 안에 묶인 요소들은 하나의 기능 단위로 즉시 인식된다는 게슈탈트 법칙입니다.",
+    "why": "용어 제목, 동적 비교 데모, 복사 프롬프트를 하나의 깨끗한 카드 표면에 묶으면 360개가 나열돼도 서로 섞이지 않습니다.",
+    "as_is": "제목, 데모, 설명, 복사 버튼이 배경 구분 없이 나열되어 어느 버튼이 어느 설명의 것인지 혼동됨",
+    "to_be": "단일 흰 카드 표면 + 1px 헤어라인 공통 영역으로 한 용어의 구성 요소를 명확히 결속",
+    "prompt": "Apply the Law of Common Region by enclosing related content, preview, and actions within one clean card surface (avoiding unnecessary inner box nesting)."
+  }
+]

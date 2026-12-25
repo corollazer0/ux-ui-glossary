@@ -1,0 +1,842 @@
+[
+  {
+    "id": "cls-layout-shift",
+    "domain": "layout",
+    "subdomain": "Stability",
+    "term": "No Layout Shift (CLS)",
+    "ko": "레이아웃 시프트 방지",
+    "has_as_is_to_be": true,
+    "visual_archetype": "bespoke-layout-shift",
+    "tags": [
+      "CLS",
+      "aspect-ratio",
+      "안정성",
+      "unslop",
+      "레이아웃"
+    ],
+    "related_ids": [
+      "aspect-ratio-box",
+      "one-skeleton",
+      "perceived-latency"
+    ],
+    "leverage": "high",
+    "source": "gokhan (@gkurttech) — How to unslop your UI #7",
+    "summary": "비동기 이미지나 추가 섹션이 늦게 로드되며 아래 버튼과 텍스트를 밀어내는 누적 레이아웃 이동(CLS)을 차단하는 원칙입니다.",
+    "why": "객실 메인 사진 아래에 추가 썸네일 스트립이 뒤늦게 끼어들어 결제 버튼을 밀어내면 사용자의 오클릭과 불신을 유발합니다.",
+    "as_is": "추가 이미지 영역의 높이가 예약되지 않아 로드 완료 순간 하단 가격과 예약 버튼이 갑자기 아래로 밀림",
+    "to_be": "aspect-ratio와 고정 높이 슬롯으로 공간을 선점하거나 오버레이로 처리해 하단 CTA 위치가 1px도 흔들리지 않음",
+    "prompt": "Prevent Cumulative Layout Shift (CLS) by reserving explicit aspect-ratio and min-height slots for async media and secondary strips so bottom CTAs never jump."
+  },
+  {
+    "id": "8pt-grid-system",
+    "domain": "layout",
+    "subdomain": "Spacing",
+    "term": "8pt Grid System",
+    "ko": "8pt 그리드 시스템",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-grid-spacing",
+    "tags": [
+      "spacing",
+      "grid",
+      "8px",
+      "간격",
+      "리듬"
+    ],
+    "related_ids": [
+      "optical-alignment",
+      "proximity-grouping",
+      "spacing-scale"
+    ],
+    "leverage": "high",
+    "source": "Material Design / Refactoring UI",
+    "summary": "모든 여백, 패딩, 컴포넌트 크기를 8px(보조 4px) 배수로 통일해 시각적 리듬과 해상도 호환성을 확보하는 공간 체계입니다.",
+    "why": "임의의 픽셀값(13px, 19px 등) 대신 8pt 배수를 지시하면 AI가 즉각적으로 정돈된 상용 앱 수준의 간격을 생성합니다.",
+    "as_is": "카드 패딩 15px, 제목 하단 11px, 섹션 간격 27px처럼 규칙 없는 숫자가 섞여 어수선해 보임",
+    "to_be": "내부 패딩 16px, 요소 간격 8px, 섹션 간격 32px 등 4/8pt 배수로 일관된 리듬 형성",
+    "prompt": "Enforce a strict 8pt spacing grid (4px micro-steps) for all padding, gaps, and section rhythms; avoid arbitrary pixel values."
+  },
+  {
+    "id": "proximity-grouping",
+    "domain": "layout",
+    "subdomain": "Gestalt",
+    "term": "Law of Proximity Grouping",
+    "ko": "근접성 기반 그룹핑",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-grid-spacing",
+    "tags": [
+      "gestalt",
+      "whitespace",
+      "grouping",
+      "근접성",
+      "여백"
+    ],
+    "related_ids": [
+      "critique-delete-more",
+      "8pt-grid-system",
+      "inner-outer-padding"
+    ],
+    "leverage": "high",
+    "source": "Gestalt Principles",
+    "summary": "테두리나 박스 대신 요소 간 거리 차이만으로 관련 항목을 묶고 다른 그룹과 분리하는 레이아웃 원리입니다.",
+    "why": "내부 간격을 좁히고 외부 간격을 넓히면 불필요한 경계선 없이도 정보 구조가 한눈에 읽힙니다.",
+    "as_is": "라벨과 입력창 간격이 다음 항목과의 간격과 같아 어느 라벨이 어느 입력창에 속하는지 모호함",
+    "to_be": "라벨-입력창 간격은 4px로 붙이고 필드 그룹 간 간격은 20px로 벌려 경계선 없이 명확히 구분",
+    "prompt": "Use Gestalt proximity instead of extra divider boxes: keep related label-value gaps tight (4–8px) and separate distinct groups with 20–24px spacing."
+  },
+  {
+    "id": "inner-outer-padding",
+    "domain": "layout",
+    "subdomain": "Spacing",
+    "term": "Inner ≤ Outer Spacing Rule",
+    "ko": "내부 ≤ 외부 여백 규칙",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-grid-spacing",
+    "tags": [
+      "padding",
+      "margin",
+      "container",
+      "여백규칙",
+      "카드"
+    ],
+    "related_ids": [
+      "proximity-grouping",
+      "8pt-grid-system",
+      "concentric-border-radius"
+    ],
+    "leverage": "high",
+    "source": "Refactoring UI",
+    "summary": "컨테이너 내부 요소 간 간격은 항상 컨테이너 외곽 패딩 및 외부 형제 컨테이너 간격보다 작거나 같아야 한다는 규칙입니다.",
+    "why": "내부 간격이 바깥 여백보다 크면 카드가 시각적으로 해체되어 서로 다른 블록처럼 보입니다.",
+    "as_is": "카드 내부 제목-본문 간격이 24px인데 카드 바깥 간격이 12px라 카드 경계가 무너져 보임",
+    "to_be": "내부 요소 간격 8px, 카드 패딩 20px, 카드 간격 16~24px로 계층적 응집력 유지",
+    "prompt": "Maintain inner-to-outer spacing hierarchy: element gaps inside a card must be smaller than the card padding and outer grid gap."
+  },
+  {
+    "id": "concentric-border-radius",
+    "domain": "layout",
+    "subdomain": "Geometry",
+    "term": "Concentric Border Radius",
+    "ko": "동심원 모서리 반경",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-elevation-surface",
+    "tags": [
+      "border-radius",
+      "geometry",
+      "디테일",
+      "모서리",
+      "카드"
+    ],
+    "related_ids": [
+      "inner-outer-padding",
+      "optical-alignment",
+      "hairline-border"
+    ],
+    "leverage": "high",
+    "source": "Apple HIG / UI Geometry",
+    "summary": "중첩된 카드나 버튼의 모서리 둥글기를 '외부 반경 = 내부 반경 + 패딩' 공식으로 맞춰 시각적 어색함을 없애는 기법입니다.",
+    "why": "안팎 모서리에 같은 radius를 쓰면 모서리 부분의 여백이 불균일하게 두꺼워져 아마추어 느낌을 줍니다.",
+    "as_is": "외부 카드와 내부 이미지 모두 rounded-xl(12px)을 써서 모서리 간격이 찌그러져 보임",
+    "to_be": "외부 카드 16px, 패딩 8px, 내부 이미지 8px로 동심원을 맞춰 매끄러운 곡률 구현",
+    "prompt": "Apply concentric border radii across nested containers using outerRadius = innerRadius + padding for optically smooth corners."
+  },
+  {
+    "id": "optical-alignment",
+    "domain": "layout",
+    "subdomain": "Geometry",
+    "term": "Optical Alignment",
+    "ko": "광학 정렬",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-typography",
+    "tags": [
+      "alignment",
+      "icon",
+      "triangle",
+      "광학보정",
+      "정렬"
+    ],
+    "related_ids": [
+      "concentric-border-radius",
+      "baseline-alignment",
+      "8pt-grid-system"
+    ],
+    "leverage": "high",
+    "source": "Typography & Icon Design",
+    "summary": "수학적 중앙 정렬 대신 삼각형 재생 아이콘이나 둥근 글자의 시각적 무게중심에 맞춰 1~2px 미세 보정하는 기법입니다.",
+    "why": "재생(▶) 아이콘을 원의 수학적 중앙에 두면 왼쪽으로 쏠려 보이므로 광학 보정이 완성도를 결정합니다.",
+    "as_is": "원형 버튼 안에 ▶ 아이콘을 정확히 중앙 배치해 왼쪽으로 치우쳐 보임",
+    "to_be": "▶ 아이콘을 오른쪽으로 2px 이동해 시각적 무게중심이 원의 정중앙에 놓이게 보정",
+    "prompt": "Apply optical alignment to asymmetric icons (e.g., nudge play triangles +2px right) and circular glyphs rather than relying purely on geometric centering."
+  },
+  {
+    "id": "aspect-ratio-box",
+    "domain": "layout",
+    "subdomain": "Responsive",
+    "term": "Aspect Ratio Container",
+    "ko": "고정 종횡비 컨테이너",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-grid-spacing",
+    "tags": [
+      "aspect-ratio",
+      "media",
+      "responsive",
+      "종횡비",
+      "썸네일"
+    ],
+    "related_ids": [
+      "cls-layout-shift",
+      "object-fit-cover",
+      "bento-grid"
+    ],
+    "leverage": "medium",
+    "source": "CSS Layout Spec",
+    "summary": "이미지·영상 컨테이너에 16:9, 4:3, 1:1 등 명시적 비율을 부여해 로딩 전후와 화면 크기 변화에서도 균일한 틀을 유지합니다.",
+    "why": "원본 이미지 비율이 제각각인 피드에서 그리드가 들쭉날쭉 깨지는 현상을 원천 차단합니다.",
+    "as_is": "이미지 원본 높이에 따라 카드 길이가 제각각 달라져 그리드 행 정렬이 붕괴됨",
+    "to_be": "모든 썸네일에 aspect-[16/10]과 object-cover를 적용해 균일한 카드 그리드 유지",
+    "prompt": "Lock media containers to explicit aspect ratios (e.g., aspect-video or aspect-[4/3]) with object-cover so cards align evenly across breakpoints."
+  },
+  {
+    "id": "bento-grid",
+    "domain": "layout",
+    "subdomain": "Grid",
+    "term": "Bento Grid Layout",
+    "ko": "벤토 그리드 레이아웃",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-grid-spacing",
+    "tags": [
+      "bento",
+      "dashboard",
+      "modular",
+      "그리드",
+      "대시보드"
+    ],
+    "related_ids": [
+      "8pt-grid-system",
+      "aspect-ratio-box",
+      "visual-anchor"
+    ],
+    "leverage": "high",
+    "source": "Apple / Modern SaaS UI",
+    "summary": "도시락 칸처럼 서로 다른 중요도의 모듈을 비대칭 직사각형 셀로 조합해 핵심 지표와 보조 정보를 한 화면에 담는 레이아웃입니다.",
+    "why": "단조로운 3열 균등 카드 대신 2×2 히어로 셀과 1×1 보조 셀을 섞으면 정보 우선순위가 즉각 드러납니다.",
+    "as_is": "중요도가 다른 6개 지표를 모두 똑같은 크기의 1×1 카드로 나열해 무엇이 핵심인지 안 보임",
+    "to_be": "핵심 KPI를 2칸 너비 히어로 셀로 키우고 보조 항목을 1칸 셀로 밀도 있게 조합",
+    "prompt": "Organize dashboard modules in a Bento Grid using asymmetric col-span/row-span cells so primary KPIs command larger visual territory."
+  },
+  {
+    "id": "holy-grail-app-shell",
+    "domain": "layout",
+    "subdomain": "Architecture",
+    "term": "App Shell Architecture",
+    "ko": "앱 셸 레이아웃",
+    "has_as_is_to_be": false,
+    "visual_archetype": "arch-nav-structure",
+    "tags": [
+      "shell",
+      "sidebar",
+      "header",
+      "구조",
+      "레이아웃"
+    ],
+    "related_ids": [
+      "sticky-header",
+      "collapsible-sidebar",
+      "scroll-container"
+    ],
+    "leverage": "medium",
+    "source": "Web App Architecture",
+    "summary": "고정 상단 바, 좌측 내비게이션 레일, 독립 스크롤 메인 캔버스로 구성된 표준 웹 애플리케이션 뼈대입니다.",
+    "why": "프레임은 고정하고 본문만 스크롤되도록 분리하면 사용자가 현재 위치를 잃지 않고 작업에 집중합니다.",
+    "as_is": "전체 페이지가 통째로 스크롤되어 내비게이션과 필터가 화면 밖으로 사라짐",
+    "to_be": "고정 App Shell 안에 독립 스크롤 본문 영역을 두어 내비게이션과 핵심 액션에 상시 접근 가능",
+    "prompt": "Build a persistent App Shell with fixed sidebar/top utility bar and an independent scrollable main viewport."
+  },
+  {
+    "id": "container-queries",
+    "domain": "layout",
+    "subdomain": "Responsive",
+    "term": "Container Queries",
+    "ko": "컨테이너 쿼리",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-grid-spacing",
+    "tags": [
+      "responsive",
+      "css",
+      "component",
+      "반응형",
+      "컴포넌트"
+    ],
+    "related_ids": [
+      "fluid-layout",
+      "bento-grid",
+      "adaptive-density"
+    ],
+    "leverage": "medium",
+    "source": "CSS Containment Level 3",
+    "summary": "전체 뷰포트 너비가 아니라 컴포넌트가 놓인 부모 컨테이너의 너비에 따라 내부 배치를 바꾸는 반응형 기법입니다.",
+    "why": "같은 카드 컴포넌트를 넓은 메인 영역에서는 가로형으로, 좁은 사이드바에서는 세로형으로 자동 적응시킬 수 있습니다.",
+    "as_is": "뷰포트 기준 미디어 쿼리만 써서 데스크톱 사이드바에 들어간 카드가 좁게 찌그러짐",
+    "to_be": "@container 쿼리로 부모 폭이 320px 미만이면 세로 스택, 이상이면 가로 배치로 자동 전환",
+    "prompt": "Use CSS Container Queries (@container) so reusable cards adapt their internal layout based on parent slot width rather than viewport width."
+  },
+  {
+    "id": "max-content-width",
+    "domain": "layout",
+    "subdomain": "Readability",
+    "term": "Constrained Max-Width Container",
+    "ko": "최대 폭 제한 컨테이너",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-typography",
+    "tags": [
+      "max-width",
+      "ultrawide",
+      "readability",
+      "최대폭",
+      "가독성"
+    ],
+    "related_ids": [
+      "line-measure",
+      "whitespace-breathing",
+      "8pt-grid-system"
+    ],
+    "leverage": "high",
+    "source": "Responsive Web Design",
+    "summary": "와이드 모니터에서 콘텐츠가 끝없이 늘어나는 것을 막기 위해 본문과 대시보드에 적절한 max-width(예: 1200px, 글은 68ch)를 거는 원칙입니다.",
+    "why": "화면 좌우 끝까지 늘어진 텍스트와 표는 시선 이동 거리를 늘려 피로도와 오독률을 높입니다.",
+    "as_is": "27인치 모니터에서 텍스트와 폼 입력창이 가로 1800px까지 길게 늘어나 읽기 힘듦",
+    "to_be": "콘텐츠 컨테이너를 max-w-6xl(1152px), 아티클 본문을 max-w-prose(65ch)로 중앙 정렬",
+    "prompt": "Constrain page layouts to a centered max-width (max-w-6xl for apps, max-w-[65ch] for reading) so ultra-wide screens never stretch lines or form inputs."
+  },
+  {
+    "id": "sticky-header",
+    "domain": "layout",
+    "subdomain": "Scroll",
+    "term": "Sticky Contextual Header",
+    "ko": "고정 맥락 헤더",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-data-display",
+    "tags": [
+      "sticky",
+      "scroll",
+      "table",
+      "고정헤더",
+      "스크롤"
+    ],
+    "related_ids": [
+      "sticky-bottom-sheet",
+      "holy-grail-app-shell",
+      "table-density"
+    ],
+    "leverage": "high",
+    "source": "Data-Heavy UI Patterns",
+    "summary": "긴 목록이나 테이블을 스크롤할 때 컬럼 제목이나 필터 바를 상단에 고정해 현재 보고 있는 데이터의 맥락을 유지합니다.",
+    "why": "수백 행의 표에서 아래로 내렸을 때 각 열이 무엇을 뜻하는지 잊어버리는 인지 부하를 없앱니다.",
+    "as_is": "표를 20행만 내려도 컬럼 헤더가 사라져 숫자 열의 의미를 확인하러 다시 맨 위로 스크롤함",
+    "to_be": "position: sticky 헤더에 반투명 배경(backdrop-blur)과 하단 헤어라인을 적용해 상시 맥락 유지",
+    "prompt": "Make table headers and filter bars position: sticky with translucent backdrop-blur and a 1px bottom hairline so context persists during scroll."
+  },
+  {
+    "id": "whitespace-breathing",
+    "domain": "layout",
+    "subdomain": "Spacing",
+    "term": "Active Whitespace (Macro & Micro)",
+    "ko": "능동적 여백 설계",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-grid-spacing",
+    "tags": [
+      "whitespace",
+      "negative-space",
+      "여백",
+      "숨쉴공간",
+      "미니멀"
+    ],
+    "related_ids": [
+      "critique-delete-more",
+      "proximity-grouping",
+      "adaptive-density"
+    ],
+    "leverage": "high",
+    "source": "Swiss Grid / Refactoring UI",
+    "summary": "여백을 '남은 빈 공간'이 아니라 시선을 유도하고 핵심 콘텐츠를 부각하는 능동적 디자인 요소로 배치하는 기법입니다.",
+    "why": "화면을 빽빽하게 채우면 AI 슬롭처럼 답답해 보이며, 의도된 매크로 여백이 고급감과 스캔 속도를 높입니다.",
+    "as_is": "모든 빈틈에 배지, 설명, 장식 박스를 채워 넣어 시선이 머물 곳이 없음",
+    "to_be": "섹션 사이 48~64px 매크로 여백과 카드 내부 20~24px 마이크로 여백으로 시선 흐름 정돈",
+    "prompt": "Treat whitespace as an active layout element: increase section separation (48–64px) and card padding (20–24px) instead of filling empty space with decorative boxes."
+  },
+  {
+    "id": "adaptive-density",
+    "domain": "layout",
+    "subdomain": "Density",
+    "term": "Intentional Information Density",
+    "ko": "의도적 정보 밀도 조절",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-data-display",
+    "tags": [
+      "density",
+      "compact",
+      "comfortable",
+      "정보밀도",
+      "테이블"
+    ],
+    "related_ids": [
+      "whitespace-breathing",
+      "table-density",
+      "progressive-disclosure"
+    ],
+    "leverage": "medium",
+    "source": "Linear / Enterprise UX",
+    "summary": "마케팅·소비자 화면은 여유롭게, 전문가용 대시보드·테이블은 컴팩트하게 작업 목적에 맞춰 밀도를 설계(또는 토글 제공)합니다.",
+    "why": "데이터 비교가 핵심인 화면에 과도한 여백을 주면 한눈에 비교가 안 되고, 반대로 랜딩 페이지가 빽빽하면 이탈합니다.",
+    "as_is": "전문가용 로그 테이블에 카드당 120px 높이를 써서 한 화면에 3줄밖에 안 보임",
+    "to_be": "컴팩트(36px)/보통(48px) 밀도 프리셋을 제공해 한 화면에 비교 가능한 정보량을 최적화",
+    "prompt": "Calibrate UI density to the user's task: use compact 36–40px rows for power-user data tables and generous spacing for consumer onboarding."
+  },
+  {
+    "id": "split-pane-master-detail",
+    "domain": "layout",
+    "subdomain": "Architecture",
+    "term": "Master-Detail Split View",
+    "ko": "마스터-디테일 분할 뷰",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-nav-structure",
+    "tags": [
+      "split-view",
+      "master-detail",
+      "이메일",
+      "목록상세",
+      "생산성"
+    ],
+    "related_ids": [
+      "holy-grail-app-shell",
+      "nested-modals",
+      "full-row-clickable"
+    ],
+    "leverage": "high",
+    "source": "Apple HIG / Desktop UX",
+    "summary": "좌측 목록(Master)에서 항목을 선택하면 페이지 이동 없이 우측 패널(Detail)에 즉시 상세 내용을 표시하는 분할 레이아웃입니다.",
+    "why": "목록과 상세를 왕복하는 뒤로가기 피로를 없애고 수십 건의 항목을 빠르게 훑는 작업 효율을 극대화합니다.",
+    "as_is": "항목을 누를 때마다 전체 페이지가 전환되어 다시 목록으로 돌아오면 스크롤 위치가 초기화됨",
+    "to_be": "좌측 목록과 우측 상세를 나란히 배치해 클릭 한 번으로 문맥 유지하며 연속 탐색",
+    "prompt": "Use a Master-Detail split layout on desktop (list pane on left, live detail pane on right) so users can triage items without losing scroll context."
+  },
+  {
+    "id": "z-pattern-f-pattern",
+    "domain": "layout",
+    "subdomain": "Eye Tracking",
+    "term": "F-Pattern & Z-Pattern Scanning",
+    "ko": "F·Z 패턴 시선 동선",
+    "has_as_is_to_be": false,
+    "visual_archetype": "arch-typography",
+    "tags": [
+      "eye-tracking",
+      "scanning",
+      "시선흐름",
+      "F패턴",
+      "Z패턴"
+    ],
+    "related_ids": [
+      "visual-hierarchy",
+      "above-the-fold",
+      "scannability"
+    ],
+    "leverage": "medium",
+    "source": "Nielsen Norman Group",
+    "summary": "텍스트 중심 화면은 좌상단에서 F자로, 랜딩·비주얼 화면은 Z자로 훑는 사용자 시선 습관에 맞춰 핵심 요소를 배치하는 원리입니다.",
+    "why": "중요 키워드를 좌측 정렬 첫 2단어에 두고 CTA를 Z의 끝점에 배치하면 시선 저항 없이 전환이 일어납니다.",
+    "as_is": "핵심 수치와 행동 버튼이 시선 동선 밖 우하단 구석이나 중앙 잡음 속에 묻힘",
+    "to_be": "좌상단 브랜드·핵심 제목, 좌측 스캔 축 정렬, 시선 종착점에 메인 CTA를 배치",
+    "prompt": "Align text-heavy pages to an F-pattern (front-loaded left-aligned headings) and landing heroes to a Z-pattern ending at the primary CTA."
+  },
+  {
+    "id": "above-the-fold",
+    "domain": "layout",
+    "subdomain": "Viewport",
+    "term": "Above the Fold Prioritization",
+    "ko": "첫 화면 핵심 가치 배치",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-conversion-trust",
+    "tags": [
+      "fold",
+      "viewport",
+      "hero",
+      "첫화면",
+      "전환"
+    ],
+    "related_ids": [
+      "z-pattern-f-pattern",
+      "false-bottom-avoidance",
+      "visual-anchor"
+    ],
+    "leverage": "high",
+    "source": "Web Usability",
+    "summary": "스크롤하기 전 첫 뷰포트 안에 서비스의 핵심 가치, 시각적 증거, 주요 행동을 모두 담아 3초 안에 이해시키는 원칙입니다.",
+    "why": "거대한 장식 배너가 첫 화면을 다 차지하면 사용자는 무엇을 하는 서비스인지 알기 전에 이탈합니다.",
+    "as_is": "과도하게 큰 일러스트와 장황한 인사말이 첫 화면을 덮어 핵심 기능과 CTA가 스크롤 아래로 밀림",
+    "to_be": "핵심 헤드라인, 1줄 가치 제안, 메인 CTA, 실제 제품 미리보기를 첫 뷰포트 안에 압축 배치",
+    "prompt": "Prioritize above-the-fold real estate: show the core value proposition, primary CTA, and a concrete product preview within the initial viewport."
+  },
+  {
+    "id": "false-bottom-avoidance",
+    "domain": "layout",
+    "subdomain": "Scroll",
+    "term": "Avoiding the False Bottom",
+    "ko": "가짜 바닥(False Bottom) 방지",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-grid-spacing",
+    "tags": [
+      "scroll",
+      "affordance",
+      "fold",
+      "가짜바닥",
+      "스크롤유도"
+    ],
+    "related_ids": [
+      "above-the-fold",
+      "peek-carousel",
+      "signifier"
+    ],
+    "leverage": "medium",
+    "source": "Nielsen Norman Group",
+    "summary": "첫 화면 하단이 딱 떨어지게 끝나 페이지가 거기서 끝난 것처럼 착각하게 만드는 현상을 피하고 아래 콘텐츠 일부를 살짝 노출합니다.",
+    "why": "다음 섹션의 머리 부분이 뷰포트 하단에 10~15% 걸치면 별도 화살표 없이도 자연스럽게 스크롤합니다.",
+    "as_is": "히어로 섹션이 100vh에 딱 맞춰 닫혀 아래에 더 많은 콘텐츠가 있다는 사실을 사용자가 모름",
+    "to_be": "히어로 높이를 82~88vh로 조정해 다음 섹션 카드의 상단이 살짝 보이게 설계",
+    "prompt": "Avoid a false bottom by sizing hero sections to ~85vh so the top edge of the next section peeks into view as a natural scroll cue."
+  },
+  {
+    "id": "peek-carousel",
+    "domain": "layout",
+    "subdomain": "Scroll",
+    "term": "Peek-Through Horizontal Scroll",
+    "ko": "다음 카드 미리보기(Peek)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-mobile-touch",
+    "tags": [
+      "carousel",
+      "horizontal",
+      "mobile",
+      "피크",
+      "가로스크롤"
+    ],
+    "related_ids": [
+      "false-bottom-avoidance",
+      "scroll-snap",
+      "affordance"
+    ],
+    "leverage": "high",
+    "source": "Mobile UX Patterns",
+    "summary": "가로 스크롤 목록에서 다음 카드의 앞부분 15~20%를 화면 우측 끝에 걸쳐 보이게 해 스와이프 가능성을 직관적으로 알립니다.",
+    "why": "페이지네이션 점(dot)만 있으면 가로 스크롤을 놓치기 쉬우나, 잘린 다음 카드는 즉각적인 스와이프 행동유도성을 줍니다.",
+    "as_is": "카드 1장이 화면 너비 100%를 차지해 옆으로 넘길 수 있는지 알기 어려움",
+    "to_be": "카드 폭을 82%로 설정해 다음 카드가 우측에 살짝 걸치게 보여 자연스러운 스와이프 유도",
+    "prompt": "For horizontal card rails, size cards at ~82% viewport width so the next card peeks in from the right edge as a clear scroll signifier."
+  },
+  {
+    "id": "scroll-snap",
+    "domain": "layout",
+    "subdomain": "Scroll",
+    "term": "CSS Scroll Snap",
+    "ko": "스크롤 스냅 정렬",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-mobile-touch",
+    "tags": [
+      "scroll-snap",
+      "carousel",
+      "touch",
+      "스냅",
+      "모바일"
+    ],
+    "related_ids": [
+      "peek-carousel",
+      "momentum-scrolling",
+      "thumb-zone"
+    ],
+    "leverage": "medium",
+    "source": "CSS Scroll Snap Module",
+    "summary": "가로 캐러셀이나 온보딩 슬라이드를 스와이프했을 때 카드가 애매하게 반쯤 잘려 멈추지 않고 깔끔하게 정렬되어 안착하게 합니다.",
+    "why": "네이티브 앱 같은 정교한 멈춤 감각을 CSS 몇 줄만으로 구현해 모바일 완성도를 높입니다.",
+    "as_is": "스와이프를 멈추면 카드가 화면 중간에 반쯤 걸친 어정쩡한 위치에서 정지함",
+    "to_be": "scroll-snap-type: x mandatory와 snap-start를 적용해 항상 카드 경계에 깔끔하게 안착",
+    "prompt": "Apply CSS scroll-snap-type: x mandatory and scroll-snap-align: start to horizontal rails so swiped cards always settle cleanly."
+  },
+  {
+    "id": "spacing-scale",
+    "domain": "layout",
+    "subdomain": "Design Tokens",
+    "term": "Geometric Spacing Scale",
+    "ko": "기하급수적 간격 스케일",
+    "has_as_is_to_be": false,
+    "visual_archetype": "arch-grid-spacing",
+    "tags": [
+      "tokens",
+      "scale",
+      "spacing",
+      "토큰",
+      "간격체계"
+    ],
+    "related_ids": [
+      "8pt-grid-system",
+      "inner-outer-padding",
+      "modular-type-scale"
+    ],
+    "leverage": "medium",
+    "source": "Design Systems",
+    "summary": "4, 8, 12, 16, 24, 32, 48, 64px처럼 커질수록 보폭이 넓어지는 제한된 간격 토큰 집합만 사용해 의사결정 엔트로피를 줄입니다.",
+    "why": "20px와 22px 같은 미세 차이는 눈으로 구분되지 않으므로, 뚜렷한 단계만 남기면 일관성이 급상승합니다.",
+    "as_is": "10, 12, 14, 15, 18, 20px 등 너무 촘촘한 간격이 혼재되어 계층 구분이 불분명함",
+    "to_be": "4/8/16/24/32/48/64px 제한 토큰만 사용해 소·중·대 간격 차이가 명확히 드러남",
+    "prompt": "Restrict all spacing to a discrete token scale (4, 8, 12, 16, 24, 32, 48, 64px) so visual hierarchy between gaps is unmistakable."
+  },
+  {
+    "id": "baseline-alignment",
+    "domain": "layout",
+    "subdomain": "Alignment",
+    "term": "Baseline Alignment",
+    "ko": "베이스라인 정렬",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-typography",
+    "tags": [
+      "baseline",
+      "typography",
+      "kpi",
+      "정렬",
+      "숫자"
+    ],
+    "related_ids": [
+      "optical-alignment",
+      "tabular-numerals",
+      "visual-hierarchy"
+    ],
+    "leverage": "high",
+    "source": "Editorial Typography",
+    "summary": "크기가 다른 숫자(예: 42,800)와 단위(원 / /mo)를 나란히 둘 때 수직 중앙이 아니라 글자 밑선(baseline)을 맞춰 안정감을 줍니다.",
+    "why": "큰 KPI 숫자와 작은 단위를 items-center로 정렬하면 단위가 공중에 붕 떠 보여 부자연스럽습니다.",
+    "as_is": "큰 가격 숫자와 작은 'KRW/월' 텍스트가 수직 중앙 정렬되어 단위가 허공에 떠 보임",
+    "to_be": "items-baseline으로 숫자와 단위의 밑선을 일치시켜 인쇄물처럼 정교하게 정렬",
+    "prompt": "Use items-baseline when pairing large KPI figures with smaller units or suffixes (e.g., 42,800 + /mo) instead of items-center."
+  },
+  {
+    "id": "subgrid-alignment",
+    "domain": "layout",
+    "subdomain": "Grid",
+    "term": "CSS Subgrid Card Alignment",
+    "ko": "서브그리드 카드 행 정렬",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-grid-spacing",
+    "tags": [
+      "subgrid",
+      "grid",
+      "cards",
+      "정렬",
+      "가격표"
+    ],
+    "related_ids": [
+      "8pt-grid-system",
+      "aspect-ratio-box",
+      "bento-grid"
+    ],
+    "leverage": "high",
+    "source": "CSS Grid Level 2",
+    "summary": "나란히 놓인 카드들의 제목 줄 수가 달라도 내부 제목·설명·버튼의 수평 라인이 정확히 일치하도록 부모 그리드 트랙을 상속합니다.",
+    "why": "요금제 카드나 상품 카드에서 한 카드만 제목이 2줄이어서 하단 버튼 높이가 어긋나는 문제를 완벽히 해결합니다.",
+    "as_is": "가운데 카드만 제목이 2줄이라 설명과 하단 CTA 버튼의 수평선이 카드마다 들쭉날쭉함",
+    "to_be": "grid-template-rows: subgrid로 모든 카드의 제목·설명·푸터 수평선을 완벽히 일직선 정렬",
+    "prompt": "Use CSS subgrid (or flex-1 spacer alignment) across multi-column card grids so headings, descriptions, and footer CTAs align horizontally even when text lengths vary."
+  },
+  {
+    "id": "visual-anchor",
+    "domain": "layout",
+    "subdomain": "Composition",
+    "term": "Single Focal Point (Visual Anchor)",
+    "ko": "단일 시각적 앵커",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-conversion-trust",
+    "tags": [
+      "focal-point",
+      "anchor",
+      "hierarchy",
+      "초점",
+      "구도"
+    ],
+    "related_ids": [
+      "above-the-fold",
+      "critique-delete-more",
+      "visual-hierarchy"
+    ],
+    "leverage": "high",
+    "source": "Visual Design Fundamentals",
+    "summary": "한 화면이나 카드 안에서 시선이 가장 먼저 꽂히는 지배적 요소(앵커)를 단 하나로 제한해 경쟁을 없애는 구도 원칙입니다.",
+    "why": "모든 요소가 크기·색상으로 소리 지르면 결국 아무것도 강조되지 않습니다.",
+    "as_is": "배지, 아이콘, 굵은 제목, 원색 버튼 3개가 동시에 시선을 끌어 어디부터 볼지 혼란스러움",
+    "to_be": "핵심 수치 또는 메인 CTA 하나에만 강한 대비를 주고 나머지는 한 톤 낮춰 즉각적인 시선 착지 유도",
+    "prompt": "Establish a single unmistakable visual anchor per screen or card; demote competing elements in size and contrast."
+  },
+  {
+    "id": "fluid-typography-spacing",
+    "domain": "layout",
+    "subdomain": "Responsive",
+    "term": "Fluid Sizing with clamp()",
+    "ko": "clamp() 유동 크기 조절",
+    "has_as_is_to_be": false,
+    "visual_archetype": "arch-typography",
+    "tags": [
+      "clamp",
+      "fluid",
+      "responsive",
+      "유동타이포",
+      "CSS"
+    ],
+    "related_ids": [
+      "container-queries",
+      "max-content-width",
+      "modular-type-scale"
+    ],
+    "leverage": "medium",
+    "source": "Modern CSS",
+    "summary": "브레이크포인트마다 뚝뚝 끊기는 대신 CSS clamp(최소, 선호, 최대)로 모바일~데스크톱 사이 글자 크기와 여백을 부드럽게 보간합니다.",
+    "why": "태블릿이나 중간 창 크기에서 제목이 갑자기 너무 커지거나 잘리는 현상을 줄여줍니다.",
+    "as_is": "768px 브레이크포인트에서 제목이 24px에서 48px로 갑자기 튀어 중간 화면에서 줄바꿈이 깨짐",
+    "to_be": "font-size: clamp(1.5rem, 3vw, 2.75rem)로 모든 뷰포트 폭에서 자연스러운 비례 유지",
+    "prompt": "Use CSS clamp() for display headings and hero padding so proportions scale smoothly between mobile and desktop without awkward breakpoint jumps."
+  },
+  {
+    "id": "overflow-containment",
+    "domain": "layout",
+    "subdomain": "Resilience",
+    "term": "Graceful Text & Overflow Containment",
+    "ko": "오버플로·말줄임 방어 설계",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-typography",
+    "tags": [
+      "truncation",
+      "ellipsis",
+      "min-w-0",
+      "말줄임",
+      "방어설계"
+    ],
+    "related_ids": [
+      "subgrid-alignment",
+      "line-clamp",
+      "graceful-degradation"
+    ],
+    "leverage": "high",
+    "source": "Frontend Resilience",
+    "summary": "예상보다 긴 사용자 이름, URL, 번역 문구가 들어와도 레이아웃이 가로로 터지지 않도록 min-w-0, line-clamp, break-words를 적용합니다.",
+    "why": "샘플 데이터에서는 예쁘던 UI가 실제 긴 데이터가 들어오는 순간 깨지는 실무 사고를 막습니다.",
+    "as_is": "긴 이메일 주소나 프로젝트명이 들어오자 우측 버튼이 화면 밖으로 밀려나고 가로 스크롤 발생",
+    "to_be": "flex 자식 요소에 min-w-0과 truncate/line-clamp-2를 걸어 액션 버튼 자리를 안전하게 보존",
+    "prompt": "Bulletproof flex/grid rows against long strings using min-w-0, truncate or line-clamp-2, and shrink-0 on trailing action controls."
+  },
+  {
+    "id": "sticky-footer-actions",
+    "domain": "layout",
+    "subdomain": "Scroll",
+    "term": "Persistent Action Footer",
+    "ko": "고정 액션 푸터",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-modal-overlay",
+    "tags": [
+      "footer",
+      "sticky",
+      "modal",
+      "고정푸터",
+      "폼"
+    ],
+    "related_ids": [
+      "sticky-bottom-sheet",
+      "sticky-header",
+      "holy-grail-app-shell"
+    ],
+    "leverage": "medium",
+    "source": "Enterprise Form UX",
+    "summary": "긴 설정 페이지나 모달에서 '저장/취소' 버튼을 본문 맨 아래가 아니라 하단에 고정해 언제든 즉시 완료할 수 있게 합니다.",
+    "why": "한 항목만 수정했는데 저장 버튼을 누르려고 맨 아래까지 끝없이 스크롤하는 마찰을 제거합니다.",
+    "as_is": "설정 1개만 바꿨는데 저장 버튼이 스크롤 맨 밑에 숨어 있어 변경을 저장하지 못하고 이탈",
+    "to_be": "변경 감지 시 하단에 고정된 Save/Discard 바가 나타나 스크롤 위치와 무관하게 즉시 저장",
+    "prompt": "Pin Save/Cancel actions in a sticky footer bar inside long settings forms or modals so users never hunt for the submit button."
+  },
+  {
+    "id": "divider-hairline",
+    "domain": "layout",
+    "subdomain": "Separation",
+    "term": "Hairline Divider over Box Borders",
+    "ko": "박스 대신 헤어라인 구분선",
+    "has_as_is_to_be": true,
+    "visual_archetype": "bespoke-critique-delete",
+    "tags": [
+      "divider",
+      "hairline",
+      "unslop",
+      "구분선",
+      "미니멀"
+    ],
+    "related_ids": [
+      "critique-delete-more",
+      "proximity-grouping",
+      "no-colored-left-borders"
+    ],
+    "leverage": "high",
+    "source": "gokhan (@gkurttech) — How to unslop your UI #5",
+    "summary": "모든 통계나 목록 항목을 개별 테두리·그림자 박스로 감싸는 대신, 얇은 1px 저대비 구분선과 여백만으로 깔끔하게 나눕니다.",
+    "why": "과도한 카드 박스 중첩(card-in-card)은 시각적 소음을 폭증시키며, 헤어라인 구분선은 훨씬 가볍고 세련됩니다.",
+    "as_is": "KPI 4개를 각각 두꺼운 테두리와 그림자가 있는 개별 박스로 감싸고 상단에 인사말까지 넣어 무거움",
+    "to_be": "불필요한 인사말·그림자·외곽 박스를 걷어내고 얇은 세로 헤어라인과 여백만으로 통계 그룹핑",
+    "prompt": "Replace heavy bordered/shadowed stat boxes with a flat container separated by 1px low-contrast vertical hairlines and generous whitespace."
+  },
+  {
+    "id": "responsive-breakpoint-shift",
+    "domain": "layout",
+    "subdomain": "Responsive",
+    "term": "Structural Breakpoint Adaptation",
+    "ko": "구조적 브레이크포인트 전환",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-mobile-touch",
+    "tags": [
+      "responsive",
+      "mobile",
+      "table-to-card",
+      "반응형",
+      "구조전환"
+    ],
+    "related_ids": [
+      "container-queries",
+      "sticky-bottom-sheet",
+      "thumb-zone"
+    ],
+    "leverage": "medium",
+    "source": "Responsive Patterns",
+    "summary": "모바일에서 데스크톱 UI를 그대로 축소하지 않고, 표→카드 스택, 사이드바→하단 탭 바, 모달→바텀 시트로 구조를 바꿉니다.",
+    "why": "단순 축소는 글자와 터치 영역을 망가뜨리지만, 구조 전환은 각 기기의 조작 맥락에 딱 맞는 경험을 줍니다.",
+    "as_is": "모바일에서 7열 데이터 테이블이 좁게 찌그러져 가로 스크롤 없이는 읽을 수 없음",
+    "to_be": "모바일 브레이크포인트에서 핵심 3개 필드를 강조한 카드 리스트로 구조를 전환",
+    "prompt": "Adapt layout structure across breakpoints rather than shrinking desktop UI: transform dense tables into stacked cards and sidebars into bottom nav on mobile."
+  },
+  {
+    "id": "grid-bleed-gutter",
+    "domain": "layout",
+    "subdomain": "Grid",
+    "term": "Consistent Outer Margin & Gutter",
+    "ko": "외곽 마진·거터 비율 일관성",
+    "has_as_is_to_be": false,
+    "visual_archetype": "arch-grid-spacing",
+    "tags": [
+      "gutter",
+      "margin",
+      "grid",
+      "거터",
+      "컬럼그리드"
+    ],
+    "related_ids": [
+      "8pt-grid-system",
+      "inner-outer-padding",
+      "max-content-width"
+    ],
+    "leverage": "medium",
+    "source": "Editorial Grid Systems",
+    "summary": "화면 양끝 외곽 마진(모바일 16~20px, 데스크톱 24~32px)과 컬럼 사이 거터를 일관되게 유지해 스크롤 내내 수직 축이 흔들리지 않게 합니다.",
+    "why": "섹션마다 좌측 시작선이 4px씩 어긋나면 사용자는 이유를 설명 못 해도 '어설프다'고 느낍니다.",
+    "as_is": "헤더, 히어로, 카드 섹션의 좌우 패딩이 제각각이라 수직 정렬 축이 지그재그로 흔들림",
+    "to_be": "모든 섹션이 동일한 컨테이너 마진과 16/24px 거터를 공유해 칼 같은 좌우 정렬 축 형성",
+    "prompt": "Share a single outer container padding and consistent column gutter across header, hero, and body sections so vertical edges align cleanly."
+  }
+]

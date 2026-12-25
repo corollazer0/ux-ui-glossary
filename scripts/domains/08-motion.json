@@ -1,0 +1,842 @@
+[
+  {
+    "id": "spring-physics",
+    "domain": "motion",
+    "subdomain": "Physics",
+    "term": "Spring Physics over Linear Timing",
+    "ko": "선형 대신 스프링 물리 모션 (Spring Physics)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-motion-physics",
+    "tags": [
+      "spring",
+      "physics",
+      "natural",
+      "스프링모션",
+      "물리감"
+    ],
+    "related_ids": [
+      "easing-curves",
+      "interruptible-animation",
+      "duration-budget"
+    ],
+    "leverage": "high",
+    "source": "Apple HIG / Framer Motion",
+    "summary": "기계적으로 일정 속도로 움직이다 뚝 멈추는 linear 애니메이션 대신, 질량·탄성·감쇠가 느껴지는 스프링 물리 곡선으로 자연스럽고 생동감 있는 전환을 만듭니다.",
+    "why": "스프링 모션은 중간에 방향을 바꿔도 속도를 보존하며 자연스럽게 이어져 고급 앱의 촉각감을 만듭니다.",
+    "as_is": "드로어나 토글이 linear로 로봇처럼 뻣뻣하게 움직이다 뚝 멈춤",
+    "to_be": "부드러운 가속과 미세한 감속 안착(cubic-bezier / spring)으로 탄력 있고 자연스럽게 정지",
+    "prompt": "Use spring physics or responsive ease-out curves instead of mechanical linear transitions for toggles, sheets, and interactive elements."
+  },
+  {
+    "id": "easing-curves",
+    "domain": "motion",
+    "subdomain": "Timing",
+    "term": "Asymmetric Ease-Out (Enter) vs Ease-In (Exit)",
+    "ko": "등장은 빠르게 감속(Ease-Out), 퇴장은 가속(Ease-In)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-motion-physics",
+    "tags": [
+      "easing",
+      "cubic-bezier",
+      "enter-exit",
+      "이징곡선",
+      "모션"
+    ],
+    "related_ids": [
+      "spring-physics",
+      "duration-budget",
+      "choreography-stagger"
+    ],
+    "leverage": "high",
+    "source": "Material Motion / Emil Kowalski",
+    "summary": "모달·팝오버가 나타날 때는 빠르게 출발해 부드럽게 안착하는 `ease-out`(200ms)으로 즉각 응답성을 주고, 닫힐 때는 더 빠르게(`ease-in`, 150ms) 사라지게 합니다.",
+    "why": "열릴 때 느리게 출발하면 앱이 둔해 보이고, 닫힐 때 질질 끌면 사용자의 다음 행동을 방해합니다.",
+    "as_is": "모달이 열리고 닫힐 때 모두 느린 500ms ease-in-out을 써서 답답하고 굼떠 보임",
+    "to_be": "등장 200ms cubic-bezier(0.16, 1, 0.3, 1), 퇴장 140ms ease-in으로 경쾌하고 빠른 리듬 구현",
+    "prompt": "Use snappy ease-out (180–220ms) for entering overlays and faster ease-in (120–150ms) for exits so UI feels immediately responsive and never lingers."
+  },
+  {
+    "id": "duration-budget",
+    "domain": "motion",
+    "subdomain": "Timing",
+    "term": "Micro-Interaction Duration Budget (100–300ms)",
+    "ko": "마이크로인터랙션 시간 예산 (100~300ms)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-motion-physics",
+    "tags": [
+      "duration",
+      "speed",
+      "snappy",
+      "모션속도",
+      "타이밍"
+    ],
+    "related_ids": [
+      "easing-curves",
+      "doherty-threshold",
+      "reduced-motion"
+    ],
+    "leverage": "high",
+    "source": "Material Motion / Emil Kowalski",
+    "summary": "버튼·호버·토글 같은 작은 반응은 100~150ms, 모달·아코디언·탭 이동은 200~300ms 이내로 제한해 사용자가 애니메이션을 기다리지 않게 합니다.",
+    "why": "400ms가 넘는 UI 애니메이션은 처음 1번만 예쁘고, 매일 쓰는 도구에서는 심각한 피로 요인이 됩니다.",
+    "as_is": "호버와 아코디언에 600ms~800ms 전환을 걸어 클릭할 때마다 화면이 느릿느릿 따라옴",
+    "to_be": "호버·토글 120ms, 아코디언·모달 200ms로 빠르고 정밀한 반응 속도 유지",
+    "prompt": "Keep UI animation durations tight: 100–150ms for hover/toggle states and 180–260ms for drawers, modals, and layout transitions."
+  },
+  {
+    "id": "reduced-motion",
+    "domain": "motion",
+    "subdomain": "Accessibility",
+    "term": "Respecting prefers-reduced-motion",
+    "ko": "모션 축소 설정(prefers-reduced-motion) 준수",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-a11y-control",
+    "tags": [
+      "reduced-motion",
+      "vestibular",
+      "a11y",
+      "모션축소",
+      "접근성"
+    ],
+    "related_ids": [
+      "duration-budget",
+      "skeleton-shimmer-tone",
+      "status-pill-live"
+    ],
+    "leverage": "high",
+    "source": "WCAG 2.3.3 / OS Accessibility",
+    "summary": "OS에서 '동작 줄이기'를 켠 사용자에게는 큰 슬라이드·줌·패럴랙스 이동을 제거하고 단순 짧은 페이드(또는 즉시 전환)로 대체해 어지럼증을 예방합니다.",
+    "why": "전정기관 민감 사용자는 과도한 줌·슬라이드 모션만으로 멀미와 두통을 겪을 수 있습니다.",
+    "as_is": "OS 모션 축소가 켜져 있는데도 카드가 크게 날아오고 무한 바운스 애니메이션이 계속 재생됨",
+    "to_be": "@media (prefers-reduced-motion: reduce)에서 이동·반복 모션을 끄고 깔끔한 즉시 전환 제공",
+    "prompt": "Honor @media (prefers-reduced-motion: reduce) by disabling parallax, bounce, and large translate animations in favor of instant or minimal opacity fades."
+  },
+  {
+    "id": "interruptible-animation",
+    "domain": "motion",
+    "subdomain": "Responsiveness",
+    "term": "Interruptible & Re-Targetable Transitions",
+    "ko": "중단·재조준 가능한 애니메이션",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-motion-physics",
+    "tags": [
+      "interruptible",
+      "responsive",
+      "fluid",
+      "중단가능",
+      "반응성"
+    ],
+    "related_ids": [
+      "spring-physics",
+      "duration-budget",
+      "user-control-freedom"
+    ],
+    "leverage": "medium",
+    "source": "Apple WWDC — Designing Fluid Interfaces",
+    "summary": "애니메이션이 재생되는 도중 사용자가 반대 버튼(예: AS-IS → TO-BE → AS-IS 연타)을 눌러도 끝날 때까지 입력을 잠그지 않고 현재 위치에서 즉시 새 목표로 방향을 틉니다.",
+    "why": "전환 중에 클릭을 씹으면 사용자는 앱이 버벅이거나 고장 났다고 느낍니다.",
+    "as_is": "토글 애니메이션 0.4초 동안 클릭이 잠겨 연타하면 입력이 무시되거나 뚝 튐",
+    "to_be": "CSS transition / 스프링 기반 상태 구동으로 중간에 언제든 연타해도 현재 지점에서 매끄럽게 반전",
+    "prompt": "Ensure all UI transitions are interruptible: never lock user input while an animation finishes; re-target smoothly from the current frame."
+  },
+  {
+    "id": "tactile-button-press",
+    "domain": "motion",
+    "subdomain": "Micro-Interaction",
+    "term": "Subtle Tactile Press Feedback (active:scale-98)",
+    "ko": "미세 눌림 촉각 피드백 (active:scale-[0.98])",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-affordance-state",
+    "tags": [
+      "tactile",
+      "scale",
+      "press",
+      "촉각감",
+      "버튼"
+    ],
+    "related_ids": [
+      "hover-surface-shift",
+      "inner-highlight-bevel",
+      "duration-budget"
+    ],
+    "leverage": "high",
+    "source": "Emil Kowalski / Tactile UI",
+    "summary": "버튼이나 카드를 누르는 순간(active) scale(0.97~0.98)로 2~3% 미세하게 들어가 물리적 스위치처럼 확실한 눌림 감각을 전달합니다.",
+    "why": "과하면(0.85) 장난감 같지만 0.98의 미세한 눌림은 클릭이 확실히 접수됐다는 쾌감을 줍니다.",
+    "as_is": "버튼을 눌러도 시각적 눌림 변화가 전혀 없어 클릭이 됐는지 감이 안 옴",
+    "to_be": "active:scale-[0.98] + 미세 명도 변화(100ms)로 탄탄하고 즉각적인 물리 스위치 감각 제공",
+    "prompt": "Add subtle tactile press feedback (active:scale-[0.98] with 100ms transition) to primary buttons and toggle pills."
+  },
+  {
+    "id": "shared-element-pill",
+    "domain": "motion",
+    "subdomain": "Continuity",
+    "term": "Sliding Active Indicator (Shared Element)",
+    "ko": "슬라이딩 활성 탭 인디케이터",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-motion-physics",
+    "tags": [
+      "sliding-pill",
+      "tabs",
+      "continuity",
+      "슬라이딩탭",
+      "연속성"
+    ],
+    "related_ids": [
+      "segmented-control-switching",
+      "active-nav-indicator",
+      "spring-physics"
+    ],
+    "leverage": "high",
+    "source": "iOS Segmented Control / Framer",
+    "summary": "세그먼트 컨트롤이나 탭을 바꿀 때 활성 배경 알약이 뚝 사라지고 나타나는 대신 이전 탭에서 새 탭으로 매끄럽게 미끄러져 이동합니다.",
+    "why": "공간 연속성이 유지되어 사용자가 시선을 놓치지 않고 상태 변화를 직관적으로 이해합니다.",
+    "as_is": "AS-IS에서 TO-BE로 바꿀 때 배경색이 0ms로 뚝 끊기며 바뀜",
+    "to_be": "활성 필이 200ms ease-out으로 좌우로 미끄러져 이동하며 매끄러운 상태 전환 전달",
+    "prompt": "Animate segmented control and tab indicators with a smooth sliding active pill (200ms ease-out) to reinforce spatial continuity."
+  },
+  {
+    "id": "origin-aware-popover",
+    "domain": "motion",
+    "subdomain": "Spatial Logic",
+    "term": "Trigger-Origin Scale Animation",
+    "ko": "트리거 기준점(transform-origin) 전개 모션",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-modal-overlay",
+    "tags": [
+      "transform-origin",
+      "popover",
+      "spatial",
+      "기준점",
+      "전개"
+    ],
+    "related_ids": [
+      "popover-over-modal",
+      "easing-curves",
+      "surface-elevation-layers"
+    ],
+    "leverage": "medium",
+    "source": "Emil Kowalski / Radix UI",
+    "summary": "팝오버나 드롭다운이 화면 허공에서 둥둥 뜨는 대신, 클릭한 버튼 쪽 모서리를 transform-origin으로 삼아 scale(0.95)→scale(1)로 자연스럽게 펼쳐집니다.",
+    "why": "어느 버튼에서 이 메뉴가 열렸는지 인과관계가 눈으로 즉각 연결됩니다.",
+    "as_is": "우상단 버튼을 눌렀는데 드롭다운이 중앙 기준 scale(0.5)에서 과하게 커지며 어색하게 뜸",
+    "to_be": "origin-top-right에서 scale(0.96) + opacity 0 → scale(1) + opacity 1 (150ms)로 정밀하게 전개",
+    "prompt": "Animate popovers and menus from their trigger edge (transform-origin + subtle 0.96->1.0 scale + fade) so cause and effect stay spatially linked."
+  },
+  {
+    "id": "gpu-composited-only",
+    "domain": "motion",
+    "subdomain": "Performance",
+    "term": "GPU-Composited Properties Only (transform/opacity)",
+    "ko": "GPU 합성 속성 전용 애니메이션 (transform/opacity)",
+    "has_as_is_to_be": false,
+    "visual_archetype": "arch-motion-physics",
+    "tags": [
+      "60fps",
+      "transform",
+      "gpu",
+      "성능최적화",
+      "리플로우방지"
+    ],
+    "related_ids": [
+      "cls-layout-shift",
+      "duration-budget",
+      "spring-physics"
+    ],
+    "leverage": "high",
+    "source": "Browser Rendering Pipeline",
+    "summary": "애니메이션에서 레이아웃 재계산(Reflow)을 유발하는 top/left/width/height 대신, GPU 합성 레이어에서 60fps로 도는 transform과 opacity만 애니메이션합니다.",
+    "why": "모바일 저사양 기기에서도 뚝뚝 끊기는 쟁크(Jank) 없이 매끄러운 프레임 레이트를 유지합니다.",
+    "as_is": "width·margin-left를 애니메이션해 매 프레임 레이아웃이 재계산되어 모바일에서 버벅임",
+    "to_be": "transform: translate3d/scale과 opacity만 전환해 60fps 실크처럼 부드러운 모션 유지",
+    "prompt": "Animate exclusively GPU-composited properties (transform, opacity) rather than layout-triggering properties (top, left, width, margin) to guarantee 60fps."
+  },
+  {
+    "id": "choreography-stagger",
+    "domain": "motion",
+    "subdomain": "Choreography",
+    "term": "Restrained Staggered Entrance (20–40ms)",
+    "ko": "절제된 순차 등장 (Stagger 20~40ms)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-motion-physics",
+    "tags": [
+      "stagger",
+      "choreography",
+      "list",
+      "순차등장",
+      "리듬"
+    ],
+    "related_ids": [
+      "duration-budget",
+      "reduced-motion",
+      "easing-curves"
+    ],
+    "leverage": "medium",
+    "source": "Material Motion Choreography",
+    "summary": "목록이나 카드가 등장할 때 항목 간 20~40ms의 아주 짧은 시차(총 지연 200ms 상한)만 두어 시선을 자연스럽게 유도합니다.",
+    "why": "항목당 150ms씩 지연시키면 10번째 카드가 1.5초 뒤에 나타나 사용자를 화나게 만들지만, 25ms 시차는 우아하고 빠릅니다.",
+    "as_is": "카드 12장에 각 150ms 스태거를 걸어 마지막 카드가 1.8초 뒤에나 나타남",
+    "to_be": "항목당 25ms, 최대 180ms 상한의 미세 스태거로 빠르고 리드미컬하게 전개",
+    "prompt": "If staggering list entrances, keep per-item delay ultra-short (20–35ms) and cap total stagger under 200ms so users never wait for content."
+  },
+  {
+    "id": "accordion-smooth-height",
+    "domain": "motion",
+    "subdomain": "Disclosure",
+    "term": "Smooth Grid-Row Accordion Transition",
+    "ko": "CSS Grid 기반 부드러운 아코디언 전개",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-motion-physics",
+    "tags": [
+      "accordion",
+      "grid-template-rows",
+      "disclosure",
+      "아코디언",
+      "전개"
+    ],
+    "related_ids": [
+      "progressive-disclosure",
+      "duration-budget",
+      "chevron-rotation"
+    ],
+    "leverage": "medium",
+    "source": "Modern CSS Motion",
+    "summary": "아코디언을 열 때 max-height: 9999px 꼼수로 타이밍이 어긋나게 만들지 않고, `grid-template-rows: 0fr → 1fr`로 콘텐츠 실제 높이에 딱 맞춰 부드럽게 여닫습니다.",
+    "why": "높이가 다른 항목들도 모두 정확히 200ms 안에 매끄럽게 열리고 닫힙니다.",
+    "as_is": "아코디언이 0ms로 뚝 열리거나 max-height 꼼수로 닫힐 때 0.3초 딜레이가 생김",
+    "to_be": "grid-template-rows: 0fr -> 1fr (200ms ease-out) + 셰브론 180도 회전으로 정밀하게 개폐",
+    "prompt": "Animate accordions smoothly to intrinsic height using CSS grid-template-rows (0fr -> 1fr) over 200ms ease-out paired with a rotating chevron."
+  },
+  {
+    "id": "chevron-rotation",
+    "domain": "motion",
+    "subdomain": "Micro-Signifiers",
+    "term": "Directional Chevron Rotation (0° ↔ 180°)",
+    "ko": "열림·닫힘 방향 셰브론 회전",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-affordance-state",
+    "tags": [
+      "chevron",
+      "rotation",
+      "signifier",
+      "셰브론",
+      "상태전환"
+    ],
+    "related_ids": [
+      "accordion-smooth-height",
+      "signifier",
+      "full-row-clickable"
+    ],
+    "leverage": "medium",
+    "source": "UI Micro-Interactions",
+    "summary": "드롭다운·아코디언이 열릴 때 아래쪽 화살표(▾)가 180도 부드럽게 회전해(▴) 현재 펼쳐진 상태이며 다시 누르면 접힌다는 물리적 인과를 전달합니다.",
+    "why": "정적인 아이콘 교체보다 회전 전환이 상태 변화를 훨씬 직관적으로 인지시킵니다.",
+    "as_is": "아코디언이 열려 있는데도 화살표가 여전히 아래를 가리키고 있어 상태 구분이 모호함",
+    "to_be": "열림 시 transition-transform 180deg 회전으로 접기 가능 상태를 직관적으로 암시",
+    "prompt": "Rotate disclosure chevrons smoothly (0deg -> 180deg over 180ms) to reflect open/closed state."
+  },
+  {
+    "id": "error-shake-micro",
+    "domain": "motion",
+    "subdomain": "Feedback",
+    "term": "Restrained Horizontal Shake on Invalid Input",
+    "ko": "오류 시 절제된 미세 가로 흔들림(Shake)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-motion-physics",
+    "tags": [
+      "shake",
+      "error",
+      "feedback",
+      "오류피드백",
+      "마이크로모션"
+    ],
+    "related_ids": [
+      "inline-validation",
+      "reduced-motion",
+      "constructive-error-message"
+    ],
+    "leverage": "medium",
+    "source": "macOS Login / iOS Passcode UX",
+    "summary": "비밀번호나 인증번호가 틀렸을 때 입력창이 좌우 4~6px만 짧게(300ms) 흔들리며 '고개를 젓는' 직관적 거부 신호를 줍니다.",
+    "why": "긴 경고문을 읽기 전에도 0.2초 만에 입력이 거절되었음을 본능적으로 알아차립니다.",
+    "as_is": "잘못된 코드를 입력했는데 작은 빨간 글씨만 조용히 바뀌어 실패한 줄 모르고 기다림",
+    "to_be": "300ms 미세 가로 흔들림(±5px) + 붉은 테두리 + 명확한 원인 문구 병행 (reduced-motion 시 흔들림 생략)",
+    "prompt": "Pair invalid passcode/PIN submissions with a brief, subtle horizontal shake (±5px, 300ms) alongside clear inline error text, disabled under prefers-reduced-motion."
+  },
+  {
+    "id": "morphing-icon-state",
+    "domain": "motion",
+    "subdomain": "Micro-Interaction",
+    "term": "State-Morphing Action Icons",
+    "ko": "상태 변형 아이콘 (복사→체크, 재생→일시정지)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-feedback-toast",
+    "tags": [
+      "icon-morph",
+      "copy",
+      "play-pause",
+      "아이콘전환",
+      "피드백"
+    ],
+    "related_ids": [
+      "copy-to-clipboard",
+      "tactile-button-press",
+      "duration-budget"
+    ],
+    "leverage": "medium",
+    "source": "Micro-Interaction Craft",
+    "summary": "복사→체크, 재생→일시정지, 북마크 빈 하트→채운 하트처럼 이진 상태가 바뀔 때 150ms scale/opacity 모핑으로 산뜻한 완료 쾌감을 줍니다.",
+    "why": "작은 디테일이지만 사용자가 도구를 만지는 즐거움과 신뢰감을 크게 높입니다.",
+    "as_is": "아이콘이 무뚝뚝하게 0ms로 바뀌거나 아예 바뀌지 않아 클릭 반응을 체감하기 어려움",
+    "to_be": "복사 아이콘이 150ms scale-in 체크 아이콘으로 산뜻하게 전환된 뒤 부드럽게 원복",
+    "prompt": "Use crisp 150ms scale/opacity icon transitions when toggling binary action states (Copy -> Check, Play -> Pause, Bookmark)."
+  },
+  {
+    "id": "hover-lift-restraint",
+    "domain": "motion",
+    "subdomain": "Cards",
+    "term": "Subtle Hover Elevation vs Bouncy Jump",
+    "ko": "과한 점프 대신 미세 호버 리프트",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-affordance-state",
+    "tags": [
+      "hover",
+      "card",
+      "lift",
+      "호버효과",
+      "절제"
+    ],
+    "related_ids": [
+      "hover-surface-shift",
+      "soft-layered-shadows",
+      "hairline-border"
+    ],
+    "leverage": "medium",
+    "source": "Modern UI Polish",
+    "summary": "클릭 가능한 카드에 마우스를 올렸을 때 10px씩 요란하게 튀어 오르지 않고, 테두리 명도 강화 + 미세한 1~2px 상승 또는 그림자 한 단계 상승으로 품격 있게 반응합니다.",
+    "why": "과도한 hover scale(1.08)은 인접 카드를 가리고 화면 전체가 흔들려 정신없어 보입니다.",
+    "as_is": "카드 호버 시 scale(1.08) + translateY(-10px)로 크게 튀어 올라 옆 카드를 침범하고 어지러움",
+    "to_be": "border-slate-300 + 미세 그림자 증가(150ms)로 차분하고 정밀한 인터랙션 피드백 제공",
+    "prompt": "Keep card hover effects refined: strengthen border contrast and elevate shadow subtly (or translateY -1 to -2px) rather than jarring zoom jumps."
+  },
+  {
+    "id": "focus-transition-clarity",
+    "domain": "motion",
+    "subdomain": "Controls",
+    "term": "Crisp Instant Focus Ring Arrival",
+    "ko": "키보드 포커스 링 즉각 반응",
+    "has_as_is_to_be": false,
+    "visual_archetype": "bespoke-focus-ring",
+    "tags": [
+      "focus",
+      "keyboard",
+      "instant",
+      "포커스반응",
+      "키보드"
+    ],
+    "related_ids": [
+      "focus-ring-visible",
+      "duration-budget",
+      "hover-surface-shift"
+    ],
+    "leverage": "medium",
+    "source": "Keyboard Navigation UX",
+    "summary": "Tab 키로 빠르게 이동할 때 포커스 링이 느리게 페이드인되면 현재 위치를 놓치므로, 포커스 링은 0~80ms 이내로 즉각 나타나게 합니다.",
+    "why": "빠른 키보드 탐색에서는 장식적 지연보다 즉각적 위치 파악이 최우선입니다.",
+    "as_is": "포커스 링에 300ms transition을 걸어 Tab을 빠르게 누르면 링이 뒤처져 따라옴",
+    "to_be": "outline/ring 표시를 0~75ms 이내 즉각 반영해 초고속 Tab 이동에도 선명히 추적",
+    "prompt": "Render keyboard :focus-visible rings instantaneously (<=75ms) so rapid Tab navigation never lags behind the user."
+  },
+  {
+    "id": "auto-play-toggle-control",
+    "domain": "motion",
+    "subdomain": "Demos",
+    "term": "User-Controlled Demo Auto-Cycle (Play/Pause)",
+    "ko": "사용자 제어형 데모 자동 전환 (재생/일시정지)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-motion-physics",
+    "tags": [
+      "autoplay",
+      "pause",
+      "control",
+      "자동전환",
+      "통제권"
+    ],
+    "related_ids": [
+      "reduced-motion",
+      "user-control-freedom",
+      "segmented-control-switching"
+    ],
+    "leverage": "high",
+    "source": "WCAG 2.2.2 (Pause, Stop, Hide)",
+    "summary": "AS-IS ↔ TO-BE 비교 카드에서 수동 토글을 기본으로 두되, 자동 비교 재생(Play/Pause) 버튼을 제공해 사용자가 원할 때만 루프 비교하고 클릭 시 즉시 멈추게 합니다.",
+    "why": "화면의 카드 24개가 동시에 제멋대로 깜빡이면 어지럽고 WCAG 2.2.2 위반이 되므로 사용자 주도 제어가 정석입니다.",
+    "as_is": "페이지의 모든 비교 카드가 동의 없이 무한 자동 깜빡임을 돌려 눈이 어지럽고 읽기 방해됨",
+    "to_be": "명시적 AS-IS/TO-BE 토글이 기본이고, 원하는 카드에서만 '자동 비교 ▶/⏸' 버튼으로 루프 재생",
+    "prompt": "Default before/after comparison demos to manual toggling with an optional per-card Play/Pause auto-cycle button, never auto-flashing all cards simultaneously."
+  },
+  {
+    "id": "scroll-linked-progress",
+    "domain": "motion",
+    "subdomain": "Scroll",
+    "term": "Reading Progress Indicator Bar",
+    "ko": "스크롤 연동 읽기 진행 바",
+    "has_as_is_to_be": false,
+    "visual_archetype": "arch-motion-physics",
+    "tags": [
+      "scroll-progress",
+      "reading",
+      "indicator",
+      "진행바",
+      "스크롤"
+    ],
+    "related_ids": [
+      "sticky-toc-scrollspy",
+      "top-progress-bar",
+      "gpu-composited-only"
+    ],
+    "leverage": "medium",
+    "source": "Editorial Web UX",
+    "summary": "긴 아티클이나 가이드 상단 헤더 밑에 `transform: scaleX()` 기반 2px 진행 바를 두어 현재 어느 정도 읽었는지 조용히 시각화합니다.",
+    "why": "브라우저 스크롤바가 숨겨지는 모바일·macOS 환경에서도 문서 전체 분량 대비 현재 위치를 쉽게 가늠합니다.",
+    "as_is": "긴 아티클에서 스크롤바가 얇게 숨겨져 앞으로 얼마나 더 읽어야 하는지 감이 안 옴",
+    "to_be": "헤더 하단 2px scaleX 진행 바로 GPU 가속 60fps 읽기 진척도 표시",
+    "prompt": "Add a 2px scaleX reading-progress bar tucked under the sticky header on long-form guides without triggering layout reflow."
+  },
+  {
+    "id": "directional-slide-continuity",
+    "domain": "motion",
+    "subdomain": "Spatial Logic",
+    "term": "Directional Step Transition (Forward → / Back ←)",
+    "ko": "진행 방향 일치 슬라이드 전환",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-motion-physics",
+    "tags": [
+      "stepper",
+      "direction",
+      "spatial",
+      "방향성",
+      "위자드"
+    ],
+    "related_ids": [
+      "stepper-progress-nav",
+      "multi-step-form",
+      "easing-curves"
+    ],
+    "leverage": "medium",
+    "source": "Spatial UI Design",
+    "summary": "다단계 폼이나 캐러셀에서 '다음'을 누르면 오른쪽에서 왼쪽으로, '이전'을 누르면 왼쪽에서 오른쪽으로 들어오게 해 공간 지도를 일관되게 유지합니다.",
+    "why": "이전 단계로 돌아가는데 오른쪽에서 새 화면이 나오면 사용자가 앞으로 갔는지 뒤로 갔는지 혼란스럽습니다.",
+    "as_is": "'이전' 버튼을 눌렀는데도 화면이 항상 같은 방향(오른쪽)에서 밀려들어와 방향감이 깨짐",
+    "to_be": "다음 단계는 +X에서 진입, 이전 단계는 -X에서 진입해 직관적인 공간 타임라인 유지",
+    "prompt": "Match slide transition direction to navigation polarity: enter from the right on Next and from the left on Back."
+  },
+  {
+    "id": "modal-scale-subtle",
+    "domain": "motion",
+    "subdomain": "Overlays",
+    "term": "Subtle 0.96→1.0 Modal Entrance (Never 0→1)",
+    "ko": "모달 미세 스케일 등장 (0.96→1.0)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-modal-overlay",
+    "tags": [
+      "modal",
+      "scale",
+      "polish",
+      "모달모션",
+      "절제"
+    ],
+    "related_ids": [
+      "easing-curves",
+      "backdrop-scrim",
+      "origin-aware-popover"
+    ],
+    "leverage": "high",
+    "source": "Emil Kowalski / Apple HIG",
+    "summary": "모달이 열릴 때 0에서 100%로 풍선처럼 터져 나오지 않고, `scale(0.96) + translateY(6px) + opacity(0)`에서 `1`로 180ms 만에 차분하고 단단하게 안착합니다.",
+    "why": "작은 거리(4~6%)의 변화만으로도 충분한 공간감과 고급스러운 무게감을 전달할 수 있습니다.",
+    "as_is": "모달이 scale(0.3)에서 크게 튕기며 열려(bounce) 유치하고 느려 보임",
+    "to_be": "opacity 0 + scale(0.96) + translateY(6px) -> 1 (180ms ease-out)로 정제된 등장",
+    "prompt": "Animate modals with a subtle entrance (scale 0.96 -> 1, translateY 6px -> 0, opacity 0 -> 1 over 180ms ease-out) instead of dramatic zoom or bounce."
+  },
+  {
+    "id": "optimistic-list-reorder",
+    "domain": "motion",
+    "subdomain": "Layout Motion",
+    "term": "Smooth List Insertion & Removal",
+    "ko": "목록 항목 추가·삭제 시 부드러운 공간 정돈",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-motion-physics",
+    "tags": [
+      "flip",
+      "list",
+      "delete",
+      "목록전환",
+      "연속성"
+    ],
+    "related_ids": [
+      "undo-toast",
+      "gpu-composited-only",
+      "duration-budget"
+    ],
+    "leverage": "medium",
+    "source": "FLIP Animation Technique",
+    "summary": "목록에서 항목을 삭제하거나 필터가 바뀔 때 아래 항목들이 0ms로 툭 올라오지 않고 180ms 동안 부드럽게 빈자리를 채워 어떤 항목이 사라졌는지 추적하게 돕습니다.",
+    "why": "순간이동처럼 행이 사라지면 내가 정말 원하는 행을 지웠는지 확인하기 어렵습니다.",
+    "as_is": "삭제 클릭과 동시에 목록이 0ms로 순간이동해 내가 지운 항목이 맞는지 순간 헷갈림",
+    "to_be": "삭제된 행이 180ms 페이드·축소되며 아래 행이 매끄럽게 올라와 공간 변화를 명확히 인지",
+    "prompt": "Animate list item removals smoothly (fade + collapse over ~180ms) so users clearly track which row left and where remaining items settled."
+  },
+  {
+    "id": "toggle-knob-stretch",
+    "domain": "motion",
+    "subdomain": "Micro-Interaction",
+    "term": "Fluid Toggle Switch Thumb Travel",
+    "ko": "토글 스위치 노브(Thumb) 매끄러운 이동",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-affordance-state",
+    "tags": [
+      "toggle",
+      "switch",
+      "micro",
+      "토글스위치",
+      "마이크로"
+    ],
+    "related_ids": [
+      "toggle-vs-checkbox",
+      "spring-physics",
+      "tactile-button-press"
+    ],
+    "leverage": "medium",
+    "source": "iOS Switch Craft",
+    "summary": "토글 스위치를 누를 때 원형 노브가 반대편으로 부드럽게 미끄러지고 트랙 색상이 동시에 전환되어 물리적 스위치의 쾌감을 줍니다.",
+    "why": "색상과 위치가 동시에 180ms로 연동되면 상태 전환이 눈으로 즉각 확인됩니다.",
+    "as_is": "토글 스위치가 애니메이션 없이 0ms로 툭 바뀌어 클릭 감각이 밋밋함",
+    "to_be": "translateX + 배경색 전환(180ms ease-out) + 미세 그림자 노브로 탄탄한 스위치 감각 구현",
+    "prompt": "Animate toggle switch thumbs with smooth translateX travel and synchronized track color transition (180ms ease-out)."
+  },
+  {
+    "id": "hover-safe-triangle",
+    "domain": "motion",
+    "subdomain": "Menu Ergonomics",
+    "term": "Safe Hover Corridor (Menu Aim)",
+    "ko": "서브메뉴 대각선 이동 보호(Safe Triangle)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-modal-overlay",
+    "tags": [
+      "menu-aim",
+      "hover",
+      "dropdown",
+      "서브메뉴",
+      "인체공학"
+    ],
+    "related_ids": [
+      "tooltip-timing",
+      "hover-card-preview",
+      "fitts-law"
+    ],
+    "leverage": "medium",
+    "source": "Amazon Mega-Menu / Ben Kamens",
+    "summary": "상위 메뉴에서 오른쪽 하위 메뉴로 마우스를 대각선으로 옮길 때 인접 메뉴를 잠깐 스쳤다고 서브메뉴가 즉시 닫히지 않도록 안전 삼각형·미세 유예(100ms)를 둡니다.",
+    "why": "직각으로만 마우스를 움직여야 안 닫히는 서브메뉴는 대표적인 짜증 유발 UI입니다.",
+    "as_is": "서브메뉴로 대각선 이동하는 순간 아래 메뉴를 스쳐 서브메뉴가 휙 닫혀버림",
+    "to_be": "호버 의도 유예(grace delay) 또는 클릭 토글 기반으로 대각선 이동 중에도 서브메뉴 안정 유지",
+    "prompt": "Protect nested hover menus and hover cards with a brief pointer-leave grace window (or safe triangle) so diagonal cursor movement never prematurely closes them."
+  },
+  {
+    "id": "number-roll-transition",
+    "domain": "motion",
+    "subdomain": "Data Motion",
+    "term": "Restrained Numeric Delta Highlight",
+    "ko": "실시간 수치 변화 미세 하이라이트",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-data-display",
+    "tags": [
+      "numbers",
+      "realtime",
+      "flash",
+      "실시간수치",
+      "금융UI"
+    ],
+    "related_ids": [
+      "tabular-numerals",
+      "kpi-hero-formatting",
+      "reduced-motion"
+    ],
+    "leverage": "medium",
+    "source": "Financial & Trading UI",
+    "summary": "가격이나 카운트가 실시간으로 변할 때 tabular-nums로 자릿수 흔들림을 막고, 값이 바뀐 셀에만 400ms 옅은 상승(초록)/하락(빨강) 배경 플래시를 주어 변화를 포착하게 합니다.",
+    "why": "숫자가 조용히 바뀌면 어느 항목이 갱신됐는지 놓치기 쉽지만, 미세 플래시는 즉각 시선을 끕니다.",
+    "as_is": "실시간 가격표가 아무 표시 없이 바뀌어 어느 종목이 움직였는지 알 수 없음",
+    "to_be": "tabular-nums 고정폭 + 갱신 셀에만 400ms 소프트 틴트 하이라이트로 변화 즉시 인지",
+    "prompt": "Combine tabular-nums with a brief 400ms soft background flash (green up / red down) when live numeric cells update."
+  },
+  {
+    "id": "toast-swipe-dismiss",
+    "domain": "motion",
+    "subdomain": "Gestures",
+    "term": "Swipe-to-Dismiss Toast & Sheet",
+    "ko": "스와이프 닫기 지원 토스트·시트",
+    "has_as_is_to_be": false,
+    "visual_archetype": "arch-feedback-toast",
+    "tags": [
+      "swipe",
+      "toast",
+      "mobile",
+      "스와이프닫기",
+      "제스처"
+    ],
+    "related_ids": [
+      "non-blocking-toast",
+      "bottom-sheet-mobile",
+      "user-control-freedom"
+    ],
+    "leverage": "medium",
+    "source": "Sonner / Mobile OS Patterns",
+    "summary": "토스트나 바텀 시트가 화면 일부를 가릴 때 사라질 때까지 기다리지 않고 손가락으로 쓱 밀어 즉시 치울 수 있게 합니다.",
+    "why": "하단 버튼을 가린 토스트를 바로 밀어 치울 수 있으면 답답함이 사라집니다.",
+    "as_is": "토스트가 하단 CTA 버튼을 5초간 가리고 있는데 닫기 버튼도 스와이프도 안 됨",
+    "to_be": "닫기(×) 버튼 + 스와이프 닫기 + 호버 시 자동 타이머 일시정지로 완전한 통제권 제공",
+    "prompt": "Allow users to dismiss toasts early via a close button or swipe gesture, and pause auto-dismiss timers while hovered/focused."
+  },
+  {
+    "id": "drag-handle-feedback",
+    "domain": "motion",
+    "subdomain": "Direct Manipulation",
+    "term": "Elevated Drag Ghost + Drop Slot Indicator",
+    "ko": "드래그 부유 고스트 + 드롭 슬롯 표시선",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-affordance-state",
+    "tags": [
+      "drag-drop",
+      "sortable",
+      "ghost",
+      "드래그앤드롭",
+      "피드백"
+    ],
+    "related_ids": [
+      "surface-elevation-layers",
+      "affordance",
+      "keyboard-drag-alternative"
+    ],
+    "leverage": "medium",
+    "source": "Linear / Trello / dnd-kit",
+    "summary": "항목을 드래그해 순서를 바꿀 때 잡은 카드를 미세하게 띄우고(shadow-lg + 1~2도 기울기/투명도), 놓일 위치에 선명한 액센트 삽입선(Drop Indicator)을 표시합니다.",
+    "why": "어디에 떨어질지 모호한 드래그 앤 드롭은 실수로 엉뚱한 위치에 놓이게 만듭니다.",
+    "as_is": "드래그 중 어떤 위치에 들어갈지 표시선이 없어 손을 떼고 나서야 엉뚱한 곳에 들어간 걸 앎",
+    "to_be": "부유한 드래그 카드 + 목적지 2px 액센트 드롭 라인 + 키보드 위/아래 이동 대안 병행",
+    "prompt": "Elevate dragged items visually and render a crisp 2px accent drop-line indicator at the exact insertion point, plus keyboard reorder controls."
+  },
+  {
+    "id": "success-celebration-restraint",
+    "domain": "motion",
+    "subdomain": "Delight",
+    "term": "Restrained Milestone Delight",
+    "ko": "핵심 성취 순간에만 절제된 축하 모션",
+    "has_as_is_to_be": false,
+    "visual_archetype": "arch-feedback-toast",
+    "tags": [
+      "delight",
+      "milestone",
+      "restraint",
+      "성취피드백",
+      "절제"
+    ],
+    "related_ids": [
+      "peak-end-rule",
+      "duration-budget",
+      "reduced-motion"
+    ],
+    "leverage": "medium",
+    "source": "Peak-End Rule / Product Craft",
+    "summary": "일상적인 저장·복사마다 폭죽(Confetti)을 터뜨리지 않고, 첫 배포 완료·결제 완료 같은 진짜 마일스톤(Peak-End)에만 짧고 단정한 축하 체크 모션을 씁니다.",
+    "why": "매 클릭마다 요란한 축하를 하면 금세 지겹고 업무 도구로서 진지함이 떨어집니다.",
+    "as_is": "설정을 하나 바꿀 때마다 화면 가득 폭죽 애니메이션이 2초간 터져 작업을 방해함",
+    "to_be": "일상 액션은 조용한 체크 토스트, 최초 온보딩/배포 완료 시에만 깔끔한 성취 배지 모션 제공",
+    "prompt": "Reserve celebratory motion strictly for genuine user milestones (first publish, checkout complete), keeping routine confirmations crisp and quiet."
+  },
+  {
+    "id": "scroll-behavior-smooth-scoped",
+    "domain": "motion",
+    "subdomain": "Scroll",
+    "term": "Intentional Smooth Scroll (Excluding Search Jumps)",
+    "ko": "의도적 부드러운 스크롤 (검색 점프 제외)",
+    "has_as_is_to_be": false,
+    "visual_archetype": "arch-motion-physics",
+    "tags": [
+      "smooth-scroll",
+      "anchor",
+      "reduced-motion",
+      "스크롤",
+      "편의"
+    ],
+    "related_ids": [
+      "reduced-motion",
+      "scroll-to-top-floating",
+      "sticky-toc-scrollspy"
+    ],
+    "leverage": "medium",
+    "source": "Web Platform UX",
+    "summary": "목차 클릭이나 '맨 위로' 이동에는 smooth scroll을 쓰되, Ctrl+F 브라우저 검색이나 모션 축소 모드에서는 즉시 이동해 멀미와 지연을 막습니다.",
+    "why": "html 전체에 무조건 smooth를 걸면 Ctrl+F로 문서 내 단어를 찾을 때마다 화면이 어지럽게 미끄러집니다.",
+    "as_is": "전역 smooth scroll 때문에 Ctrl+F로 검색할 때마다 화면이 빙글빙글 미끄러져 어지러움",
+    "to_be": "명시적 목차/맨위로 버튼 클릭 시에만 behavior: 'smooth' 적용 (reduced-motion 시 'auto')",
+    "prompt": "Apply smooth scrolling selectively to explicit anchor/back-to-top clicks (respecting prefers-reduced-motion) rather than forcing it globally on Ctrl+F jumps."
+  },
+  {
+    "id": "cursor-feedback-semantics",
+    "domain": "motion",
+    "subdomain": "Affordance",
+    "term": "Semantic Cursor Signifiers",
+    "ko": "의미별 커서 모양 시그니파이어",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-affordance-state",
+    "tags": [
+      "cursor",
+      "pointer",
+      "grab",
+      "커서",
+      "어포던스"
+    ],
+    "related_ids": [
+      "affordance",
+      "signifier",
+      "full-row-clickable"
+    ],
+    "leverage": "medium",
+    "source": "Desktop Interaction Craft",
+    "summary": "클릭 가능한 카드·행에는 `cursor-pointer`, 드래그 핸들에는 `cursor-grab/grabbing`, 복사 가능한 텍스트에는 `select-text`, 비활성에는 `cursor-not-allowed`를 명확히 구분합니다.",
+    "why": "커서 변화는 마우스가 닿는 0ms 순간에 '이걸 누를 수 있구나'를 알려주는 가장 빠른 신호입니다.",
+    "as_is": "클릭하면 상세 모달이 열리는 카드인데 마우스를 올려도 일반 화살표·텍스트 커서 그대로임",
+    "to_be": "인터랙티브 행·카드·토글에는 cursor-pointer, 드래그 핸들에는 cursor-grab을 일관되게 적용",
+    "prompt": "Apply accurate semantic cursors (cursor-pointer on clickable rows/cards, cursor-grab on drag handles, cursor-not-allowed on disabled controls)."
+  },
+  {
+    "id": "layout-transition-no-jitter",
+    "domain": "motion",
+    "subdomain": "Polish",
+    "term": "Zero-Jitter Hover State Geometry",
+    "ko": "호버 시 지오메트리 떨림(Jitter) 방지",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-affordance-state",
+    "tags": [
+      "jitter",
+      "bold-hover",
+      "layout-shift",
+      "떨림방지",
+      "디테일"
+    ],
+    "related_ids": [
+      "cls-layout-shift",
+      "hover-surface-shift",
+      "button-width-stability"
+    ],
+    "leverage": "high",
+    "source": "UI Micro-Polish",
+    "summary": "호버·활성 시 font-weight를 400→700으로 바꾸거나 border를 1px→2px로 두껍게 만들어 인접 탭과 텍스트가 옆으로 1~2px씩 덜컹거리는 지터를 방지합니다.",
+    "why": "탭을 훑고 지나갈 때 글자가 옆으로 꿈틀거리면 인터페이스 전체가 불안정해 보입니다.",
+    "as_is": "탭 호버 시 font-bold와 border-2가 추가되어 옆 탭들이 매번 2px씩 좌우로 덜컹거림",
+    "to_be": "일정한 font-medium + 색상/배경/ring(box-shadow) 변화만으로 0px 지터 구현",
+    "prompt": "Prevent hover/active layout jitter: use ring/box-shadow and color shifts instead of changing border-width or font-weight in a way that shifts sibling widths."
+  }
+]

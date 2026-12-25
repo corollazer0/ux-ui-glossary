@@ -1,0 +1,842 @@
+[
+  {
+    "id": "focus-ring-visible",
+    "domain": "a11y",
+    "subdomain": "Keyboard",
+    "term": "High-Contrast Focus Ring (:focus-visible)",
+    "ko": "선명한 키보드 포커스 링 (:focus-visible)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "bespoke-focus-ring",
+    "tags": [
+      "focus-visible",
+      "keyboard",
+      "a11y",
+      "포커스링",
+      "접근성"
+    ],
+    "related_ids": [
+      "focus-return-on-close",
+      "focus-transition-clarity",
+      "keyboard-trap-prevention"
+    ],
+    "leverage": "high",
+    "source": "WCAG 2.4.7 / 2.4.11 Focus Appearance",
+    "summary": "`outline: none`으로 포커스를 지워버리지 않고, 마우스 클릭 시에는 깔끔하게 숨기고 키보드 Tab 이동 시에만 고대비 2px 오프셋 포커스 링(`:focus-visible`)을 띄웁니다.",
+    "why": "포커스 표시가 사라지면 키보드 사용자와 파워유저는 현재 커서가 어디 있는지 완전히 길을 잃습니다.",
+    "as_is": "미관상 outline: none으로 포커스를 지워 Tab 키를 눌러도 현재 선택된 버튼이 전혀 안 보임",
+    "to_be": "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2 적용",
+    "prompt": "Never suppress focus globally with outline: none; use :focus-visible with a crisp 2px high-contrast accent ring and 2px offset for keyboard navigation."
+  },
+  {
+    "id": "aria-live-region",
+    "domain": "a11y",
+    "subdomain": "Screen Readers",
+    "term": "ARIA Live Region (polite / assertive)",
+    "ko": "ARIA 실시간 알림 영역 (aria-live)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-a11y-control",
+    "tags": [
+      "aria-live",
+      "screen-reader",
+      "toast",
+      "실시간알림",
+      "ARIA"
+    ],
+    "related_ids": [
+      "non-blocking-toast",
+      "error-summary-anchor",
+      "skeleton-accessibility"
+    ],
+    "leverage": "high",
+    "source": "W3C WAI-ARIA 1.2",
+    "summary": "토스트 메시지('복사됨'), 검색 결과 건수 갱신('18개 일치'), 폼 오류처럼 동적으로 바뀌는 영역에 `aria-live='polite'`(긴급 오류는 `role='alert'`)를 붙여 스크린리더가 자동 낭독하게 합니다.",
+    "why": "시각적으로는 토스트가 떴지만 ARIA Live가 없으면 스크린리더 사용자는 복사·저장이 됐는지 전혀 모릅니다.",
+    "as_is": "동적 토스트와 필터 결과 건수 변경에 aria-live가 없어 스크린리더가 침묵함",
+    "to_be": "토스트/결과 카운트에 aria-live='polite'와 atomic='true', 치명 오류에 role='alert' 지정",
+    "prompt": "Wrap dynamic status updates (toasts, filtered result counts) in aria-live='polite' regions, and use role='alert' for urgent validation errors."
+  },
+  {
+    "id": "wcag-contrast-ratio",
+    "domain": "a11y",
+    "subdomain": "Visual Contrast",
+    "term": "WCAG AA Contrast Ratio (4.5:1 / 3:1)",
+    "ko": "WCAG AA 명도 대비 (본문 4.5:1 · UI 3:1)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-color-contrast",
+    "tags": [
+      "wcag",
+      "contrast",
+      "4.5:1",
+      "명도대비",
+      "가독성"
+    ],
+    "related_ids": [
+      "three-tier-text-contrast",
+      "desaturated-dark-accents",
+      "image-scrim-overlay"
+    ],
+    "leverage": "high",
+    "source": "WCAG 2.1 (1.4.3 / 1.4.11)",
+    "summary": "일반 본문 텍스트는 최소 4.5:1(예: 흰 배경 위 slate-600 이상), 대형 제목과 버튼 테두리·아이콘은 최소 3:1 이상의 명도 대비를 보장합니다.",
+    "why": "연한 회색(#CBD5E1) 본문은 저시력자뿐 아니라 햇빛 아래 스마트폰을 보는 모든 사용자에게 안 보입니다.",
+    "as_is": "흰 배경 위에 옅은 회색(#A3A3A3, 2.5:1)으로 보조 설명과 플레이스홀더를 써서 눈이 시림",
+    "to_be": "본문 slate-600(#475569, 7.6:1), 메타 slate-500(#64748B, 4.7:1)으로 WCAG AA 대비 준수",
+    "prompt": "Ensure all body copy meets WCAG AA contrast (>=4.5:1, e.g., slate-600/slate-500 on white) and UI controls/icons meet >=3:1 contrast."
+  },
+  {
+    "id": "skip-to-content-link",
+    "domain": "a11y",
+    "subdomain": "Keyboard",
+    "term": "Skip to Main Content Link",
+    "ko": "본문 바로가기(Skip Link) 제공",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-a11y-control",
+    "tags": [
+      "skip-link",
+      "keyboard",
+      "wcag",
+      "본문바로가기",
+      "내비게이션"
+    ],
+    "related_ids": [
+      "focus-ring-visible",
+      "semantic-landmarks",
+      "heading-outline-order"
+    ],
+    "leverage": "medium",
+    "source": "WCAG 2.4.1 (Bypass Blocks)",
+    "summary": "페이지 최상단에 평소에는 `sr-only`로 숨어 있다가 첫 Tab 입력 시 선명히 나타나는 '본문으로 건너뛰기' 링크를 두어 반복 헤더·12개 탭을 한 번에 건너뛰게 합니다.",
+    "why": "키보드 사용자가 매번 상단 검색·필터·12개 탭을 20번 탭해야 본문에 도달하는 고통을 1번으로 줄입니다.",
+    "as_is": "Tab 키로 첫 번째 용어 카드에 도달하려면 헤더와 12개 도메인 탭을 전부 거쳐야 함",
+    "to_be": "첫 Tab에 '본문으로 바로가기' 버튼이 나타나 Enter 한 번으로 메인 카드 영역에 즉시 착지",
+    "prompt": "Add an sr-only focus:not-sr-only 'Skip to main content' link as the first focusable element pointing to <main id='main-content'>."
+  },
+  {
+    "id": "semantic-landmarks",
+    "domain": "a11y",
+    "subdomain": "Semantics",
+    "term": "Semantic HTML Landmarks (header/nav/main/footer)",
+    "ko": "시맨틱 랜드마크 구조 (header·nav·main·footer)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-a11y-control",
+    "tags": [
+      "semantic-html",
+      "landmarks",
+      "div-soup",
+      "시맨틱HTML",
+      "스크린리더"
+    ],
+    "related_ids": [
+      "skip-to-content-link",
+      "heading-outline-order",
+      "native-button-over-div"
+    ],
+    "leverage": "high",
+    "source": "W3C HTML / WCAG 1.3.1",
+    "summary": "모든 구역을 `<div>`로만 감싸는 div-soup 대신 `<header>`, `<nav aria-label>`, `<main>`, `<section>`, `<article>`, `<footer>`를 써서 보조기술과 검색엔진이 구조를 즉시 파악하게 합니다.",
+    "why": "스크린리더 사용자는 랜드마크 단축키로 내비게이션·검색·본문 사이를 1초 만에 점프합니다.",
+    "as_is": "페이지 전체가 중첩된 <div>로만 이루어져 보조기술이 어디가 메뉴고 어디가 본문인지 모름",
+    "to_be": "header, nav, main, article, footer 시맨틱 태그와 고유 aria-label로 명확한 문서 지도 구축",
+    "prompt": "Use proper HTML5 landmarks (<header>, <nav>, <main>, <article>, <footer>) instead of nested div soup so assistive tech can navigate regions directly."
+  },
+  {
+    "id": "native-button-over-div",
+    "domain": "a11y",
+    "subdomain": "Semantics",
+    "term": "Native <button> & <a> over Clickable <div>",
+    "ko": "클릭 가능한 <div> 대신 네이티브 <button>·<a> 사용",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-a11y-control",
+    "tags": [
+      "button",
+      "anchor",
+      "keyboard",
+      "네이티브버튼",
+      "시맨틱"
+    ],
+    "related_ids": [
+      "focus-ring-visible",
+      "semantic-landmarks",
+      "screen-reader-labels"
+    ],
+    "leverage": "high",
+    "source": "WAI-ARIA First Rule",
+    "summary": "동작 실행에는 `<button type='button'>`, URL 이동에는 `<a href>`를 사용해 Tab 포커스, Enter/Space 실행, 우클릭 새 탭 열기, 스크린리더 역할을 공짜로 얻습니다.",
+    "why": "`<div onClick>`은 키보드로 접근도 안 되고 Enter/Space도 안 먹혀 수많은 접근성 결함을 만듭니다.",
+    "as_is": "<div onClick={toggle}>로 버튼을 만들어 키보드 Tab 진입과 Enter/Space 실행이 전혀 불가",
+    "to_be": "<button type='button' aria-pressed={...}> 사용으로 키보드·보조기술·브라우저 표준 완벽 지원",
+    "prompt": "Use native <button type='button'> for actions and <a href> for navigation — never clickable <div> or <span> elements."
+  },
+  {
+    "id": "screen-reader-labels",
+    "domain": "a11y",
+    "subdomain": "Screen Readers",
+    "term": "Accessible Names for Icon-Only Buttons (aria-label)",
+    "ko": "아이콘 전용 버튼 접근성 이름 (aria-label)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-a11y-control",
+    "tags": [
+      "aria-label",
+      "icon-button",
+      "screen-reader",
+      "아이콘버튼",
+      "접근성"
+    ],
+    "related_ids": [
+      "native-button-over-div",
+      "meaningful-link-text",
+      "wcag-form-labels"
+    ],
+    "leverage": "high",
+    "source": "WCAG 4.1.2 (Name, Role, Value)",
+    "summary": "텍스트 없이 돋보기·X·복사·재생 아이콘만 있는 버튼에는 반드시 구체적인 `aria-label`('모달 닫기', '자동 비교 재생')을 달고 내부 SVG에는 `aria-hidden='true'`를 붙입니다.",
+    "why": "aria-label 없는 아이콘 버튼은 스크린리더에 그저 '버튼, 버튼, 버튼'으로만 들려 조작이 불가능합니다.",
+    "as_is": "<button><XIcon /></button>만 있어 스크린리더가 무슨 버튼인지 알 수 없음",
+    "to_be": "<button aria-label='상세 모달 닫기'><XIcon aria-hidden='true' /></button>으로 명확히 전달",
+    "prompt": "Give every icon-only button a descriptive aria-label and mark decorative SVGs aria-hidden='true'."
+  },
+  {
+    "id": "heading-outline-order",
+    "domain": "a11y",
+    "subdomain": "Document Structure",
+    "term": "Logical Heading Hierarchy (h1 → h2 → h3)",
+    "ko": "논리적 제목 단계 (h1 → h2 → h3 순차)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-typography",
+    "tags": [
+      "headings",
+      "h1",
+      "outline",
+      "제목단계",
+      "문서구조"
+    ],
+    "related_ids": [
+      "semantic-landmarks",
+      "skip-to-content-link",
+      "weight-contrast-hierarchy"
+    ],
+    "leverage": "medium",
+    "source": "WCAG 1.3.1 / 2.4.6",
+    "summary": "글자 크기를 맞추려고 `<h1>` 다음 `<h4>`로 건너뛰지 않고, 문서 구조에 맞춰 h1 → h2 → h3 순서를 지키며 시각적 크기는 CSS 클래스로 조절합니다.",
+    "why": "스크린리더 사용자의 67%가 제목 목록(H 키)으로 페이지 전체 구조를 파악합니다.",
+    "as_is": "글자 크기가 예쁘다는 이유로 페이지에 h1이 없거나 h1 바로 아래에 h4를 사용함",
+    "to_be": "페이지당 단일 h1, 섹션 h2, 카드 제목 h3로 논리적 목차를 유지하고 크기는 Tailwind로 제어",
+    "prompt": "Maintain a sequential heading outline (single h1 -> h2 sections -> h3 cards) without skipping levels; control visual size via CSS classes."
+  },
+  {
+    "id": "keyboard-trap-prevention",
+    "domain": "a11y",
+    "subdomain": "Keyboard",
+    "term": "No Keyboard Traps & Predictable Tab Order",
+    "ko": "키보드 트랩 금지 및 논리적 Tab 순서",
+    "has_as_is_to_be": false,
+    "visual_archetype": "arch-a11y-control",
+    "tags": [
+      "keyboard-trap",
+      "tabindex",
+      "order",
+      "탭순서",
+      "키보드"
+    ],
+    "related_ids": [
+      "focus-return-on-close",
+      "clear-exit-escapes",
+      "focus-ring-visible"
+    ],
+    "leverage": "high",
+    "source": "WCAG 2.1.2 (No Keyboard Trap)",
+    "summary": "양수 `tabindex='1'` 같은 인위적 순서를 쓰지 않고 DOM 순서와 시각적 순서를 일치시키며, 어떤 위젯이나 모달에 들어가도 ESC/Tab으로 반드시 빠져나올 수 있게 보장합니다.",
+    "why": "시각 순서와 Tab 순서가 어긋나면 키보드 포커스가 화면 위아래로 텔레포트해 조작이 불가능합니다.",
+    "as_is": "CSS order와 양수 tabindex가 뒤섞여 Tab을 누를 때마다 포커스가 엉뚱한 구석으로 튐",
+    "to_be": "자연스러운 DOM 순서 유지(tabindex 0 또는 -1만 사용) + 모든 오버레이 ESC 탈출 보장",
+    "prompt": "Never use positive tabindex values; align DOM order with visual reading order and ensure every widget/dialog can be exited cleanly via Keyboard."
+  },
+  {
+    "id": "wcag-form-labels",
+    "domain": "a11y",
+    "subdomain": "Accessible Forms",
+    "term": "Programmatic Label & Error Binding (for / aria-describedby)",
+    "ko": "입력창-라벨-오류 프로그래밍 연결 (htmlFor / aria-describedby)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-form-input",
+    "tags": [
+      "htmlFor",
+      "aria-describedby",
+      "aria-invalid",
+      "폼접근성",
+      "스크린리더"
+    ],
+    "related_ids": [
+      "top-aligned-labels",
+      "inline-validation",
+      "error-summary-anchor"
+    ],
+    "leverage": "high",
+    "source": "WCAG 1.3.1 / 3.3.1",
+    "summary": "`<label htmlFor>`로 입력창을 연결하고, 오류 상태에서는 `aria-invalid='true'`와 `aria-describedby`로 오류 문구 ID를 묶어 포커스 시 오류 사유까지 자동으로 읽히게 합니다.",
+    "why": "라벨을 클릭해도 입력창에 포커스가 들어가며(클릭 면적 확대!), 보조기술도 오류 원인을 정확히 읽습니다.",
+    "as_is": "라벨이 단순 <span>이고 오류 메시지가 연결되지 않아 입력창에 포커스해도 오류 내용을 모름",
+    "to_be": "htmlFor 연결 + aria-invalid + aria-describedby로 클릭 면적 확장과 스크린리더 낭독 동시 해결",
+    "prompt": "Bind every form control programmatically via <label htmlFor>, set aria-invalid on errors, and link error text via aria-describedby."
+  },
+  {
+    "id": "aria-pressed-expanded",
+    "domain": "a11y",
+    "subdomain": "State Semantics",
+    "term": "Explicit Toggle & Disclosure ARIA States",
+    "ko": "토글·아코디언 상태 ARIA 명시 (aria-pressed / aria-expanded)",
+    "has_as_is_to_be": false,
+    "visual_archetype": "arch-a11y-control",
+    "tags": [
+      "aria-pressed",
+      "aria-expanded",
+      "aria-selected",
+      "상태속성",
+      "ARIA"
+    ],
+    "related_ids": [
+      "segmented-control-switching",
+      "accordion-smooth-height",
+      "native-button-over-div"
+    ],
+    "leverage": "medium",
+    "source": "WAI-ARIA Authoring Practices",
+    "summary": "AS-IS/TO-BE 토글이나 필터 버튼에는 `aria-pressed`, 아코디언에는 `aria-expanded`, 탭에는 `role='tab'` + `aria-selected`를 달아 시각적 상태 변화를 기계적으로도 전달합니다.",
+    "why": "색상만 바뀐 토글은 스크린리더에서 켜졌는지 꺼졌는지 알 수 없지만, aria-pressed는 정확히 '눌림/안 눌림'을 읽어줍니다.",
+    "as_is": "필터 토글 버튼이 켜져도 색상만 바뀔 뿐 ARIA 상태 속성이 전혀 없음",
+    "to_be": "토글에 aria-pressed, 탭에 role='tab' + aria-selected, 아코디언에 aria-expanded 정확히 바인딩",
+    "prompt": "Expose interactive state via ARIA: aria-pressed on toggle buttons, aria-selected on tabs, and aria-expanded on accordions/popovers."
+  },
+  {
+    "id": "text-resize-200",
+    "domain": "a11y",
+    "subdomain": "Zoom & Scaling",
+    "term": "200% Text Zoom Resilience (rem over px)",
+    "ko": "200% 텍스트 확대 대응 (rem 단위 사용)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-typography",
+    "tags": [
+      "rem",
+      "zoom",
+      "200%",
+      "확대대응",
+      "접근성"
+    ],
+    "related_ids": [
+      "overflow-containment",
+      "mobile-font-readability",
+      "portrait-landscape-resilience"
+    ],
+    "leverage": "medium",
+    "source": "WCAG 1.4.4 (Resize Text)",
+    "summary": "글자 크기를 `rem`으로 지정하고 카드에 고정 `height: 180px` 대신 `min-h`를 써서, 사용자가 브라우저 글자 크기를 200%로 키워도 글자가 잘리거나 겹치지 않게 합니다.",
+    "why": "노안이나 저시력 사용자는 시스템 글꼴을 크게 키워 쓰므로, 고정 높이 카드는 글자가 밖으로 넘쳐 깨집니다.",
+    "as_is": "카드에 h-[200px] overflow-hidden을 고정해 글자를 150% 키우면 설명과 버튼이 잘려 사라짐",
+    "to_be": "rem 단위 타이포 + min-h 기반 유연한 컨테이너로 200% 확대에서도 깔끔하게 흐름 유지",
+    "prompt": "Use rem typography units and min-height (never fixed height + overflow-hidden on text cards) so layouts stay readable at 200% text zoom."
+  },
+  {
+    "id": "accessible-modal-attributes",
+    "domain": "a11y",
+    "subdomain": "Dialogs",
+    "term": "Semantic Dialog Role (role='dialog' & aria-modal)",
+    "ko": "모달 접근성 역할 (role='dialog', aria-modal='true')",
+    "has_as_is_to_be": false,
+    "visual_archetype": "arch-modal-overlay",
+    "tags": [
+      "dialog",
+      "aria-modal",
+      "aria-labelledby",
+      "모달접근성",
+      "ARIA"
+    ],
+    "related_ids": [
+      "focus-return-on-close",
+      "clear-exit-escapes",
+      "keyboard-trap-prevention"
+    ],
+    "leverage": "high",
+    "source": "WAI-ARIA Dialog Pattern",
+    "summary": "모달 컨테이너에 `role='dialog'`, `aria-modal='true'`, `aria-labelledby='modal-title'`을 지정해 스크린리더가 뒷배경을 무시하고 모달 제목부터 명확히 읽게 합니다.",
+    "why": "시각적으로는 모달이 떴지만 보조기술이 뒤 배경 본문을 계속 읽어 내려가는 혼란을 방지합니다.",
+    "as_is": "일반 <div>로 모달을 만들어 스크린리더가 모달이 열린 사실과 제목을 인지하지 못함",
+    "to_be": "role='dialog' + aria-modal='true' + aria-labelledby + ESC 닫기 + 포커스 복귀 완비",
+    "prompt": "Give every modal role='dialog', aria-modal='true', and aria-labelledby pointing to its visible title heading."
+  },
+  {
+    "id": "keyboard-drag-alternative",
+    "domain": "a11y",
+    "subdomain": "Motor Accessibility",
+    "term": "Single-Click Alternative for Drag Gestures",
+    "ko": "드래그 제스처의 단일 클릭·키보드 대안",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-a11y-control",
+    "tags": [
+      "wcag-2.2",
+      "dragging",
+      "motor",
+      "드래그대안",
+      "운동접근성"
+    ],
+    "related_ids": [
+      "drag-handle-feedback",
+      "range-slider-with-inputs",
+      "swipe-row-actions"
+    ],
+    "leverage": "medium",
+    "source": "WCAG 2.2 (2.5.7 Dragging Movements)",
+    "summary": "순서 변경 드래그, 슬라이더, 스와이프처럼 끌기 동작이 필요한 모든 UI에 위/아래 이동 버튼이나 직접 클릭·입력 대안을 함께 제공합니다.",
+    "why": "손 떨림이 있는 사용자, 트랙패드 사용자, 키보드 사용자 모두 드래그 없이 동일한 작업을 완수할 수 있습니다.",
+    "as_is": "전후 비교를 오직 슬라이더 드래그로만 조작하게 되어 키보드·한 손 사용자가 조작 불가",
+    "to_be": "명시적 [AS-IS] [TO-BE] 클릭 버튼과 키보드 전환을 기본 제공해 1클릭으로 완벽 조작",
+    "prompt": "Satisfy WCAG 2.5.7 by providing single-click / keyboard button alternatives for every dragging, sliding, or swiping interaction."
+  },
+  {
+    "id": "alt-text-meaningful",
+    "domain": "a11y",
+    "subdomain": "Media",
+    "term": "Purposeful Alt Text vs Decorative alt=''",
+    "ko": "정보성 이미지 대체텍스트 vs 장식용 alt=''",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-a11y-control",
+    "tags": [
+      "alt-text",
+      "images",
+      "screen-reader",
+      "대체텍스트",
+      "이미지접근성"
+    ],
+    "related_ids": [
+      "screen-reader-labels",
+      "semantic-landmarks",
+      "status-color-redundancy"
+    ],
+    "leverage": "medium",
+    "source": "WCAG 1.1.1 (Non-text Content)",
+    "summary": "의미를 전달하는 다이어그램·사진에는 핵심 내용을 담은 alt 텍스트를 넣고, 순수 장식 아이콘·배경 SVG에는 `alt=''` 또는 `aria-hidden='true'`를 넣어 소음을 없앱니다.",
+    "why": "장식 아이콘에 alt를 빼먹으면 스크린리더가 파일명('icon_arrow_v2_final.svg')을 그대로 읽어버립니다.",
+    "as_is": "장식 SVG에 aria-hidden이 없거나 정보 이미지에 'image1.png' 같은 무의미한 alt가 들어감",
+    "to_be": "장식 그래픽은 aria-hidden='true', 정보성 그래픽은 핵심 메시지를 담은 간결한 alt 제공",
+    "prompt": "Provide concise, meaning-focused alt text for informative visuals and explicitly hide decorative icons/SVGs with alt='' or aria-hidden='true'."
+  },
+  {
+    "id": "high-contrast-mode-borders",
+    "domain": "a11y",
+    "subdomain": "Visual Contrast",
+    "term": "Transparent Border Trick for Forced Colors Mode",
+    "ko": "강제 고대비 모드 대응 투명 테두리 기법",
+    "has_as_is_to_be": false,
+    "visual_archetype": "arch-a11y-control",
+    "tags": [
+      "forced-colors",
+      "high-contrast",
+      "windows",
+      "고대비모드",
+      "테두리"
+    ],
+    "related_ids": [
+      "hairline-border",
+      "focus-ring-visible",
+      "wcag-contrast-ratio"
+    ],
+    "leverage": "medium",
+    "source": "Windows High Contrast / Forced Colors",
+    "summary": "배경색만으로 구분되는 버튼이나 카드에도 `border border-transparent`를 넣어두면, Windows 고대비(Forced Colors) 모드에서 배경색이 제거돼도 테두리가 자동 표시되어 버튼 경계가 살아남습니다.",
+    "why": "고대비 모드에서는 box-shadow와 배경색이 사라지므로 border가 없으면 버튼이 일반 텍스트처럼 보입니다.",
+    "as_is": "배경색과 그림자만으로 만든 버튼이 Windows 고대비 모드에서 테두리가 사라져 버튼인지 안 보임",
+    "to_be": "border border-transparent 또는 1px border를 기본 부여해 고대비 모드에서도 선명한 버튼 윤곽 유지",
+    "prompt": "Include at least a 1px border (or border-transparent) on buttons and cards so boundaries remain visible in OS Forced Colors / High Contrast modes."
+  },
+  {
+    "id": "inclusive-motion-controls",
+    "domain": "a11y",
+    "subdomain": "Cognitive A11y",
+    "term": "Pause/Stop Control for Any Moving Content",
+    "ko": "자동 움직임 콘텐츠 일시정지 제어",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-a11y-control",
+    "tags": [
+      "wcag-2.2.2",
+      "pause",
+      "cognitive",
+      "일시정지",
+      "인지접근성"
+    ],
+    "related_ids": [
+      "auto-play-toggle-control",
+      "reduced-motion",
+      "user-control-freedom"
+    ],
+    "leverage": "medium",
+    "source": "WCAG 2.2.2 (Pause, Stop, Hide)",
+    "summary": "5초 이상 자동으로 움직이거나 바뀌는 캐러셀·티커·데모 애니메이션에는 반드시 사용자가 즉시 멈출 수 있는 일시정지 버튼을 제공합니다.",
+    "why": "ADHD나 읽기 어려움이 있는 사용자는 시야 구석에서 계속 움직이는 요소 때문에 글을 읽지 못합니다.",
+    "as_is": "멈춤 버튼 없이 무한 자동 슬라이드되는 배너 때문에 옆의 설명을 읽을 수 없음",
+    "to_be": "자동 재생은 기본 OFF, 사용자가 ▶ 눌렀을 때만 재생되며 ⏸로 즉시 정지 가능",
+    "prompt": "Never run unstoppable auto-playing carousels or animations; default to static/manual control and provide a visible Pause/Stop button for any auto-cycling demo."
+  },
+  {
+    "id": "error-identification-non-color",
+    "domain": "a11y",
+    "subdomain": "Visual Contrast",
+    "term": "Multi-Cue Error Indication (Icon + Border + Text)",
+    "ko": "다중 단서 오류 표시 (아이콘 + 테두리 + 문구)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-form-input",
+    "tags": [
+      "error",
+      "colorblind",
+      "wcag",
+      "다중단서",
+      "오류표시"
+    ],
+    "related_ids": [
+      "status-color-redundancy",
+      "inline-validation",
+      "wcag-form-labels"
+    ],
+    "leverage": "high",
+    "source": "WCAG 1.4.1 / 3.3.1",
+    "summary": "입력 오류 시 입력창 테두리만 빨갛게 바꾸지 않고, 느낌표 아이콘 + 구체적 텍스트 오류 메시지 + aria-invalid를 함께 표시합니다.",
+    "why": "색각 이상 사용자는 빨간 테두리 변화만으로는 어떤 필드에 오류가 났는지 구분할 수 없습니다.",
+    "as_is": "오류가 난 이메일 입력창의 테두리 색만 빨간색으로 바뀌고 아이콘도 문구도 없음",
+    "to_be": "붉은 테두리 + 경고 아이콘(!) + '올바른 이메일 형식을 입력해 주세요' 텍스트 3중 표시",
+    "prompt": "Indicate field errors with three cues simultaneously: border/accent color, an alert icon, and concise helper text linked via aria-describedby."
+  },
+  {
+    "id": "focus-not-obscured",
+    "domain": "a11y",
+    "subdomain": "Keyboard",
+    "term": "Focus Not Obscured by Sticky Headers (scroll-margin-top)",
+    "ko": "고정 헤더에 의한 포커스 가림 방지 (scroll-margin-top)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-a11y-control",
+    "tags": [
+      "scroll-margin-top",
+      "sticky",
+      "wcag-2.2",
+      "포커스가림방지",
+      "고정헤더"
+    ],
+    "related_ids": [
+      "sticky-header",
+      "focus-ring-visible",
+      "skip-to-content-link"
+    ],
+    "leverage": "medium",
+    "source": "WCAG 2.2 (2.4.11 Focus Not Obscured)",
+    "summary": "상단 고정 헤더(sticky header)가 있을 때 앵커 점프나 Tab 이동으로 포커스된 요소가 헤더 밑으로 반쯤 가려지지 않도록 `scroll-margin-top`을 넉넉히 지정합니다.",
+    "why": "WCAG 2.2 신규 필수 기준이며, 목차 링크를 눌렀을 때 제목이 고정 헤더 뒤에 숨는 불편도 함께 해결합니다.",
+    "as_is": "목차 클릭이나 Shift+Tab 이동 시 대상 제목과 입력창이 상단 고정 헤더 뒤에 가려져 안 보임",
+    "to_be": "섹션과 포커스 대상에 scroll-mt-24(96px)를 적용해 항상 고정 헤더 아래에 온전히 노출",
+    "prompt": "Apply scroll-margin-top (e.g., scroll-mt-24) on anchor sections and focusable cards so sticky headers never obscure focused elements (WCAG 2.4.11)."
+  },
+  {
+    "id": "lang-attribute-precision",
+    "domain": "a11y",
+    "subdomain": "Localization",
+    "term": "Accurate Document & Inline lang Attributes",
+    "ko": "문서 및 외국어 인라인 lang 속성 명시",
+    "has_as_is_to_be": false,
+    "visual_archetype": "arch-a11y-control",
+    "tags": [
+      "lang",
+      "korean",
+      "screen-reader",
+      "언어속성",
+      "발음"
+    ],
+    "related_ids": [
+      "korean-word-break",
+      "semantic-landmarks",
+      "screen-reader-labels"
+    ],
+    "leverage": "medium",
+    "source": "WCAG 3.1.1 / 3.1.2",
+    "summary": "`<html lang='ko'>`를 정확히 선언하고 영문 용어 블록에는 필요시 `lang='en'`을 지정해 스크린리더가 한국어와 영문을 올바른 음성 엔진과 발음으로 읽게 합니다.",
+    "why": "기본 템플릿의 `lang='en'`을 그대로 두면 한국어 사이트를 영어 발음 엔진이 엉망으로 읽고 한글 폰트 폴백도 깨집니다.",
+    "as_is": "Vite 기본 템플릿의 <html lang='en'>을 방치해 스크린리더와 한글 글리프 렌더링이 어긋남",
+    "to_be": "<html lang='ko'> 선언 + 영문 전문 용어/프롬프트 블록에 명확한 언어 구조 유지",
+    "prompt": "Set <html lang='ko'> for Korean apps (and lang='en' on distinct English passages where helpful) so screen readers and CJK font fallback behave accurately."
+  },
+  {
+    "id": "target-size-spacing-wcag",
+    "domain": "a11y",
+    "subdomain": "Motor Accessibility",
+    "term": "WCAG 2.2 Minimum Target Size & Spacing",
+    "ko": "WCAG 2.2 최소 타겟 크기·간격 준수",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-mobile-touch",
+    "tags": [
+      "wcag-2.2",
+      "target-size",
+      "motor",
+      "타겟크기",
+      "오클릭방지"
+    ],
+    "related_ids": [
+      "touch-target-44px",
+      "fitts-law",
+      "mobile-single-cta-focus"
+    ],
+    "leverage": "medium",
+    "source": "WCAG 2.2 (2.5.8 Target Size Minimum)",
+    "summary": "데스크톱에서도 초소형 컨트롤은 최소 24×24px(권장 36~44px) 이상의 클릭 영역 또는 충분한 간격을 확보해 손 떨림·마우스 미끄러짐 오클릭을 막습니다.",
+    "why": "페이지네이션 숫자나 태그 삭제(×) 버튼이 12px로 빽빽하게 붙어 있으면 데스크톱에서도 오클릭이 잦습니다.",
+    "as_is": "태그 칩 안의 × 삭제 버튼이 10×10px라 지우려다 자꾸 카드 본문을 잘못 클릭함",
+    "to_be": "최소 28~44px 패딩 클릭 영역과 8px 간격 확보로 누구나 정확히 원클릭 조작",
+    "prompt": "Meet WCAG 2.5.8 target size requirements (>=24px minimum, 36–44px preferred) with clear spacing around small controls like chip dismiss (×) buttons."
+  },
+  {
+    "id": "readable-code-contrast",
+    "domain": "a11y",
+    "subdomain": "Developer UI",
+    "term": "High-Contrast Prompt & Code Snippet Blocks",
+    "ko": "고대비 프롬프트·코드 스니펫 가독성",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-color-contrast",
+    "tags": [
+      "code-block",
+      "prompt",
+      "contrast",
+      "코드가독성",
+      "프롬프트박스"
+    ],
+    "related_ids": [
+      "wcag-contrast-ratio",
+      "monospace-code-ids",
+      "copy-to-clipboard"
+    ],
+    "leverage": "medium",
+    "source": "Developer Documentation UX",
+    "summary": "복사할 프롬프트나 코드 블록에서 흐릿한 회색 구문 강조 대신 7:1 이상의 선명한 대비(예: slate-900 배경 위 slate-100, 또는 slate-50 배경 위 slate-800)를 유지합니다.",
+    "why": "코드나 프롬프트는 한 글자라도 정확히 읽어야 하므로 장식적 저대비 파스텔 텍스트는 금물입니다.",
+    "as_is": "회색 배경 위에 연한 회색 이탤릭 프롬프트 텍스트가 놓여 읽기 힘듦",
+    "to_be": "명확한 표면 대비(bg-slate-900 text-slate-100 또는 bg-slate-50 text-slate-800 + 1px border)로 또렷하게 표시",
+    "prompt": "Render copyable prompt and code snippets at high contrast (>=7:1) with clean monospace/readable typography and a dedicated Copy button."
+  },
+  {
+    "id": "accessible-tabs-keyboard",
+    "domain": "a11y",
+    "subdomain": "Keyboard",
+    "term": "WAI-ARIA Tablist Arrow-Key Navigation",
+    "ko": "탭 목록 방향키(←/→) 키보드 탐색",
+    "has_as_is_to_be": false,
+    "visual_archetype": "arch-a11y-control",
+    "tags": [
+      "tablist",
+      "arrow-keys",
+      "roving-tabindex",
+      "탭키보드",
+      "ARIA"
+    ],
+    "related_ids": [
+      "aria-pressed-expanded",
+      "active-nav-indicator",
+      "keyboard-trap-prevention"
+    ],
+    "leverage": "medium",
+    "source": "WAI-ARIA Tabs Pattern",
+    "summary": "도메인 탭 바에 `role='tablist'`와 `role='tab'`을 부여해 마우스 없이도 키보드 좌우 방향키(또는 Tab/Enter)로 12개 도메인을 매끄럽게 오갈 수 있게 합니다.",
+    "why": "키보드 사용자에게 직관적이고 표준화된 탭 전환 경험을 제공합니다.",
+    "as_is": "탭이 일반 div로 구현되어 키보드 포커스나 방향키 이동이 전혀 작동하지 않음",
+    "to_be": "시맨틱 role='tablist' / role='tab' + aria-selected + 키보드 탐색 지원",
+    "prompt": "Implement category tab bars with role='tablist', role='tab', aria-selected, and crisp keyboard focus states."
+  },
+  {
+    "id": "cognitive-a11y-chunking",
+    "domain": "a11y",
+    "subdomain": "Cognitive A11y",
+    "term": "Predictable Card Anatomy for Cognitive Ease",
+    "ko": "예측 가능한 반복 카드 해부학 (인지 접근성)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-grid-spacing",
+    "tags": [
+      "cognitive",
+      "consistency",
+      "card-anatomy",
+      "인지접근성",
+      "패턴일관성"
+    ],
+    "related_ids": [
+      "millers-law",
+      "jakobs-law",
+      "subgrid-alignment"
+    ],
+    "leverage": "high",
+    "source": "W3C COGA (Cognitive Accessibility)",
+    "summary": "카탈로그의 모든 360개 카드가 동일한 위치 순서(①도메인·제목 → ②동적 그래픽 스테이지 + AS-IS/TO-BE 토글 → ③요약 → ④프롬프트 복사)를 유지해 학습 부담을 0으로 만듭니다.",
+    "why": "첫 카드 1장만 이해하면 나머지 359장을 눈으로 훑는 속도가 기하급수적으로 빨라집니다.",
+    "as_is": "카드마다 버튼 위치와 설명 순서가 제각각이라 매 카드마다 눈이 새로 헤맴",
+    "to_be": "전 카드 동일한 4단 해부학(헤더 → 인터랙티브 무대 → 요약/비교 → 프롬프트 복사)으로 즉각 습득",
+    "prompt": "Keep card anatomy strictly consistent across every item in a catalog (header -> interactive visual stage -> concise takeaway -> copyable prompt bar) to minimize cognitive effort."
+  },
+  {
+    "id": "no-sensory-only-instructions",
+    "domain": "a11y",
+    "subdomain": "Inclusive Copy",
+    "term": "Non-Sensory Instructions (Avoid 'Click the Green Button on the Right')",
+    "ko": "위치·색상 단독 지시 금지 ('오른쪽 초록 버튼' 금지)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-microcopy",
+    "tags": [
+      "wcag-1.3.3",
+      "sensory",
+      "responsive",
+      "포용카피",
+      "접근성"
+    ],
+    "related_ids": [
+      "status-color-redundancy",
+      "meaningful-link-text",
+      "action-oriented-cta"
+    ],
+    "leverage": "medium",
+    "source": "WCAG 1.3.3 (Sensory Characteristics)",
+    "summary": "'오른쪽 위의 파란 버튼을 누르세요'처럼 위치나 색상만으로 안내하면 모바일(아래로 내려감)이나 색각 이상·스크린리더 사용자에게 틀린 안내가 되므로 버튼의 실제 이름('프롬프트 복사 버튼을 누르세요')으로 지시합니다.",
+    "why": "반응형 레이아웃에서는 '오른쪽'이 모바일에서 '아래쪽'으로 바뀌기 때문입니다.",
+    "as_is": "'우측의 파란 동그라미를 눌러 시작하세요' (모바일에서는 아래에 있고 색약에겐 안 보임)",
+    "to_be": "'[AS-IS / TO-BE] 토글을 눌러 변화를 비교해 보세요'처럼 실제 라벨명으로 명확히 지시",
+    "prompt": "Refer to controls by their visible label ('프롬프트 복사 버튼') rather than position or color alone ('the green button on the right')."
+  },
+  {
+    "id": "sr-only-context",
+    "domain": "a11y",
+    "subdomain": "Screen Readers",
+    "term": "Visually Hidden Context (.sr-only)",
+    "ko": "시각적 숨김 보조 컨텍스트 (.sr-only)",
+    "has_as_is_to_be": false,
+    "visual_archetype": "arch-a11y-control",
+    "tags": [
+      "sr-only",
+      "screen-reader",
+      "context",
+      "보조텍스트",
+      "ARIA"
+    ],
+    "related_ids": [
+      "screen-reader-labels",
+      "skip-to-content-link",
+      "skeleton-accessibility"
+    ],
+    "leverage": "medium",
+    "source": "Accessible Web Patterns",
+    "summary": "화면에서는 아이콘과 숫자('360')만으로 충분히 깔끔하지만 음성으로만 들으면 맥락이 부족한 곳에 `.sr-only` 텍스트('총 용어 개수')를 덧붙여 시각 간결성과 음성 명확성을 동시에 얻습니다.",
+    "why": "화면을 지저분하게 만들지 않으면서 스크린리더 경험을 완벽하게 끌어올리는 핵심 도구입니다.",
+    "as_is": "카드마다 똑같이 '복사' 버튼만 읽혀 스크린리더가 어떤 용어의 프롬프트를 복사하는지 모름",
+    "to_be": "'프롬프트 복사' + <span class='sr-only'>(레이아웃 시프트 방지)</span>로 정확한 대상 전달",
+    "prompt": "Use .sr-only text to disambiguate repeated card actions (e.g., '프롬프트 복사 <span class=sr-only>— No Layout Shift</span>') without adding visual clutter."
+  },
+  {
+    "id": "print-friendly-a11y",
+    "domain": "a11y",
+    "subdomain": "Inclusivity",
+    "term": "No-Color / Low-Vision Print & High-Light Resilience",
+    "ko": "저시력·야외 고조도 환경 가독 내성",
+    "has_as_is_to_be": false,
+    "visual_archetype": "arch-color-contrast",
+    "tags": [
+      "sunlight",
+      "contrast",
+      "inclusivity",
+      "야외가독성",
+      "포용설계"
+    ],
+    "related_ids": [
+      "wcag-contrast-ratio",
+      "three-tier-text-contrast",
+      "status-color-redundancy"
+    ],
+    "leverage": "medium",
+    "source": "Microsoft Inclusive Design (Situational)",
+    "summary": "장애는 영구적 장애뿐 아니라 '밝은 야외에서 폰을 보는 상황적 제약'까지 포함하므로, 충분한 대비·굵기·크기를 지켜 모든 환경에서 편안하게 읽히게 합니다.",
+    "why": "포용적 접근성 설계(Curb-Cut Effect)는 결국 비장애인을 포함한 모든 사용자의 일상 편의성을 높입니다.",
+    "as_is": "어두운 실내 맥북에서만 예쁘고 밝은 야외 스마트폰에서는 글자와 경계가 전혀 안 보임",
+    "to_be": "AA+ 대비, 선명한 1px 경계, 14px+ 본문으로 밝은 야외·이동 중에도 완벽한 가독성",
+    "prompt": "Design for situational impairments too (bright sunlight, one-handed commuting) via WCAG AA contrast, clear hairlines, and >=14px mobile copy."
+  },
+  {
+    "id": "accessible-svg-graphics",
+    "domain": "a11y",
+    "subdomain": "Graphics",
+    "term": "Accessible Interactive Demo Stage Labeling",
+    "ko": "인터랙티브 그래픽 데모 영역 접근성 라벨링",
+    "has_as_is_to_be": false,
+    "visual_archetype": "arch-a11y-control",
+    "tags": [
+      "demo",
+      "role-region",
+      "a11y",
+      "데모접근성",
+      "그래픽"
+    ],
+    "related_ids": [
+      "alt-text-meaningful",
+      "aria-live-region",
+      "aria-pressed-expanded"
+    ],
+    "leverage": "medium",
+    "source": "Interactive Docs A11y",
+    "summary": "미니 UI 목업(AS-IS/TO-BE 데모) 내부의 가짜 버튼들이 키보드 Tab 순서를 어지럽히지 않도록 적절히 격리하거나 `role='region'` + 현재 모드 설명을 제공합니다.",
+    "why": "360개 카드 속 가짜 목업 버튼까지 전부 Tab에 걸리면 키보드 탐색이 끝없이 막혀버립니다.",
+    "as_is": "카드 1장 안의 장식 목업 버튼 5개가 전부 Tab 순서에 걸려 다음 카드로 넘어가기 힘듦",
+    "to_be": "실제 조작 컨트롤(AS-IS/TO-BE 토글, 복사, 상세)만 깔끔히 Tab에 노출하고 장식 목업은 정돈",
+    "prompt": "Keep keyboard Tab stops clean by ensuring decorative mini-UI mockup internals don't create hundreds of redundant Tab stops while keeping the AS-IS/TO-BE toggle fully accessible."
+  },
+  {
+    "id": "error-prevention-reversible",
+    "domain": "a11y",
+    "subdomain": "Error Prevention",
+    "term": "Reversible / Checked / Confirmed Actions (WCAG 3.3.4)",
+    "ko": "중요 제출의 취소·검토·확인 보장 (WCAG 3.3.4)",
+    "has_as_is_to_be": false,
+    "visual_archetype": "arch-modal-overlay",
+    "tags": [
+      "wcag-3.3.4",
+      "error-prevention",
+      "checkout",
+      "오류예방",
+      "안전"
+    ],
+    "related_ids": [
+      "destructive-confirmation",
+      "undo-toast",
+      "preserve-form-on-error"
+    ],
+    "leverage": "medium",
+    "source": "WCAG 3.3.4 (Error Prevention)",
+    "summary": "금융·법적·데이터 삭제 작업은 ①취소 가능(Reversible) ②입력 오류 검사(Checked) ③최종 검토·확인(Confirmed) 중 최소 하나 이상을 반드시 제공합니다.",
+    "why": "인지·운동 실수가 돌이킬 수 없는 금전·데이터 손실로 직결되는 것을 시스템 차원에서 방어합니다.",
+    "as_is": "결제·삭제 버튼 1번 클릭으로 검토도 취소도 없이 즉시 돌이킬 수 없이 실행됨",
+    "to_be": "최종 요약 검토 단계 또는 실행 취소(Undo) 유예 기간을 반드시 결합",
+    "prompt": "Protect legal, financial, and data-deleting submissions with at least one WCAG 3.3.4 safeguard: reversibility (Undo), validation check, or explicit review summary."
+  },
+  {
+    "id": "plain-language-readability",
+    "domain": "a11y",
+    "subdomain": "Cognitive A11y",
+    "term": "Short Concrete Sentences for Cognitive Clarity",
+    "ko": "인지 부하를 낮추는 짧고 구체적인 문장",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-microcopy",
+    "tags": [
+      "plain-language",
+      "cognitive",
+      "concise",
+      "쉬운문장",
+      "인지접근성"
+    ],
+    "related_ids": [
+      "write-plain-copy",
+      "delete-extra-text",
+      "scannability"
+    ],
+    "leverage": "medium",
+    "source": "WCAG 3.1.5 / Plain Language",
+    "summary": "한 문장에 절이 3~4개 꼬인 장문 대신, 주어+동사가 분명한 1~2문장으로 핵심을 전달해 집중력이 분산된 상황에서도 단번에 이해되게 합니다.",
+    "why": "짧고 단단한 문장은 비원어민, 피로한 실무자, 모바일 사용자 모두의 이해 속도를 높입니다.",
+    "as_is": "관계절이 4번 이어진 120자짜리 학술적 한 문장으로 개념을 설명해 읽다 지침",
+    "to_be": "핵심 정의 1문장 + 실무 이유 1문장으로 명쾌하게 분리해 3초 만에 이해 완료",
+    "prompt": "Keep explanations to 1–2 crisp, concrete sentences in active voice to maximize cognitive accessibility."
+  }
+]

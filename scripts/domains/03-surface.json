@@ -1,0 +1,842 @@
+[
+  {
+    "id": "semantic-color-tokens",
+    "domain": "surface",
+    "subdomain": "Color System",
+    "term": "Semantic Color Tokens",
+    "ko": "의미 기반 색상 토큰",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-color-contrast",
+    "tags": [
+      "tokens",
+      "color",
+      "semantic",
+      "디자인토큰",
+      "색상체계"
+    ],
+    "related_ids": [
+      "60-30-10-color-rule",
+      "tinted-neutrals",
+      "dark-mode-elevation"
+    ],
+    "leverage": "high",
+    "source": "W3C Design Tokens / Material 3",
+    "summary": "blue-500, gray-200 같은 원시 색상명 대신 surface-canvas, text-primary, border-subtle, status-danger 같은 역할 이름으로 색상을 추상화합니다.",
+    "why": "역할 토큰을 쓰면 다크모드 전환과 브랜드 리테마가 자동화되고 AI가 엉뚱한 원색을 찍어내는 실수가 사라집니다.",
+    "as_is": "컴포넌트마다 #2563EB, #E5E7EB가 하드코딩되어 다크모드·상태 일관성이 무너짐",
+    "to_be": "surface-primary, text-muted, accent-primary, status-warning 등 의미 토큰으로 일관 적용",
+    "prompt": "Use semantic color tokens (surface-canvas, surface-card, text-primary, text-muted, border-subtle, status-danger) instead of raw hardcoded hex colors."
+  },
+  {
+    "id": "60-30-10-color-rule",
+    "domain": "surface",
+    "subdomain": "Color Balance",
+    "term": "60-30-10 Color Ratio",
+    "ko": "60-30-10 색상 배분 법칙",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-color-contrast",
+    "tags": [
+      "color-ratio",
+      "accent",
+      "balance",
+      "배색비율",
+      "절제"
+    ],
+    "related_ids": [
+      "semantic-color-tokens",
+      "visual-anchor",
+      "badges-for-exceptions"
+    ],
+    "leverage": "high",
+    "source": "Color Theory / UI Craft",
+    "summary": "화면의 60%는 중립 배경, 30%는 보조 표면/텍스트, 오직 10% 이하만 브랜드 액센트 색상으로 제한해 시선 피로를 막고 CTA를 돋보이게 합니다.",
+    "why": "액센트 색상을 사방에 칠하면 정작 눌러야 할 프라이머리 버튼이 묻혀버립니다.",
+    "as_is": "헤더, 카드 배경, 아이콘, 테두리 모두 강한 브랜드 원색을 써서 눈이 피로하고 CTA가 안 띔",
+    "to_be": "중립 캔버스·카드 90% 위에 프라이머리 CTA와 활성 탭 10%만 선명한 액센트 컬러 배치",
+    "prompt": "Follow the 60-30-10 color balance: ~60% neutral canvas, ~30% secondary surfaces/text, and <=10% saturated accent reserved strictly for primary CTAs and active states."
+  },
+  {
+    "id": "tinted-neutrals",
+    "domain": "surface",
+    "subdomain": "Color Craft",
+    "term": "Tinted Neutrals (Avoiding Pure #000/#808080)",
+    "ko": "미세 채도 중립색 (Tinted Neutrals)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-color-contrast",
+    "tags": [
+      "neutral",
+      "slate",
+      "tint",
+      "무채색",
+      "세련됨"
+    ],
+    "related_ids": [
+      "three-tier-text-contrast",
+      "figure-ground-separation",
+      "dark-mode-elevation"
+    ],
+    "leverage": "high",
+    "source": "Refactoring UI / Tailwind Slate",
+    "summary": "무미건조한 순수 회색(#888)과 순수 검정(#000) 대신 브랜드 색조를 3~8% 섞은 쿨그레이(Slate)나 웜그레이(Stone)를 사용합니다.",
+    "why": "미세한 색온도가 섞인 중립색은 브랜드 컬러와 조화롭게 어우러져 화면을 훨씬 고급스럽게 만듭니다.",
+    "as_is": "차갑고 죽어 보이는 순수 회색(#808080)과 날카로운 순수 검정(#000)이 브랜드 색과 겉돎",
+    "to_be": "푸른 기가 감도는 Slate(#0F172A, #475569, #F8FAFC) 계열로 자연스럽고 조화로운 표면 완성",
+    "prompt": "Use subtly tinted neutrals (e.g., Slate cool-grays or Stone warm-grays) instead of pure #000000 or flat #808080 for surfaces, borders, and body text."
+  },
+  {
+    "id": "surface-elevation-layers",
+    "domain": "surface",
+    "subdomain": "Elevation",
+    "term": "Layered Surface Elevation",
+    "ko": "표면 고도(Elevation) 계층",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-elevation-surface",
+    "tags": [
+      "elevation",
+      "depth",
+      "z-axis",
+      "고도",
+      "레이어"
+    ],
+    "related_ids": [
+      "figure-ground-separation",
+      "soft-layered-shadows",
+      "dark-mode-elevation"
+    ],
+    "leverage": "high",
+    "source": "Material Design 3",
+    "summary": "캔버스(0) → 카드(1) → 드롭다운/팝오버(2) → 모달(3) 순으로 Z축 높이에 따라 배경 명도·테두리·그림자를 단계적으로 차별화합니다.",
+    "why": "깊이감이 일관되면 사용자는 어떤 요소가 현재 화면 위에 떠서 조작을 기다리는지 직관적으로 이해합니다.",
+    "as_is": "드롭다운 메뉴가 뒤의 카드와 배경색·테두리가 같아 경계가 뭉개지고 떠 보이지 않음",
+    "to_be": "고도에 따라 배경 밝기와 미세 그림자·테두리를 단계화해 팝오버와 모달이 명확히 분리됨",
+    "prompt": "Define a 4-level elevation hierarchy (canvas, card, popover, modal) using graduated surface lightness, subtle hairlines, and soft shadows."
+  },
+  {
+    "id": "soft-layered-shadows",
+    "domain": "surface",
+    "subdomain": "Shadows",
+    "term": "Multi-Layered Ambient + Key Shadows",
+    "ko": "다중 레이어 소프트 그림자",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-elevation-surface",
+    "tags": [
+      "shadow",
+      "box-shadow",
+      "ambient",
+      "그림자",
+      "입체감"
+    ],
+    "related_ids": [
+      "surface-elevation-layers",
+      "hairline-border",
+      "critique-delete-more"
+    ],
+    "leverage": "high",
+    "source": "Josh Comeau / CSS Shadows",
+    "summary": "칙칙한 단일 검정 그림자 대신, 가까운 키 그림자(작고 선명)와 먼 환경 그림자(넓고 투명)를 2~3겹 쌓아 자연광처럼 부드러운 입체감을 만듭니다.",
+    "why": "기본 CSS `0 4px 10px rgba(0,0,0,0.25)`는 카드를 지저분하게 오염시키지만 다중 저불투명 그림자는 깨끗합니다.",
+    "as_is": "어둡고 탁한 단일 box-shadow가 카드 주변을 회색 얼룩처럼 지저분하게 만듦",
+    "to_be": "0 1px 2px(접촉) + 0 8px 24px(확산) 2중 저불투명 틴트 그림자로 매끄러운 부유감 구현",
+    "prompt": "Replace muddy single-layer shadows with subtle multi-layered shadows (a tight 1–2px contact shadow + a soft diffused ambient shadow at 4–8% opacity)."
+  },
+  {
+    "id": "hairline-border",
+    "domain": "surface",
+    "subdomain": "Borders",
+    "term": "Subtle 1px Hairline Borders",
+    "ko": "저대비 1px 헤어라인 테두리",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-elevation-surface",
+    "tags": [
+      "border",
+      "hairline",
+      "subtle",
+      "테두리",
+      "경계선"
+    ],
+    "related_ids": [
+      "divider-hairline",
+      "no-colored-left-borders",
+      "concentric-border-radius"
+    ],
+    "leverage": "high",
+    "source": "Linear / Vercel Design",
+    "summary": "카드의 경계를 진한 회색 2px 선 대신 6~10% 불투명도의 1px 헤어라인(예: border-slate-200/80)으로 처리해 경계는 유지하되 시각 소음을 없앱니다.",
+    "why": "진한 테두리는 화면을 '감옥 창살'처럼 답답하게 만들지만, 헤어라인은 콘텐츠를 돋보이게 받쳐줍니다.",
+    "as_is": "모든 카드와 입력창에 진한 #999 2px 테두리가 둘러져 화면이 딱딱하고 무거움",
+    "to_be": "1px border-slate-200/80과 부드러운 배경 대비로 가볍고 정밀한 경계선 형성",
+    "prompt": "Use crisp 1px low-contrast hairline borders (e.g., slate-200/80 on light, white/10 on dark) instead of thick dark outlines."
+  },
+  {
+    "id": "dark-mode-elevation",
+    "domain": "surface",
+    "subdomain": "Dark Mode",
+    "term": "Lightness-Based Dark Mode Elevation",
+    "ko": "다크모드 밝기 기반 고도 표현",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-color-contrast",
+    "tags": [
+      "dark-mode",
+      "elevation",
+      "surface",
+      "다크모드",
+      "고도"
+    ],
+    "related_ids": [
+      "surface-elevation-layers",
+      "desaturated-dark-accents",
+      "semantic-color-tokens"
+    ],
+    "leverage": "high",
+    "source": "Material Dark Theme",
+    "summary": "다크모드에서는 그림자가 잘 보이지 않으므로, 위로 올라올수록 표면 배경을 조금씩 더 밝게(예: #0B1120 → #131C31 → #1E293B) 표현합니다.",
+    "why": "어두운 배경에 순수 검정 그림자만 쓰면 카드와 모달이 배경에 녹아들어 계층이 사라집니다.",
+    "as_is": "다크모드에서 배경(#000)과 카드(#000)가 똑같이 어둡고 검정 그림자만 있어 경계가 안 보임",
+    "to_be": "캔버스(#0B1120) < 카드(#111827) < 팝오버(#1E293B) + 상단 1px 하이라이트로 명확한 깊이감 구현",
+    "prompt": "In dark mode, express elevation with progressively lighter surfaces (e.g., #0B1120 canvas -> #111827 card -> #1E293B popover) plus subtle white/10 top borders rather than black shadows."
+  },
+  {
+    "id": "desaturated-dark-accents",
+    "domain": "surface",
+    "subdomain": "Dark Mode",
+    "term": "Desaturated Accents in Dark Mode",
+    "ko": "다크모드 채도 하향 보정",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-color-contrast",
+    "tags": [
+      "dark-mode",
+      "saturation",
+      "halation",
+      "다크모드",
+      "채도"
+    ],
+    "related_ids": [
+      "dark-mode-elevation",
+      "wcag-contrast-ratio",
+      "semantic-color-tokens"
+    ],
+    "leverage": "medium",
+    "source": "Material Design / Accessibility",
+    "summary": "어두운 배경 위에서 고채도 원색(빨강·파랑)은 빛 번짐(Halation)으로 눈이 시리므로 다크모드에서는 채도를 낮추고 명도를 한 단계 높입니다.",
+    "why": "라이트모드용 진한 #2563EB 파랑을 다크 배경에 그대로 쓰면 대비도 부족하고 글자가 떨려 보입니다.",
+    "as_is": "어두운 배경 위에 고채도 원색 파랑·빨강 텍스트가 번져 보이고 가독성이 떨어짐",
+    "to_be": "다크모드 전용 파스텔 톤(#60A5FA, #F87171)으로 채도를 낮추고 명도를 높여 편안한 가독성 확보",
+    "prompt": "Desaturate and lighten accent colors in dark mode (e.g., indigo-400 instead of indigo-600) to prevent optical vibration (halation) and maintain AA contrast."
+  },
+  {
+    "id": "translucent-backdrop-blur",
+    "domain": "surface",
+    "subdomain": "Glassmorphism",
+    "term": "Functional Frosted Glass (Backdrop Blur)",
+    "ko": "기능적 반투명 블러 표면",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-elevation-surface",
+    "tags": [
+      "backdrop-blur",
+      "glass",
+      "sticky",
+      "반투명",
+      "글래스"
+    ],
+    "related_ids": [
+      "sticky-header",
+      "surface-elevation-layers",
+      "wcag-contrast-ratio"
+    ],
+    "leverage": "medium",
+    "source": "Apple HIG / Vibrancy",
+    "summary": "고정 헤더나 플로팅 툴바에 높은 불투명도(80~90%) + backdrop-filter: blur(12px)를 적용해 가독성을 지키면서 스크롤 연속성을 전달합니다.",
+    "why": "투명도가 너무 높으면 아래 글자와 겹쳐 읽히지 않지만, 적절한 반투명 블러는 공간감을 살려줍니다.",
+    "as_is": "불투명도 30% 유리 카드 아래로 본문 텍스트가 비쳐 헤더 글자가 읽히지 않음",
+    "to_be": "bg-white/85 + backdrop-blur-md + 1px 하단 경계로 선명한 가독성과 매끄러운 공간감 동시 확보",
+    "prompt": "Use functional frosted glass only on sticky headers/toolbars with high opacity (80–90%) plus backdrop-blur-md so underlying content never compromises legibility."
+  },
+  {
+    "id": "soft-tinted-badges",
+    "domain": "surface",
+    "subdomain": "Status UI",
+    "term": "Soft Tinted Pill over Solid Neon",
+    "ko": "솔리드 원색 대신 소프트 틴트 배지",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-color-contrast",
+    "tags": [
+      "badge",
+      "tint",
+      "pill",
+      "배지",
+      "색상절제"
+    ],
+    "related_ids": [
+      "badges-for-exceptions",
+      "60-30-10-color-rule",
+      "semantic-color-tokens"
+    ],
+    "leverage": "high",
+    "source": "Refactoring UI / Linear",
+    "summary": "예외 상태나 카테고리 칩을 강조할 때 눈이 아픈 원색 배경+흰 글씨 대신, 옅은 파스텔 배경(bg-amber-50)+진한 동계열 글씨(text-amber-700)+미세 테두리를 씁니다.",
+    "why": "소프트 틴트 배지는 메인 CTA 버튼과 시각적으로 경쟁하지 않으면서도 의미를 또렷하게 전달합니다.",
+    "as_is": "원색 주황·초록 솔리드 배지가 사방에서 프라이머리 버튼보다 더 강하게 시선을 빼앗음",
+    "to_be": "bg-amber-50 text-amber-800 ring-1 ring-amber-200 조합으로 차분하고 정돈된 예외 강조",
+    "prompt": "Style exception badges and tags with soft tinted surfaces (e.g., bg-amber-50 text-amber-800 ring-1 ring-amber-200) instead of heavy solid neon pills."
+  },
+  {
+    "id": "status-color-redundancy",
+    "domain": "surface",
+    "subdomain": "Semantics",
+    "term": "Color + Icon/Label Redundancy",
+    "ko": "색상 단독 의존 금지 (아이콘·텍스트 병행)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-a11y-control",
+    "tags": [
+      "colorblind",
+      "status",
+      "icon",
+      "색각이상",
+      "접근성"
+    ],
+    "related_ids": [
+      "wcag-contrast-ratio",
+      "badges-for-exceptions",
+      "color-blind-safe-palette"
+    ],
+    "leverage": "high",
+    "source": "WCAG 2.1 (1.4.1 Use of Color)",
+    "summary": "오류·성공·경고 상태를 빨강/초록 색상 점 하나로만 전달하지 않고, 반드시 형태가 다른 아이콘(✓, !, ✕)이나 짧은 텍스트 라벨을 함께 붙입니다.",
+    "why": "적록 색각 이상 사용자나 흑백 출력·야외 반사 환경에서도 상태 오인을 0%로 만듭니다.",
+    "as_is": "빨간 점과 초록 점만으로 서버 상태를 표시해 색맹 사용자가 정상/장애를 구분할 수 없음",
+    "to_be": "색상 + 구별되는 도형 아이콘(체크/삼각경고/X) + 상태 텍스트를 병기해 누구나 즉시 판별",
+    "prompt": "Never communicate status by color alone: pair semantic colors with distinct icons (check, alert triangle, X) and concise text labels."
+  },
+  {
+    "id": "surface-nesting-limit",
+    "domain": "surface",
+    "subdomain": "Clarity",
+    "term": "Card-in-Card Nesting Limit (Max 2)",
+    "ko": "카드 중첩 깊이 제한 (최대 2단계)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-elevation-surface",
+    "tags": [
+      "nesting",
+      "cards",
+      "boxitis",
+      "박스병",
+      "중첩제한"
+    ],
+    "related_ids": [
+      "critique-delete-more",
+      "divider-hairline",
+      "proximity-grouping"
+    ],
+    "leverage": "high",
+    "source": "UI Anti-Patterns (Boxitis)",
+    "summary": "박스 안에 박스, 그 안에 또 박스를 넣는 '박스병(Boxitis)'을 피하고 컨테이너 중첩을 최대 2단계로 제한합니다.",
+    "why": "3중 이상 중첩된 카드는 패딩을 갉아먹어 본문 폭을 좁히고 화면을 복잡하게 만듭니다.",
+    "as_is": "페이지 카드 > 섹션 카드 > 항목 카드 > 상태 카드까지 4중 테두리가 겹쳐 답답함",
+    "to_be": "최외곽 카드 1겹 안에 옅은 배경 섹션이나 1px 구분선만 사용해 넓고 깨끗한 구조 유지",
+    "prompt": "Avoid 'boxitis' (cards nested inside cards inside cards): limit bordered containers to at most 2 levels and use whitespace or hairlines inside."
+  },
+  {
+    "id": "accent-gradient-restraint",
+    "domain": "surface",
+    "subdomain": "Visual Craft",
+    "term": "Subtle Mesh vs Garish Gradients",
+    "ko": "과잉 그라데이션 절제",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-color-contrast",
+    "tags": [
+      "gradient",
+      "unslop",
+      "minimal",
+      "그라데이션",
+      "절제"
+    ],
+    "related_ids": [
+      "no-colored-left-borders",
+      "60-30-10-color-rule",
+      "tinted-neutrals"
+    ],
+    "leverage": "high",
+    "source": "Modern UI Craft",
+    "summary": "AI가 남발하는 보라-핑크-청록 네온 그라데이션 배경과 글자 그라데이션을 걷어내고, 단색 표면과 극도로 절제된 미세 조명만 사용합니다.",
+    "why": "화려한 무지개 그라데이션은 2025~2026년 기준 '전형적인 AI 자동 생성 템플릿' 인상을 강하게 줍니다.",
+    "as_is": "모든 버튼과 카드 헤더에 보라-분홍 네온 그라데이션과 글로우 효과가 도배됨",
+    "to_be": "단정하고 신뢰감 있는 단색 표면(slate-900 / indigo-600)과 1px 미세 하이라이트로 정제",
+    "prompt": "Avoid garish purple-pink neon gradients and heavy glow effects; use crisp solid surfaces with restrained contrast for an authentic, unslopped look."
+  },
+  {
+    "id": "hover-surface-shift",
+    "domain": "surface",
+    "subdomain": "Interactive States",
+    "term": "Interactive Surface State Progression",
+    "ko": "상태별 표면 명도 단계 (Default/Hover/Active)",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-affordance-state",
+    "tags": [
+      "hover",
+      "active",
+      "states",
+      "상태피드백",
+      "인터랙션"
+    ],
+    "related_ids": [
+      "full-row-clickable",
+      "affordance",
+      "focus-ring-visible"
+    ],
+    "leverage": "high",
+    "source": "Material State Layers",
+    "summary": "클릭 가능한 요소에 Default → Hover(미세 배경 변화) → Active(살짝 눌림/진해짐) → Selected(액센트 틴트) 4단 표면 피드백을 일관되게 제공합니다.",
+    "why": "마우스를 올렸을 때 아무 반응이 없으면 사용자는 그 요소가 클릭 가능한지 확신하지 못합니다.",
+    "as_is": "버튼과 리스트 행에 hover·active 상태 변화가 없어 클릭 가능 여부와 눌림이 불분명함",
+    "to_be": "Hover 시 bg-slate-50/border-slate-300, Active 시 미세 scale(0.98), Selected 시 indigo-50 틴트 적용",
+    "prompt": "Define consistent interactive state layers (default, hover tint, active press, selected accent) on every clickable row, card, and button."
+  },
+  {
+    "id": "backdrop-scrim",
+    "domain": "surface",
+    "subdomain": "Overlays",
+    "term": "Modal Backdrop Scrim",
+    "ko": "모달 배경 스크림(Scrim) 처리",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-modal-overlay",
+    "tags": [
+      "scrim",
+      "backdrop",
+      "modal",
+      "스크림",
+      "오버레이"
+    ],
+    "related_ids": [
+      "figure-ground-separation",
+      "surface-elevation-layers",
+      "nested-modals"
+    ],
+    "leverage": "medium",
+    "source": "Material Design",
+    "summary": "모달이나 드로어가 열릴 때 뒷배경을 반투명 어두운 막(bg-slate-900/40 + 미세 blur)으로 덮어 배경 조작을 차단하고 시선을 전경에 가둡니다.",
+    "why": "스크림이 너무 옅으면 모달이 본문과 섞여 보이고, 너무 새까매면 현재 페이지 맥락이 단절됩니다.",
+    "as_is": "스크림 없이 흰 모달만 떠서 뒤의 흰 카드들과 경계가 혼동됨",
+    "to_be": "bg-slate-900/45 + backdrop-blur-[2px] 스크림으로 맥락은 남기면서 전경 모달에 시선 집중",
+    "prompt": "Place modals and drawers over a balanced translucent scrim (bg-slate-900/45 with subtle backdrop-blur) to separate foreground tasks while preserving context."
+  },
+  {
+    "id": "inner-highlight-bevel",
+    "domain": "surface",
+    "subdomain": "Visual Craft",
+    "term": "Top-Edge Specular Highlight",
+    "ko": "상단 1px 미세 광원 하이라이트",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-elevation-surface",
+    "tags": [
+      "highlight",
+      "inset-shadow",
+      "tactile",
+      "광원",
+      "촉각감"
+    ],
+    "related_ids": [
+      "soft-layered-shadows",
+      "dark-mode-elevation",
+      "hairline-border"
+    ],
+    "leverage": "medium",
+    "source": "Linear / Apple Tactile UI",
+    "summary": "프라이머리 버튼이나 다크모드 카드 상단 안쪽에 1px 반투명 흰색 하이라이트(inset 0 1px 0 rgba(255,255,255,0.18))를 넣어 위에서 빛이 떨어지는 정밀한 촉각감을 줍니다.",
+    "why": "눈에 띄지 않는 1px 광원 디테일이 평면 버튼과 '만지고 싶은 버튼'의 차이를 만듭니다.",
+    "as_is": "완전히 납작한 단색 버튼이라 눌러보고 싶은 물리적 촉각감이 부족함",
+    "to_be": "상단 1px inset 하이라이트와 미세 접촉 그림자로 정교하고 탄탄한 버튼 질감 완성",
+    "prompt": "Add a subtle top-edge inner highlight (inset 0 1px 0 rgba(255,255,255,0.18)) on primary buttons and elevated dark cards for crisp tactile depth."
+  },
+  {
+    "id": "color-blind-safe-palette",
+    "domain": "surface",
+    "subdomain": "Data Viz",
+    "term": "Color-Blind Safe Chart Palette",
+    "ko": "색각 이상 안전 차트 팔레트",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-data-display",
+    "tags": [
+      "okabe-ito",
+      "accessibility",
+      "chart",
+      "색각이상",
+      "팔레트"
+    ],
+    "related_ids": [
+      "status-color-redundancy",
+      "direct-labeling",
+      "wcag-contrast-ratio"
+    ],
+    "leverage": "medium",
+    "source": "Okabe-Ito / Viridis Palette",
+    "summary": "차트 시리즈 색상에 빨강-초록 조합을 피하고 파랑-주황-청록-보라 등 명도와 색상이 모두 구별되는 팔레트(Okabe-Ito 등)를 적용합니다.",
+    "why": "남성의 약 8%가 적록 색각 이상을 겪으므로 빨강-초록 라인 차트는 그대로 오독으로 이어집니다.",
+    "as_is": "빨강과 초록 선을 겹쳐 그려 적록 색약 사용자에게 두 선이 똑같은 갈색으로 보임",
+    "to_be": "파랑(#2563EB) + 주황(#EA580C) + 점선 패턴 조합으로 모든 시력 조건에서 완벽 구별",
+    "prompt": "Use a color-blind safe data palette (e.g., Blue #2563EB + Orange #EA580C + distinct dash/marker patterns) instead of red-vs-green chart encodings."
+  },
+  {
+    "id": "disabled-state-clarity",
+    "domain": "surface",
+    "subdomain": "States",
+    "term": "Clear vs Ghosted Disabled States",
+    "ko": "비활성(Disabled) 상태 가독성 균형",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-button-cta",
+    "tags": [
+      "disabled",
+      "button",
+      "tooltip",
+      "비활성",
+      "버튼상태"
+    ],
+    "related_ids": [
+      "hover-surface-shift",
+      "inline-validation",
+      "wcag-contrast-ratio"
+    ],
+    "leverage": "high",
+    "source": "Adam Silver / Form UX",
+    "summary": "버튼을 이유 없이 회색으로 죽여두어 사용자가 왜 안 눌리는지 헤매게 하기보다, 비활성 사유를 바로 옆에 안내하거나 클릭 시 오류 필드로 이동시킵니다.",
+    "why": "침묵하는 Disabled 버튼은 폼 이탈의 주범 중 하나입니다.",
+    "as_is": "제출 버튼이 희미한 회색으로 비활성화되어 있는데 어느 입력값이 빠져서 안 눌리는지 전혀 안 알려줌",
+    "to_be": "누락 조건('필수 약관 동의 필요')을 버튼 옆에 명시하거나 클릭 시 미입력 필드로 자동 포커스·안내",
+    "prompt": "Avoid silent disabled submit buttons: either explain why the action is unavailable right beside it, or keep it clickable and highlight missing fields on click."
+  },
+  {
+    "id": "image-scrim-overlay",
+    "domain": "surface",
+    "subdomain": "Media UI",
+    "term": "Gradient Scrim Behind Image Text",
+    "ko": "이미지 위 텍스트 보호용 그라데이션 스크림",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-color-contrast",
+    "tags": [
+      "scrim",
+      "image",
+      "contrast",
+      "이미지텍스트",
+      "가독성"
+    ],
+    "related_ids": [
+      "wcag-contrast-ratio",
+      "backdrop-scrim",
+      "aspect-ratio-box"
+    ],
+    "leverage": "high",
+    "source": "Apple HIG / Editorial UI",
+    "summary": "사진 위에 흰색 제목을 올릴 때 사진의 밝은 영역과 겹쳐 글자가 사라지지 않도록 텍스트 아래에만 투명→어두움 그라데이션 스크림을 깝니다.",
+    "why": "유저가 어떤 밝기의 사진을 업로드하더라도 제목 가독성(4.5:1 이상)이 항상 보장됩니다.",
+    "as_is": "밝은 하늘 사진 위에 흰색 제목이 그대로 올라가 글자를 읽을 수 없음",
+    "to_be": "하단 45%에 from-slate-950/75 via-slate-950/30 to-transparent 스크림을 깔아 선명한 대비 보장",
+    "prompt": "Always place a bottom-up dark gradient scrim (transparent to rgba(15,23,42,0.75)) behind text overlaid on dynamic photos to guarantee contrast."
+  },
+  {
+    "id": "neutral-surface-steps",
+    "domain": "surface",
+    "subdomain": "Surface System",
+    "term": "4-Step Neutral Surface Ladder",
+    "ko": "4단계 중립 표면 명도 사다리",
+    "has_as_is_to_be": false,
+    "visual_archetype": "arch-elevation-surface",
+    "tags": [
+      "surface",
+      "canvas",
+      "muted",
+      "표면단계",
+      "토큰"
+    ],
+    "related_ids": [
+      "figure-ground-separation",
+      "tinted-neutrals",
+      "semantic-color-tokens"
+    ],
+    "leverage": "medium",
+    "source": "Design Systems",
+    "summary": "앱 배경(Canvas), 기본 카드(Surface), 보조 영역(Subtle/Sunken), 강조 호버(Hover) 4단계의 미세한 명도 사다리로 테두리 없이도 구역을 나눕니다.",
+    "why": "선으로 긋지 않고 #F8FAFC → #FFFFFF → #F1F5F9 명도 차이만으로 구역을 나누면 화면이 훨씬 차분합니다.",
+    "as_is": "모든 구역이 같은 #FFFFFF라 구역 구분을 위해 굵은 검정 테두리를 계속 추가함",
+    "to_be": "Canvas(#F8FAFC) · Card(#FFFFFF) · Sunken(#F1F5F9) · Hover(#E2E8F0/60) 4단 표면으로 자연 분리",
+    "prompt": "Use a 4-step neutral surface ladder (canvas, card, sunken well, hover) to delineate regions softly without relying on heavy lines."
+  },
+  {
+    "id": "destructive-color-restraint",
+    "domain": "surface",
+    "subdomain": "Safety",
+    "term": "Reserved Destructive Red",
+    "ko": "파괴적 액션 전용 레드 보존",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-button-cta",
+    "tags": [
+      "destructive",
+      "red",
+      "safety",
+      "삭제버튼",
+      "안전설계"
+    ],
+    "related_ids": [
+      "semantic-color-tokens",
+      "destructive-confirmation",
+      "60-30-10-color-rule"
+    ],
+    "leverage": "high",
+    "source": "Apple HIG / Safety UX",
+    "summary": "빨간색은 삭제·영구 취소·치명적 오류에만 엄격히 보존하고, 일반 장식이나 브랜드 보조색으로 남용하지 않습니다.",
+    "why": "빨간색이 여기저기 장식으로 쓰이면 정작 위험한 '계정 삭제' 버튼의 경고 신호가 무뎌집니다.",
+    "as_is": "'새 알림', '프로모션', '저장', '삭제'에 모두 빨간색을 써서 위험 신호가 둔감해짐",
+    "to_be": "일반 강조는 인디고/슬레이트로 처리하고 빨간색은 오직 영구 삭제·오류 경고에만 엄격히 제한",
+    "prompt": "Reserve red strictly for destructive actions and critical errors; never use red for decorative tags or neutral CTAs."
+  },
+  {
+    "id": "zebra-striping-restraint",
+    "domain": "surface",
+    "subdomain": "Tables",
+    "term": "Row Hover + Hairline over Heavy Zebra",
+    "ko": "줄무늬 대신 호버 하이라이트 + 헤어라인",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-data-display",
+    "tags": [
+      "table",
+      "zebra",
+      "hover",
+      "테이블",
+      "가독성"
+    ],
+    "related_ids": [
+      "hairline-border",
+      "hover-surface-shift",
+      "table-density"
+    ],
+    "leverage": "medium",
+    "source": "Data Table UX",
+    "summary": "교차 줄무늬(Zebra Striping)로 표를 얼룩덜룩하게 만들기보다, 1px 옅은 행 구분선과 마우스 호버 시 행 전체 하이라이트로 시선 추적을 돕습니다.",
+    "why": "강한 줄무늬는 표가 복잡해 보이게 하며, 호버 하이라이트는 사용자가 실제로 읽는 행만 선명히 비춥니다.",
+    "as_is": "진한 회색-흰색 줄무늬가 반복되어 표가 어지럽고 선택된 행이 눈에 안 띔",
+    "to_be": "깨끗한 흰 배경 + 1px border-slate-100 + hover:bg-slate-50/80으로 깔끔한 시선 추적 지원",
+    "prompt": "Prefer clean white table rows with 1px subtle dividers and hover row highlighting over heavy alternating zebra stripes."
+  },
+  {
+    "id": "avatar-fallback-initials",
+    "domain": "surface",
+    "subdomain": "Identity",
+    "term": "Deterministic Initials Avatar Fallback",
+    "ko": "결정적 이니셜 아바타 폴백",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-empty-error",
+    "tags": [
+      "avatar",
+      "fallback",
+      "initials",
+      "아바타",
+      "폴백"
+    ],
+    "related_ids": [
+      "graceful-degradation",
+      "soft-tinted-badges",
+      "empty-state"
+    ],
+    "leverage": "medium",
+    "source": "Collaboration App UX",
+    "summary": "프로필 사진이 없거나 깨졌을 때 똑같은 회색 사람 실루엣 대신, 이름 이니셜과 결정적 파스텔 배경색을 자동 생성해 사용자를 즉시 구별합니다.",
+    "why": "댓글 목록이 전부 똑같은 회색 실루엣이면 누가 누구인지 스캔이 불가능합니다.",
+    "as_is": "사진 미등록 사용자 5명이 모두 동일한 회색 기본 아이콘이라 발화자 구분이 안 됨",
+    "to_be": "이름 해시 기반 파스텔 톤 + 2글자 이니셜(JY, MK)로 이미지 없이도 즉각적인 식별성 제공",
+    "prompt": "Provide deterministic tinted-pastel initials avatars as fallback when profile photos are missing or fail to load."
+  },
+  {
+    "id": "subtle-focus-glow",
+    "domain": "surface",
+    "subdomain": "Inputs",
+    "term": "Soft Focus Ring Halo on Inputs",
+    "ko": "입력창 소프트 포커스 링",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-form-input",
+    "tags": [
+      "focus",
+      "ring",
+      "input",
+      "포커스",
+      "입력창"
+    ],
+    "related_ids": [
+      "focus-ring-visible",
+      "hairline-border",
+      "inline-validation"
+    ],
+    "leverage": "medium",
+    "source": "Tailwind / Modern Forms",
+    "summary": "활성 입력창에 굵은 2px 검정 테두리 대신 1px 액센트 테두리 + 3px 반투명 외곽 링(ring-indigo-500/20)을 적용해 부드럽고 명확한 포커스를 표시합니다.",
+    "why": "레이아웃 시프트 없이 현재 타이핑 중인 입력칸을 가장 세련되게 알려줍니다.",
+    "as_is": "포커스 시 border가 1px에서 3px로 커져 입력창이 미세하게 덜컹거리거나 기본 파란 선이 투박함",
+    "to_be": "border-indigo-500 + ring-4 ring-indigo-500/15로 1px 흔들림 없이 선명한 포커스 표시",
+    "prompt": "Style active text inputs with a 1px accent border plus a 3–4px soft translucent ring (ring-indigo-500/15) so focus is unmistakable without border-width jump."
+  },
+  {
+    "id": "skeleton-shimmer-tone",
+    "domain": "surface",
+    "subdomain": "Loading Surface",
+    "term": "Low-Contrast Neutral Skeleton Tone",
+    "ko": "저대비 중립 스켈레톤 톤",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-loading-perf",
+    "tags": [
+      "skeleton",
+      "shimmer",
+      "loading",
+      "스켈레톤",
+      "표면"
+    ],
+    "related_ids": [
+      "one-skeleton",
+      "perceived-latency",
+      "reduced-motion"
+    ],
+    "leverage": "medium",
+    "source": "Loading UX",
+    "summary": "스켈레톤 블록을 진한 회색으로 칠해 화면을 무겁게 만들지 않고, slate-200/70~slate-100 사이의 부드러운 저대비 톤과 완만한 시머(shimmer)를 씁니다.",
+    "why": "어두운 스켈레톤 블록은 오류나 깨진 박스처럼 보이며 깜빡임이 눈을 피로하게 만듭니다.",
+    "as_is": "진한 회색(#94A3B8) 블록이 빠르게 번쩍여 시각적 피로가 크고 무거움",
+    "to_be": "부드러운 slate-200/70 톤과 느린 1.8초 수평 시머로 가볍고 쾌적한 로딩감 전달",
+    "prompt": "Use soft low-contrast neutral fills (slate-200/70) with a gentle 1.6–2s shimmer wave for skeleton loaders so loading states feel calm."
+  },
+  {
+    "id": "accent-border-top-selection",
+    "domain": "surface",
+    "subdomain": "Selection",
+    "term": "Selected Card Ring & Tint",
+    "ko": "선택 카드 링 + 미세 틴트 표시",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-affordance-state",
+    "tags": [
+      "selected",
+      "radio-card",
+      "ring",
+      "선택상태",
+      "요금제"
+    ],
+    "related_ids": [
+      "hover-surface-shift",
+      "no-colored-left-borders",
+      "soft-tinted-badges"
+    ],
+    "leverage": "high",
+    "source": "Checkout & Plan Selection UX",
+    "summary": "요금제나 배송 옵션 카드가 선택되었을 때, 단순 체크박스만 바꾸지 않고 카드 전체에 2px 액센트 링 + 3% 배경 틴트 + 우상단 체크 아이콘을 함께 표시합니다.",
+    "why": "사용자가 현재 자신이 무엇을 골랐는지 0.1초 만에 확신할 수 있어 오결제를 줄입니다.",
+    "as_is": "작은 라디오 버튼 점 하나만 채워져 어느 요금제가 선택됐는지 한눈에 안 들어옴",
+    "to_be": "ring-2 ring-indigo-600 + bg-indigo-50/40 + 우상단 체크 배지로 선택 상태를 즉각 시각화",
+    "prompt": "Highlight selected option cards with a 2px accent ring, subtle 4% surface tint, and a clear check indicator rather than relying solely on a tiny radio dot."
+  },
+  {
+    "id": "subtle-dot-grid-canvas",
+    "domain": "surface",
+    "subdomain": "Canvas",
+    "term": "Subtle Spatial Canvas Pattern",
+    "ko": "공간감 보조 미세 캔버스 패턴",
+    "has_as_is_to_be": false,
+    "visual_archetype": "arch-elevation-surface",
+    "tags": [
+      "canvas",
+      "dot-grid",
+      "workspace",
+      "도트그리드",
+      "캔버스"
+    ],
+    "related_ids": [
+      "figure-ground-separation",
+      "neutral-surface-steps",
+      "surface-elevation-layers"
+    ],
+    "leverage": "medium",
+    "source": "Figma / Spatial Tools",
+    "summary": "그래픽 프리뷰나 노드 에디터, 화이트보드 영역에 4~6% 불투명도의 미세 도트 그리드를 깔아 '인터랙티브 작업 공간'임을 은은하게 암시합니다.",
+    "why": "정적인 텍스트 카드와 직접 만져볼 수 있는 데모·캔버스 영역을 시각적으로 즉시 분리해 줍니다.",
+    "as_is": "인터랙티브 데모 영역이 일반 본문과 같은 단색 배경이라 조작 가능한 무대인지 구분이 약함",
+    "to_be": "미세한 도트 그리드(slate-300/40)가 깔린 프리뷰 스테이지로 데모 영역을 명확히 차별화",
+    "prompt": "Differentiate interactive preview stages or spatial canvases from static prose with a very faint dot-grid surface pattern (<=8% contrast)."
+  },
+  {
+    "id": "elevation-on-scroll",
+    "domain": "surface",
+    "subdomain": "Scroll Feedback",
+    "term": "Scroll-Triggered Header Shadow",
+    "ko": "스크롤 감지 헤더 그림자 전환",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-elevation-surface",
+    "tags": [
+      "scroll",
+      "shadow",
+      "header",
+      "스크롤피드백",
+      "헤더"
+    ],
+    "related_ids": [
+      "sticky-header",
+      "soft-layered-shadows",
+      "surface-elevation-layers"
+    ],
+    "leverage": "medium",
+    "source": "Material / iOS Scroll Edge",
+    "summary": "페이지 최상단(scrollY === 0)에서는 헤더가 본문과 매끄럽게 이어지다가, 스크롤이 시작되는 순간에만 하단 경계선과 미세 그림자가 나타납니다.",
+    "why": "정지 상태의 불필요한 선을 줄이면서 스크롤 중에는 콘텐츠가 헤더 밑으로 들어간다는 깊이감을 줍니다.",
+    "as_is": "최상단에서도 헤더 밑에 짙은 그림자가 깔려 히어로 영역을 어색하게 잘라냄",
+    "to_be": "scrollY === 0일 때는 플랫하게 융합, 스크롤 시 1px 경계와 미세 그림자가 부드럽게 전환",
+    "prompt": "Keep sticky headers flat at scrollY === 0 and transition in a subtle 1px bottom hairline + soft shadow only once the user begins scrolling."
+  },
+  {
+    "id": "muted-chrome-vivid-content",
+    "domain": "surface",
+    "subdomain": "Visual Focus",
+    "term": "Quiet Chrome, Vivid Content",
+    "ko": "조용한 프레임, 생생한 콘텐츠",
+    "has_as_is_to_be": true,
+    "visual_archetype": "arch-color-contrast",
+    "tags": [
+      "chrome",
+      "content-first",
+      "restraint",
+      "프레임절제",
+      "콘텐츠중심"
+    ],
+    "related_ids": [
+      "60-30-10-color-rule",
+      "tinted-neutrals",
+      "critique-delete-more"
+    ],
+    "leverage": "high",
+    "source": "Apple HIG / Linear",
+    "summary": "사이드바, 툴바, 탭 같은 앱의 껍데기(Chrome)는 무채색으로 조용히 물러나고, 사용자가 만든 콘텐츠와 데이터만 색상을 갖게 설계합니다.",
+    "why": "프레임이 화려하면 사용자가 하루 종일 바라봐야 하는 핵심 작업물과 시각적으로 충돌합니다.",
+    "as_is": "진한 남색 사이드바와 알록달록한 상단 툴바가 정작 중앙의 차트와 콘텐츠보다 시선을 더 끔",
+    "to_be": "사이드바와 툴바를 차분한 중립 톤으로 낮춰 중앙 데이터와 인터랙션이 온전히 주인공이 되게 구성",
+    "prompt": "Keep navigation chrome (sidebars, toolbars, tabs) quiet and neutral so user content, charts, and primary actions own the visual spotlight."
+  },
+  {
+    "id": "surface-consistency-radius",
+    "domain": "surface",
+    "subdomain": "Tokens",
+    "term": "Unified Border-Radius Personality",
+    "ko": "일관된 모서리 곡률 성격 토큰",
+    "has_as_is_to_be": false,
+    "visual_archetype": "arch-elevation-surface",
+    "tags": [
+      "radius",
+      "tokens",
+      "brand",
+      "곡률일관성",
+      "시스템"
+    ],
+    "related_ids": [
+      "concentric-border-radius",
+      "spacing-scale",
+      "semantic-color-tokens"
+    ],
+    "leverage": "medium",
+    "source": "Design Systems",
+    "summary": "브랜드 성격에 맞춰 Sharp(2~4px), Balanced(8~12px), Friendly(16~24px) 중 하나의 곡률 체계를 정하고 버튼·입력창·카드·모달에 일관 적용합니다.",
+    "why": "버튼은 둥근 알약형인데 입력창은 직각이고 카드는 20px 둥글면 시스템이 이어 붙인 것처럼 보입니다.",
+    "as_is": "직각 입력창, 알약형 버튼, 24px 둥근 카드가 한 화면에 섞여 통일감이 깨짐",
+    "to_be": "sm(6px) · md(10px) · lg(16px) 일관된 곡률 토큰으로 전 컴포넌트의 형태 언어를 통일",
+    "prompt": "Standardize border-radius tokens across inputs, buttons, cards, and modals (e.g., 6/10/16px) so all components speak one cohesive geometric language."
+  }
+]
